@@ -1,0 +1,37 @@
+# FreeSynergy module setting
+
+FreeSynergy module `setting`: keeps the settings and profiles of one person (or of one instance) in the database and, once the service
+is here, serves them under the contract `settings`. It is meant to be the only place that writes settings to disk.
+
+**Status: 0.0.1, first package, not released.** What is here: the crate `fs-setting`, moved from the program `fs-settings`: the ports
+`SettingsStore` and `InstanceStore` of `fs-settings` over the typed rows of fs-objects `v5::setting`, the start sequence with the
+emergency mode, repair, and the batch write. What is NOT here yet: the service (socket, doors, commands), the exchange formats, the key
+declarations of installed packages, a package. Until then the program `fs-settings` keeps working with its own copy of this code.
+
+**What does NOT belong here:** what a setting or a profile is and the rules about them (`fs-settings` in the kernel), the doors of the
+contract (`fs-settings-rpc`), the keys of other programs, drawing, forms and texts.
+
+## Crates
+
+- `fs-setting`: `DbSettingsStore` (the store ports over the database), where the database file lies, `repair`.
+
+## About the AI help
+
+This repository is written with the help of Claude (Anthropic), an AI (Claude Sonnet 5.5). The commits say so (`Co-Authored-By`).
+Every change is checked by tests and by a second review before it lands on `main`.
+
+Licence: MIT OR Apache-2.0.
+
+## Auf Deutsch
+
+FreeSynergy-Modul `setting`: hält die Einstellungen und Profile einer Person (oder einer Instanz) in der Datenbank und stellt sie, sobald
+der Dienst hier ist, unter dem Vertrag `settings` bereit. Es soll die einzige Stelle sein, die Einstellungen auf die Platte schreibt.
+
+**Stand: 0.0.1, erstes Paket, nicht veröffentlicht.** Hier ist: das Crate `fs-setting`, aus dem Programm `fs-settings` herübergezogen:
+die Ports `SettingsStore` und `InstanceStore` von `fs-settings` über den typisierten Zeilen von fs-objects `v5::setting`, die
+Startfolge mit Notbetrieb, Reparatur und das gebündelte Schreiben. NOCH NICHT hier: der Dienst (Socket, Türen, Befehle), die
+Austauschformate, die Schlüssel-Angaben installierter Pakete, ein Paket. Bis dahin arbeitet das Programm `fs-settings` mit seiner
+eigenen Kopie dieses Codes weiter.
+
+Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Die Commits nennen das (`Co-Authored-By`). Jede Änderung wird durch Tests
+und eine zweite Prüfung geprüft, bevor sie auf `main` landet. Lizenz MIT OR Apache-2.0.
