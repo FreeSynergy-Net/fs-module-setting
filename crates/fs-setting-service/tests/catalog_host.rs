@@ -37,6 +37,8 @@ fn text<'a>(at: &'a Value, path: &str) -> &'a str {
 fn every_command_says_what_it_does_to_the_data() {
     let commands = read_commands(SHIPPED, |_| CommandKind::Record).unwrap();
     declaration(&commands).unwrap();
+    // The door refuses every bot and run; the declaration says the same, so no listing offers these to a bot.
+    assert!(commands.iter().all(|c| c.human_only));
     let said: Vec<_> = commands
         .iter()
         .map(|c| (c.key.as_str(), c.access.clone()))

@@ -21,10 +21,17 @@ use fs_types::Utc;
 use crate::scope::Asked;
 use crate::views::Views;
 
-/// The packed catalog of the module: its commands and the forms it offers.
-pub(crate) const COMMANDS: &str = include_str!("../catalog/commands.json");
+/// The packed catalog of the module: its commands and the forms it offers. The ONE place is `catalog/` of the repository,
+/// the folder the module package ships; no copy and no link in the crate.
+pub(crate) const COMMANDS: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../catalog/commands.json"
+));
 /// See [`COMMANDS`].
-pub(crate) const FORMS: &str = include_str!("../catalog/forms.json");
+pub(crate) const FORMS: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../catalog/forms.json"
+));
 
 /// A command of the module: both go to the view that holds the key.
 struct Change(&'static str);

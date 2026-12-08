@@ -17,6 +17,10 @@ contract beyond their wire (the crate `fs-settings-rpc` holds the wire only), th
 - `fs-setting`: `DbSettingsStore` (the store ports over the database), where the database file lies, `repair`.
 - `fs-setting-service`: the service: the contract `settings` and the form source on one socket and one seat, the owner from the module person (unknown owner: reading works, every change is refused with the reason `owner-not-known-yet`), `--instance-layer` for the instance's database, no door for a run, `maker()` (feature `maker`) for a program that links the module in. The key declarations come from the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.toml` of every installed owner, only from folders of the system (`fs-trusted-path`) and without following links. An owner gets only keys under its own prefix; the same key from two sources is refused; nothing declared means nothing can be set.
 
+## Two things called `settings`
+
+`contract_version` in `catalog/commands.json` is the version of the module contract `settings` (commands + forms); the hub wire is `settings.capnp`, draft 0.2, a separate line.
+
 ## About the AI help
 
 This repository is written with the help of Claude (Anthropic), an AI (Claude Sonnet 5.5). The commits say so (`Co-Authored-By`).

@@ -224,14 +224,14 @@ mod tests {
 
     use super::{DECLARED, RESET, SET};
 
-    /// The data file declares exactly the two commands of `apply`: kind `Setting`, `Update`, for bots too, no read word.
+    /// The data file declares exactly the two commands of `apply`: kind `Setting`, `Update`, for people only, no read word.
     #[test]
     fn the_data_declares_set_and_reset() {
         assert_eq!(DECLARED.keys().collect::<Vec<_>>(), [RESET, SET]);
         for key in [SET, RESET] {
             assert_eq!(
                 DECLARED.get(key),
-                Some(&CommandFacts::new(key, "Setting", "Update"))
+                Some(&CommandFacts::new(key, "Setting", "Update").for_people_only())
             );
         }
     }

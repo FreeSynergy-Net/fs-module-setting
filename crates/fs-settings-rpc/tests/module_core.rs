@@ -19,12 +19,12 @@ use fs_interfaces::module::{
 use fs_interfaces::object::Stamped;
 use fs_module::conformance::run_conformance;
 use fs_rpc::Guarded;
-use fs_settings::{MemoryStore, Place, Raw, Scope, SettingsStore};
+use fs_settings::{MemoryStore, Raw};
 use fs_settings_rpc::SettingsCore;
 use fs_types::Utc;
 use module_support::{
     AI, DENSITY, PINNED, SettingsFixture, WEEK, connect, core, invoke, lock_pinned, ports, rows,
-    run,
+    run, stored,
 };
 
 /// The rules say yes to everything (the wrong rules of the counter-proof).
@@ -101,15 +101,6 @@ impl<M: ModuleCore> ModuleCore for Lax<M> {
     async fn command_of(&self, cx: &Context, change: &str) -> Result<Option<String>, Refusal> {
         self.inner.command_of(cx, change).await
     }
-}
-
-fn stored(store: &MemoryStore, key: &str) -> Option<Raw> {
-    let scope = Scope::Program(fs_settings::ProgramName::new("tasks").unwrap());
-    store
-        .profile(&scope, Place::Profile, 0)
-        .values
-        .get(&module_support::key(key))
-        .cloned()
 }
 
 /// Level 1, the whole suite, over the wrapper: 0 failed; the rules of levels 2 and about rights per record are skipped, never passed.

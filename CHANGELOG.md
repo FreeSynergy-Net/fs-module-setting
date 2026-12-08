@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- SECURITY (review conditions P1-P4; written with AI help, Claude Sonnet 5.5): `value.set` and `value.reset` are declared `human_only`, as the door already treats them. `contract_version` is the version of the module contract `settings` (commands + forms); the hub wire is `settings.capnp`, draft 0.2, a separate line. `fs:provides` names that contract (`settings@0.1.0`), not the package version. `catalog/` at the root is the only place of the catalog (the links in the crate are gone); `fs-setting-service` cannot be published to the registry like this until the packager takes a catalog folder.
+- Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): beide Befehle sind nur für Menschen erklärt; `contract_version` meint den Modul-Vertrag, nicht die Leitung des Dienstes; der Katalog liegt nur noch an einer Stelle.
 - Fix (written with AI help, Claude Sonnet 5.5): the host refused the packaged module. `catalog/commands.json` now says `contract_version` 0.1.0 and per command `access` (`value.set` write, `value.reset` delete) and `help`; in `catalog/forms.json` the field `locked` is `bool` (was `flag`, a word the host does not read).
 - Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): der Host hat das paketierte Modul abgelehnt; Befehlsliste und Formulare sind ergänzt bzw. berichtigt.
 - SECURITY (K3 of the review of SM-R; written with AI help, Claude Sonnet 5.5): a deliberate change in the moved crate `fs-settings-rpc` - the door of the service holds the floor of a declaration too (`by-nature = global`, `ProgramRules::for_declaration` with the door's catalog), at reading and at writing.

@@ -144,7 +144,7 @@ mod tests {
         let bot = of(Actor::Bot);
         for owner in [Some(me()), None] {
             let rules = rules_of(owner, keys());
-            for command in [READ_COMMAND, "value.set"] {
+            for command in [READ_COMMAND, "value.set", "value.reset"] {
                 let ask = Ask::new(&bot, command, Some(SECRET), fs_types::Utc::from_millis(0));
                 assert_eq!(rules.may(&ask), NOT_A_PERSON.verdict(), "{command}");
             }

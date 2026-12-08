@@ -1,6 +1,6 @@
 {
   "commands": [
-    { "capability": "value.set", "object": "Setting", "activity": "Update" },
-    { "capability": "value.reset", "object": "Setting", "activity": "Update" }
+    { "capability": "value.set", "object": "Setting", "activity": "Update", "human_only": true },
+    { "capability": "value.reset", "object": "Setting", "activity": "Update", "human_only": true }
   ]
 }

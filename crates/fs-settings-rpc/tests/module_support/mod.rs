@@ -15,8 +15,8 @@ use fs_interfaces::object::{Budget, Frame, Permit, Permits, ProfileRef, Reply, S
 use fs_interfaces::owner::fake::person;
 use fs_rpc::{Caller, Guarded, PerConnection, Ports};
 use fs_settings::{
-    Catalog, Declaration, GroupId, InstanceStore, Kind, LockChange, MemoryStore, ProgramName, Raw,
-    SettingKey, Stampd, Value,
+    Catalog, Declaration, GroupId, InstanceStore, Kind, LockChange, MemoryStore, Place,
+    ProgramName, Raw, Scope, SettingKey, SettingsStore, Stampd, Value,
 };
 use fs_settings_rpc::SettingsCore;
 use fs_types::Utc;
@@ -203,4 +203,14 @@ pub async fn rows(c: &form_source::Client) -> Vec<(String, String)> {
             (text(rec.get_id()), value)
         })
         .collect()
+}
+
+/// The value of `key` the program `tasks` has stored.
+pub fn stored(store: &MemoryStore, key: &str) -> Option<Raw> {
+    let scope = Scope::Program(fs_settings::ProgramName::new("tasks").unwrap());
+    store
+        .profile(&scope, Place::Profile, 0)
+        .values
+        .get(&self::key(key))
+        .cloned()
 }
