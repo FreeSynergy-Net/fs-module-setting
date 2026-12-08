@@ -23,6 +23,7 @@ mod maker;
 mod module;
 mod open;
 mod packages;
+mod page_cut;
 mod parts;
 mod rights;
 mod scope;

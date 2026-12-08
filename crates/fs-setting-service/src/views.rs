@@ -21,14 +21,13 @@ use fs_types::PersonRef;
 use fs_types::value_kind::ValueKind;
 
 use crate::general;
+use crate::page_cut::{MAX_PAGE, cut};
 use crate::scope::SettingScope;
 
 /// The view the settings of no program are read and written through.
 const GENERAL: &str = "fs-settings";
 /// The one form a child is asked in.
 const CHILD_FORM: &str = "fields-in-groups@1.0.0";
-const DEFAULT_PAGE: usize = 100;
-const MAX_PAGE: usize = 1000;
 
 struct View {
     core: SettingsCore<DbSettingsStore>,
@@ -268,41 +267,4 @@ impl Views {
             general::save(&view.settings, key, sent).await
         }
     }
-}
-
-/// The window of `query` on all `rows`: the cursor is the number to skip. `order` is the place in the whole.
-fn cut(query: &PageQuery, rows: Vec<RecordView>) -> Result<Page, Refusal> {
-    let skip: usize = if query.cursor.is_empty() {
-        0
-    } else {
-        query
-            .cursor
-            .parse()
-            .map_err(|_| refuse("bad-arguments", 400, "bad cursor"))?
-    };
-    let size = match query.limit {
-        0 => DEFAULT_PAGE,
-        n => usize::try_from(n).unwrap_or(MAX_PAGE).min(MAX_PAGE),
-    };
-    let mut page = Page::default();
-    page.total = Some(rows.len() as u64);
-    if skip.saturating_add(size) < rows.len() {
-        page.next = (skip + size).to_string();
-    }
-    page.records = rows
-        .into_iter()
-        .enumerate()
-        .skip(skip)
-        .take(size)
-        .map(|(at, mut row)| {
-            let order = Field::new("order", &at.to_string());
-            for v in &mut row.values {
-                if v.path == order.path {
-                    v.clone_from(&order);
-                }
-            }
-            row
-        })
-        .collect();
-    Ok(page)
 }
