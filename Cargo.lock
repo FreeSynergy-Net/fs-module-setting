@@ -591,9 +591,9 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.2.3"
+version = "0.3.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "f7c4712af5ea4d058c40c74fce0ec199e96bc61dceeca6c2e096618921a0ca91"
+checksum = "c78858575f69557b2302070b3932c6b823320d77ee29282529ec9110b6404dfa"
 
 [[package]]
 name = "fs-conformance"
@@ -603,6 +603,18 @@ checksum = "4419ef59f29e0b7666b4ad619f4ef6a606c22cef40ea5b83cccf6448ace92afe"
 dependencies = [
  "async-trait",
  "fs-types",
+]
+
+[[package]]
+name = "fs-interfaces"
+version = "0.5.4"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "751bf1133ad3e673364ff2dc5e04a32c3e8395730c95c231520ec4a7e19d2dea"
+dependencies = [
+ "capnp",
+ "fs-kernel-registry",
+ "fs-types",
+ "semver",
 ]
 
 [[package]]
@@ -673,13 +685,14 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.2.3"
+version = "0.3.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "ba42ae62a51694d5baeaf9df724db0529ee59746b52db6f5c3aad6d817431177"
+checksum = "303dc9b0a72aa7dec9030d49a3ffb7ce8ecd3dd575f280c0b00d50ca4e4366d7"
 dependencies = [
  "async-trait",
  "fs-components-words",
  "fs-conformance",
+ "fs-interfaces",
  "fs-types",
  "serde",
  "toml",

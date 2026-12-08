@@ -11,7 +11,7 @@ publish = ["freesynergy"]
 
 [dependencies]
 # `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
-fs-settings = { version = "0.2.3", registry = "freesynergy" }
+fs-settings = { version = "0.3.1", registry = "freesynergy" }
 # The ONE registry type.
 fs-kernel-registry = { version = "0.5", registry = "freesynergy" }
 # "Is this a place of the system?": the ONE check of it.
