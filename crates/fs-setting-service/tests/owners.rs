@@ -112,7 +112,7 @@ fn a_view_is_never_offered_as_a_frontend() {
         }
         common::mode(&path, 0o644);
     };
-    put("frontends/calendars/calendar-month.metainfo.xml");
+    put("frontends/calendars/calendar.metainfo.xml");
     put("frontends/tasks/board.metainfo.xml");
     // Views: layouts of a frontend package and of a program, none of them a manifest.
     put("frontends/calendars/forms/calendar-week.toml");
@@ -139,7 +139,7 @@ fn a_view_is_never_offered_as_a_frontend() {
     };
     assert_eq!(
         offered("fs.shell.frontend"),
-        ["standard", "board", "calendar-month"]
+        ["standard", "board", "calendar"]
     );
     assert_eq!(offered("fs.look.style"), ["standard", "calm"]);
     assert_eq!(offered("fs.shell.week-start").first().unwrap(), "auto");
