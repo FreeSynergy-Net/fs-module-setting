@@ -27,7 +27,7 @@ const SOURCES: &[(&str, Listed)] = &[
     ("words:week-start", |_| shell_words("words:week-start")),
 ];
 
-/// The end of the file name of a frontend manifest (AppStream); what stands before it is the frontend's id.
+/// The end of the file name of a frontend manifest (`AppStream`); what stands before it is the frontend's id.
 const MANIFEST: &str = ".metainfo.xml";
 
 /// A list `fs-settings` knows itself, asked from it and never copied.
