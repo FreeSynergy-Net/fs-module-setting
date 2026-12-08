@@ -25,6 +25,10 @@ impl Keyed for Says {
 }
 
 impl Declared for Says {
+    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
+        Ok(Vec::new())
+    }
+
     fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
         Catalog::of(
             self.1

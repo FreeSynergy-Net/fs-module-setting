@@ -1,6 +1,6 @@
 [package]
 name = "fs-setting-service"
-description = "FreeSynergy module setting: the parts of the settings service; first part: the sources of the key declarations (trait Declared) and the installed packages as the first source"
+description = "FreeSynergy module setting: the settings service (contract settings and form source on one seat, owner from the module person, keys declared by the installed packages)"
 version.workspace = true
 authors.workspace = true
 repository.workspace = true
@@ -9,19 +9,42 @@ license.workspace = true
 rust-version.workspace = true
 publish = ["freesynergy"]
 
+[features]
+default = ["maker"]
+# `maker()` and `SettingMaker`, for a program that links the module in (`default-features = false, features = ["maker"]`).
+maker = []
+
+[[bin]]
+name = "fs-setting-service"
+path = "src/main.rs"
+
 [dependencies]
+fs-setting = { path = "../fs-setting", version = "0.0.1", registry = "freesynergy" }
+# The doors of the contract `settings`, and fs-rpc under them.
+fs-settings-rpc = { version = "0.5", registry = "freesynergy" }
+fs-rpc = { version = "0.5", registry = "freesynergy" }
+# The owner is the person "me" of the module person, asked from its service and never made up.
+fs-person-service = { version = "0.4", registry = "freesynergy", default-features = false, features = ["client"] }
+# `LocalOwner`; `read_commands` for the packed `data/commands.json`.
+fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
+fs-types = { version = "0.1", registry = "freesynergy" }
+capnp = "0.27"
+tokio = { version = "1", features = ["rt"] }
 # `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
 fs-settings = { version = "0.3.2", registry = "freesynergy" }
 # The ONE registry type.
 fs-kernel-registry = { version = "0.5", registry = "freesynergy" }
 # "Is this a place of the system?": the ONE check of it.
-fs-trusted-path = { version = "0.4", registry = "freesynergy" }
+fs-trusted-path = { version = "0.5", registry = "freesynergy" }
 
 [target.'cfg(unix)'.dependencies]
 # `openat` with `O_NOFOLLOW` without `unsafe`.
 rustix = { version = "1", features = ["fs"] }
 
 [dev-dependencies]
+fs-kernel-registry = { version = "0.5", registry = "freesynergy" }
+tokio = { version = "1", features = ["rt", "net", "time"] }
+fs-module = { version = "0.5.4", registry = "freesynergy" }
 tempfile = "3"
 # A test folder is never the system's: the tests name their own circle of trust.
-fs-trusted-path = { version = "0.4", registry = "freesynergy", features = ["test-support"] }
+fs-trusted-path = { version = "0.5", registry = "freesynergy", features = ["test-support"] }

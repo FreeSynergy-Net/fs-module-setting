@@ -93,6 +93,16 @@ impl Keyed for Packages {
 }
 
 impl Declared for Packages {
+    /// The folders of the programs folder that have a program's name.
+    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
+        let found =
+            std::fs::read_dir(&self.programs).map_err(|e| failed(&self.programs, e.kind()))?;
+        Ok(found
+            .filter_map(Result::ok)
+            .filter_map(|entry| ProgramName::new(entry.file_name().to_str()?).ok())
+            .collect())
+    }
+
     fn declared(&self, program: &ProgramName) -> Result<Catalog, Refusal> {
         let Some(text) = self.text(program)? else {
             return Ok(Catalog::new());

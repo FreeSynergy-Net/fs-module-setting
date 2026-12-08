@@ -2,12 +2,14 @@
 //!
 //! Pattern: Registry (`fs-kernel-registry`) of [`Declared`] strategies; a new source is one object and one `register` call.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use fs_kernel_registry::{Refused, Registry};
 use fs_settings::{Catalog, Coded, ProgramName, SettingCode, SettingKey, keys};
 
 use crate::declared::{Declared, Refusal, own_prefix};
+use crate::log::Log;
+use crate::packages::Packages;
 
 /// The sources the service asks. Without a source every catalog is empty.
 #[derive(Debug, Default)]
@@ -20,6 +22,44 @@ impl Declarations {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// The sources of an installed system. A source that is refused is no source: its code is noted once, no other folder
+    /// is tried.
+    #[must_use]
+    pub fn installed(log: &Log) -> Self {
+        let mut all = Self::new();
+        match Packages::installed() {
+            Ok(packages) => {
+                // The registry is empty here, so the key cannot be taken.
+                let _ = all.register(Box::new(packages));
+            }
+            Err(why) => log.refusal(&why),
+        }
+        all
+    }
+
+    /// Every key of every program a source knows. A program whose answer is refused adds nothing (closed), and its code
+    /// is noted.
+    #[must_use]
+    pub fn catalog(&self, log: &Log) -> Catalog {
+        let mut programs = BTreeSet::new();
+        for source in self.sources.iter() {
+            match source.programs() {
+                Ok(found) => programs.extend(found.iter().map(|p| p.as_str().to_owned())),
+                Err(why) => log.refusal(&why),
+            }
+        }
+        let mut all = Catalog::new();
+        for program in programs.iter().filter_map(|p| ProgramName::new(p).ok()) {
+            let added = self
+                .declared(&program)
+                .and_then(|own| own.iter().try_for_each(|d| all.add(d.clone()).map(drop)));
+            if let Err(why) = added {
+                log.refusal(&why);
+            }
+        }
+        all
     }
 
     /// Adds a source under its own key.

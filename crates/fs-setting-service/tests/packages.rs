@@ -36,6 +36,10 @@ impl Keyed for Says {
 }
 
 impl Declared for Says {
+    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
+        Ok(Vec::new())
+    }
+
     fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
         Catalog::of(
             self.1
@@ -243,4 +247,20 @@ fn the_source_alone_refuses_a_file_that_declares_for_another_owner() {
         .with_text(keys::FILE, "tasks/catalog/settings.toml")
         .with_text(keys::CAUSE, "owner");
     assert_eq!(got.expect_err("refused"), want);
+}
+
+/// What a service reads at its start: every installed program; one with a broken file adds nothing and is noted.
+#[test]
+fn the_catalog_of_a_service_holds_every_readable_program() {
+    let dir = tempfile::tempdir().unwrap();
+    let tasks = file(&[entry("program.tasks", "program.tasks.a", true)]);
+    install(dir.path(), "tasks", &tasks);
+    install(dir.path(), "mail", "not toml [");
+    let noted = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let lines = noted.clone();
+    let log = fs_setting_service::Log::to(move |l| lines.lock().unwrap().push(l.to_owned()));
+    let all = packages(dir.path()).catalog(&log);
+    let keys: Vec<&str> = all.iter().map(|d| d.key.as_str()).collect();
+    assert_eq!(keys, ["program.tasks.a"]);
+    assert_eq!(noted.lock().unwrap().len(), 1);
 }

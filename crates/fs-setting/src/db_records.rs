@@ -2,8 +2,8 @@
 //! `MemoryRecords`: no shipped check, no name folding, no subject check, no lock right (all of that is `ProfileStore`). A blank
 //! lock reason is refused (`bad-arguments`), as the port asks.
 //!
-//! Sync over the store's own runtime: every call panics on a thread that drives a tokio runtime. Async callers run the whole
-//! `ProfileStore` call on a blocking thread (`spawn_blocking`); dropping the last handle of the store panics there too.
+//! Sync over the store's own runtime: a call on a thread that drives a tokio runtime is refused as `unavailable`
+//! (`called-from-async`). Async callers run the whole `ProfileStore` call on a blocking thread (`spawn_blocking`).
 //!
 //! Pattern: Adapter (port <- rows).
 
@@ -37,6 +37,9 @@ impl DbProfileRecords {
         &self,
         call: impl AsyncFnOnce(SettingRows<'_>) -> Result<T, RowsError>,
     ) -> Result<T, Refusal> {
+        if !self.db.callable_here() {
+            return Err(unavailable("called-from-async"));
+        }
         let store: &Store = self.db.writable("instance").map_err(refusal)?;
         self.db
             .run(async {

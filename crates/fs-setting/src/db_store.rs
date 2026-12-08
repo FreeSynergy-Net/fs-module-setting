@@ -16,7 +16,7 @@ use crate::ports::{Coded, DOMAIN, Health, Inspect, SettingCode, SettingRows, Sto
 
 /// The adapter. Build with [`DbSettingsStore::open`].
 pub struct DbSettingsStore {
-    rt: tokio::runtime::Runtime,
+    rt: OwnRuntime,
     pub(crate) store: Option<Store>,
     pub(crate) file: PathBuf,
     pub(crate) health: Health,
@@ -25,6 +25,24 @@ pub struct DbSettingsStore {
     pub(crate) now: Clock,
     pub(crate) os_user: OsUser,
     created: bool,
+}
+
+/// The runtime of a store. Ends in the background, so the last handle of a store may be dropped on any thread, also on one
+/// that drives another runtime. Pattern: RAII guard.
+struct OwnRuntime(Option<tokio::runtime::Runtime>);
+
+impl OwnRuntime {
+    fn get(&self) -> &tokio::runtime::Runtime {
+        self.0.as_ref().expect("only `drop` takes the runtime")
+    }
+}
+
+impl Drop for OwnRuntime {
+    fn drop(&mut self) {
+        if let Some(rt) = self.0.take() {
+            rt.shutdown_background();
+        }
+    }
 }
 
 struct Started {
@@ -70,7 +88,7 @@ impl DbSettingsStore {
             Err(code) => (PathBuf::new(), Started::emergency(code)),
         };
         Ok(Self {
-            rt,
+            rt: OwnRuntime(Some(rt)),
             store: started.store,
             file,
             health: started.health,
@@ -105,7 +123,14 @@ impl DbSettingsStore {
     /// threads (the first drives, the others wait for the driver; tokio 1.54 `Runtime::block_on`, "can be called concurrently from
     /// multiple threads"), and every write is one database transaction anyway. Proof by test: `kc6b_many_threads_many_rounds`.
     pub(crate) fn run<T>(&self, f: impl Future<Output = T>) -> T {
-        self.rt.block_on(f)
+        self.rt.get().block_on(f)
+    }
+
+    /// May THIS thread run a call of the store? False on a thread that drives a tokio runtime (a call would panic there);
+    /// true on a blocking thread. Found by trying an empty call: tokio has no question for it, and `Handle::try_current`
+    /// is also true on a blocking thread.
+    pub(crate) fn callable_here(&self) -> bool {
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run(async {}))).is_ok()
     }
 
     /// The open store, or `read-only{which}` in emergency mode.

@@ -1,22 +1,36 @@
-//! `fs-setting-service`: the service of the module setting. Here so far: where the key declarations come from. The ONE
-//! responsibility of this part: answer, for ONE program, which keys it declares, and refuse everything that is not its own.
+//! `fs-setting-service`: the service of the module setting. Its ONE responsibility: start the module (database, owner, key
+//! declarations) and put its doors on a connection: the contract `settings` and the form source, both on ONE seat.
 //!
-//! Rules: a program gets only keys under `program.<name>.`; the same key from two sources is refused, nothing is merged and no
-//! source wins (so no source can weaken `human_only` of another); a program nobody declares for has the empty catalog (nothing of
-//! it can be set); whatever cannot be read or understood refuses the whole answer.
+//! Rules: the owner comes from the module person, and while it is unknown nobody writes. A program declares only keys under
+//! `program.<name>.`; the same key from two sources is refused; what cannot be read declares nothing. No door for a run.
 //!
-//! Not here (yet): socket, doors, owner. Not here ever: storage, and what a setting is (`fs-settings`).
+//! Not here: storage (`fs-setting`), what a setting is (`fs-settings`), the wire and who may write (`fs-settings-rpc`).
 //!
-//! Pattern: Strategy in a Registry ([`Declared`] behind [`Declarations`]).
+//! Pattern: Facade - this file only declares modules and re-exports.
 
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
 mod declarations;
 mod declared;
+mod doors;
+mod layer;
+mod log;
+#[cfg(feature = "maker")]
+mod maker;
+mod module;
 mod open;
 mod packages;
+mod serve;
+mod whose;
 
 pub use declarations::Declarations;
 pub use declared::{Declared, Refusal};
+pub use doors::SettingService;
+pub use layer::Layer;
+pub use log::Log;
+#[cfg(feature = "maker")]
+pub use maker::{SettingMaker, maker};
+pub use module::SettingModule;
 pub use packages::{MAX_FILE_BYTES, Packages};
+pub use serve::Words;

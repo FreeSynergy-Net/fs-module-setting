@@ -16,6 +16,12 @@ pub trait Declared: Keyed + Send + Sync {
     /// # Errors
     /// A [`Refusal`] when what the source holds for `program` cannot be read, does not fit, or names another owner.
     fn declared(&self, program: &ProgramName) -> Result<Catalog, Refusal>;
+
+    /// The programs this source declares keys for: what a service reads its catalog from.
+    ///
+    /// # Errors
+    /// A [`Refusal`] when the source cannot be listed; then it adds no program.
+    fn programs(&self) -> Result<Vec<ProgramName>, Refusal>;
 }
 
 /// The start of every key `program` may declare: `program.<name>.`.

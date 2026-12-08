@@ -1,6 +1,9 @@
 //! Cut case 13: the records over the instance file. They survive a reopen; a part of a record is refused; a person file gets no
 //! adapter and keeps its record tables empty.
 
+// `Refusal` is the one refusal type of the contract
+#![allow(clippy::result_large_err)]
+
 use std::sync::Arc;
 
 use fs_interfaces::module::{HiddenField, HiddenReason, Value};
@@ -112,4 +115,23 @@ fn a_blank_lock_reason_is_bad_arguments_and_the_lock_stays() {
         assert_eq!(refused.kind, "bad-arguments", "{blank:?}");
     }
     assert_eq!(r.lock_of("settings", "p").unwrap().as_deref(), Some("why"));
+}
+
+/// A call on a thread that drives a runtime is refused, never a panic; on a blocking thread it works, and the last handle may
+/// be dropped in async.
+#[test]
+fn a_call_from_async_is_refused_and_a_blocking_one_works() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = Arc::new(records(&db_file(dir.path())));
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .build()
+        .unwrap();
+    rt.block_on(async move {
+        let refused = r.list("settings").unwrap_err();
+        assert_eq!(refused.kind, "unavailable");
+        let again = r.clone();
+        let listed = tokio::task::spawn_blocking(move || again.list("settings"));
+        assert_eq!(listed.await.unwrap().unwrap(), Vec::<Node>::new());
+        drop(r);
+    });
 }
