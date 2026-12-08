@@ -680,6 +680,16 @@ source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
 checksum = "c909c7b143cc35ee4b0ea06e97e8ad8adc646566f77bd29aa78713f7b7ad3986"
 
 [[package]]
+name = "fs-components-words"
+version = "0.5.6"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-components?rev=1e0629ddded99f119c95df59d371e48f05c7d721#1e0629ddded99f119c95df59d371e48f05c7d721"
+dependencies = [
+ "fs-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "fs-conformance"
 version = "0.1.2"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -720,6 +730,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-decision"
+version = "0.6.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb#2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
+]
+
+[[package]]
 name = "fs-kernel-formats"
 version = "0.6.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -730,9 +749,8 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.6.1"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "e7b736faae07d561616e02ea29e67e3672c48fe0a4950ccb592fd962491b4306"
+version = "0.6.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb#2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb"
 
 [[package]]
 name = "fs-kernel-rights"
@@ -910,7 +928,7 @@ dependencies = [
  "fs-conformance",
  "fs-interfaces",
  "fs-objects",
- "fs-settings",
+ "fs-settings 0.4.0",
  "fs-types",
  "futures",
  "rustix 1.1.6",
@@ -934,7 +952,7 @@ dependencies = [
  "fs-person-service",
  "fs-rpc",
  "fs-setting",
- "fs-settings",
+ "fs-settings 0.4.0",
  "fs-settings-rpc",
  "fs-trusted-path",
  "fs-types",
@@ -952,9 +970,25 @@ source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
 checksum = "4213112a29da22e15ab008229f15b1367b99838ede8ff6b664966035ae0090a6"
 dependencies = [
  "async-trait",
- "fs-components-words",
+ "fs-components-words 0.4.0",
  "fs-conformance",
  "fs-interfaces",
+ "fs-types",
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "fs-settings"
+version = "0.5.6"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-components?rev=1e0629ddded99f119c95df59d371e48f05c7d721#1e0629ddded99f119c95df59d371e48f05c7d721"
+dependencies = [
+ "async-trait",
+ "fs-components-words 0.5.6",
+ "fs-conformance",
+ "fs-interfaces",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types",
  "serde",
  "toml",
@@ -968,9 +1002,10 @@ dependencies = [
  "capnp-rpc",
  "fs-conformance",
  "fs-interfaces",
+ "fs-kernel-decision",
  "fs-module",
  "fs-rpc",
- "fs-settings",
+ "fs-settings 0.5.6",
  "fs-types",
  "futures",
  "rustix 1.1.6",

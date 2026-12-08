@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- Break (SECURITY; W-1, written with AI help, Claude Sonnet 5.5): `fs-settings-rpc` on the new shape of `fs-settings` (`SettingsStore::program_rules`). `SettingsCore` changes through the write rules (`Surface::writable`, then `save_writable`) in the scope it was opened for (`SettingsCore::writing`; without it the own program); their no is passed on: 403 `forbidden` `settings.locked: <reason>` or `settings.global-only` or `settings.no-right`, 422 `invalid` `settings.does-not-fit` (was 409 `conflict` `locked` and 400 `bad-arguments`). The contract `settings` carries no program rules, so the door of the service holds them: no program value of a global-only key is handed out or written, and `RpcSettingsStore::program_rules` is empty.
+- Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): Ändern nur über die Schreibregeln, Ablehnungen unverändert weitergegeben; die Programm-Regeln hält die Tür.
+
 - `fs-settings-rpc` moved here from `fs-kernel-rpc` (head `2fa2b10f`) without change of source (written with AI help, Claude Sonnet 5.5): wire + client cache/watch of contract `settings`, no rule of its own. It takes `fs-rpc` from the registry (0.6.1) instead of a path. The whole workspace is 0.7.0.
 - Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): `fs-settings-rpc` ist ohne Änderung am Quelltext aus `fs-kernel-rpc` hierher gezogen (Head `2fa2b10f`): Leitung + Client-Cache/Watch des Vertrags `settings`, keine eigene Regel. Alle Crates stehen auf 0.7.0.
 
