@@ -10,12 +10,12 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [features]
-# The suite `store` of fs-settings over the database (K-case KC16). Never default: fs-conformance stays out of the normal graph.
+# The suites `store` (K-case KC16) and `profile-records` of fs-settings over the database. Never default: fs-conformance stays out of the normal graph.
 conformance = ["fs-settings/conformance", "dep:fs-conformance"]
 
 [dependencies]
 # The ports (`SettingsStore`, `InstanceStore`) and every rule about settings and profiles.
-fs-settings = { version = "0.3.1", registry = "freesynergy" }
+fs-settings = { version = "0.3.2", registry = "freesynergy" }
 # The rows: `v5::setting`.
 fs-objects = { version = "0.2", registry = "freesynergy", features = ["v5"] }
 fs-types = { version = "0.1", registry = "freesynergy" }

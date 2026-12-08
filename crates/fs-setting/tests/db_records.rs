@@ -90,3 +90,26 @@ fn case13_a_store_in_emergency_mode_answers_unavailable() {
     let kept = r.put("settings", tree("p", "1"));
     assert_eq!(kept.unwrap_err().kind, "unavailable");
 }
+
+#[test]
+fn a_put_after_a_remove_keeps_earlier() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = records(&db_file(dir.path()));
+    r.put("settings", tree("p", "1")).unwrap();
+    r.remove("settings", "p").unwrap();
+    r.put("settings", tree("p", "2")).unwrap();
+    assert_eq!(r.list("settings").unwrap(), vec![tree("p", "2")]);
+    assert_eq!(r.earlier("settings", "p").unwrap(), Some(tree("p", "1")));
+}
+
+#[test]
+fn a_blank_lock_reason_is_bad_arguments_and_the_lock_stays() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = records(&db_file(dir.path()));
+    r.set_lock("settings", "p", Some("why")).unwrap();
+    for blank in ["", "   ", "\n", "\r\n", "\t \n"] {
+        let refused = r.set_lock("settings", "p", Some(blank)).unwrap_err();
+        assert_eq!(refused.kind, "bad-arguments", "{blank:?}");
+    }
+    assert_eq!(r.lock_of("settings", "p").unwrap().as_deref(), Some("why"));
+}

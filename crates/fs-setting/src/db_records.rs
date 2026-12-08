@@ -1,5 +1,9 @@
 //! `DbProfileRecords`: the port `ProfileRecords` of `fs-settings` over the record rows of the INSTANCE database. Plain keeping, as
-//! `MemoryRecords`: no shipped check, no name folding, no subject check, no lock right (all of that is `ProfileStore`).
+//! `MemoryRecords`: no shipped check, no name folding, no subject check, no lock right (all of that is `ProfileStore`). One
+//! difference: a blank lock reason is refused (`bad-arguments`), because the table keeps none.
+//!
+//! Sync over the store's own runtime: every call panics on a thread that drives a tokio runtime. Async callers run the whole
+//! `ProfileStore` call on a blocking thread (`spawn_blocking`); dropping the last handle of the store panics there too.
 //!
 //! Pattern: Adapter (port <- rows).
 
@@ -43,6 +47,11 @@ impl DbProfileRecords {
     }
 }
 
+/// `bad-arguments`: nothing changed.
+fn bad_arguments(detail: &str) -> Refusal {
+    Refusal::of("bad-arguments", 400, detail)
+}
+
 fn refusal(code: Coded<SettingCode>) -> Refusal {
     unavailable(code.erase().name)
 }
@@ -75,6 +84,10 @@ impl ProfileRecords for DbProfileRecords {
     }
 
     fn set_lock(&self, subject: &str, name: &str, reason: Option<&str>) -> Result<(), Refusal> {
+        // The table's `trim` strips spaces only: a reason of newlines or tabs is as blank as an empty one.
+        if reason.is_some_and(|r| r.trim().is_empty()) {
+            return Err(bad_arguments("lock-reason-blank"));
+        }
         self.rows(async |r| r.set_record_lock(subject, name, reason).await)?;
         Ok(())
     }
