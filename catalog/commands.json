@@ -2,6 +2,7 @@
   "module": "settings",
   "version": "0.7.0",
   "contract": "settings",
+  "contract_version": "0.1.0",
   "scope": "own-contract",
   "form_source_level": 1,
   "owner": "optional",
@@ -13,11 +14,31 @@
       "capability": "value.set",
       "object": "Setting",
       "activity": "Update",
+      "access": "write",
+      "help": {
+        "topic": "settings-set",
+        "text": {
+          "en": "Change the chosen setting. Only the owner in person may do this, never a bot. Refused while a lock holds the setting or when the value does not fit it.",
+          "de": "Ändert die gewählte Einstellung. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot. Abgelehnt, solange eine Sperre die Einstellung hält oder wenn der Wert nicht passt."
+        }
+      },
       "params": [
         { "path": "key" },
         { "path": "value", "required": true, "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
       ]
     },
-    { "capability": "value.reset", "object": "Setting", "activity": "Update" }
+    {
+      "capability": "value.reset",
+      "object": "Setting",
+      "activity": "Update",
+      "access": "delete",
+      "help": {
+        "topic": "settings-reset",
+        "text": {
+          "en": "Remove the own value of the chosen setting, so that the value of the layer below applies again. The removed value cannot be taken back here. Only the owner in person may do this, never a bot.",
+          "de": "Entfernt den eigenen Wert der gewählten Einstellung, damit wieder der Wert der Ebene darunter gilt. Der entfernte Wert lässt sich hier nicht zurückholen. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot."
+        }
+      }
+    }
   ]
 }

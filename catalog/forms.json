@@ -34,7 +34,7 @@
       "min": "number",
       "max": "number",
       "layer": "text",
-      "locked": "flag",
+      "locked": "bool",
       "lock-reason": "text",
       "order": "number",
       "kind": "text",
