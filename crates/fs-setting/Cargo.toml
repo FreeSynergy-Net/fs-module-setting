@@ -15,7 +15,7 @@ conformance = ["fs-settings/conformance", "dep:fs-conformance"]
 
 [dependencies]
 # The ports (`SettingsStore`, `InstanceStore`) and every rule about settings and profiles.
-fs-settings = { version = "0.5", registry = "freesynergy" }
+fs-settings = { version = "0.6", registry = "freesynergy" }
 # The rows: `v5::setting`.
 fs-objects = { version = "0.2.1", registry = "freesynergy", features = ["v5"] }
 fs-types = { version = "0.1", registry = "freesynergy" }

@@ -15,8 +15,8 @@ conformance = ["fs-settings/conformance"]
 [dependencies]
 fs-rpc = { version = "0.6.1", registry = "freesynergy" }
 # Versions from the registry `freesynergy`, taken by a range.
-# The new shape of fs-settings (`SettingsStore::program_rules`): the number is set when it is released (see `[patch]` in the workspace).
-fs-settings = { version = "0.5.6", registry = "freesynergy" }
+# The new shape of fs-settings (`SettingsStore::program_rules`, write rules, program rules).
+fs-settings = { version = "0.6", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 # the answer of the write rules (`Ruling`, `Why`): the module passes it on as it is.
 fs-kernel-decision = { version = "0.6.3", registry = "freesynergy" }
