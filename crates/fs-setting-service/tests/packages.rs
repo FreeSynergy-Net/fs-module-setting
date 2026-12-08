@@ -7,11 +7,12 @@ mod common;
 
 use std::fs;
 
-use common::{code, file, install, packages, program};
+use common::{code, file, install, packages, program, source};
 use fs_kernel_registry::Keyed;
 use fs_setting_service::{Declared, MAX_FILE_BYTES, Refusal};
 use fs_settings::{
-    Catalog, Declaration, GroupId, Kind, Place, ProgramName, SettingCode, SettingKey, Value,
+    Catalog, Coded, Declaration, GroupId, Kind, Place, ProgramName, SettingCode, SettingKey, Value,
+    keys,
 };
 
 fn key(text: &str) -> SettingKey {
@@ -226,4 +227,20 @@ fn what_is_unclear_is_refused() {
         let got = packages(dir.path()).declared(&program("tasks"));
         assert_eq!(code(got), expected, "{what}");
     }
+}
+
+/// The source ALONE: `Declarations` checks the name of every key again, so only this row sees the owner check of `Packages`.
+#[test]
+fn the_source_alone_refuses_a_file_that_declares_for_another_owner() {
+    let dir = tempfile::tempdir().unwrap();
+    install(
+        dir.path(),
+        "tasks",
+        &file(&[entry("program.notes", "program.notes.x", false)]),
+    );
+    let got = source(dir.path()).unwrap().declared(&program("tasks"));
+    let want = Coded::new(SettingCode::CatalogInvalid)
+        .with_text(keys::FILE, "tasks/catalog/settings.toml")
+        .with_text(keys::CAUSE, "owner");
+    assert_eq!(got.expect_err("refused"), want);
 }
