@@ -1,12 +1,52 @@
-//! The person's program rules are held at the door of the contract `settings`, which cannot carry them to the client.
+//! The person's program rules and the floors of the declarations are held at the door of the contract `settings`, which cannot carry them to the client.
 //!
 //! Pattern: none (tests).
 
 mod support;
 
-use fs_settings::{MemoryStore, Place, ProgramRule, ProgramRules, Raw, Scope, SettingsStore};
-use fs_settings_rpc::RpcSettingsStore;
-use support::{code, dir, key, person, program, times};
+use std::sync::Arc;
+
+use fs_settings::{
+    Catalog, Declaration, GroupId, Kind, MemoryStore, Place, ProgramRule, ProgramRules, Raw, Scope,
+    SettingsStore, Value,
+};
+use fs_settings_rpc::{RpcSettingsStore, SettingsService};
+use support::{code, dir, key, person, program, serve_on, times};
+
+#[test]
+fn a_floor_global_key_is_refused_for_a_program_without_any_rule_of_the_person() {
+    let d = dir();
+    let store = MemoryStore::new();
+    let k = key("fs.sync.server");
+    let declared = Declaration::new(
+        k.clone(),
+        Kind::Flag,
+        Value::Flag(false),
+        GroupId::new("sync").unwrap(),
+    )
+    .global_by_nature();
+    let catalog = Catalog::of(vec![declared]).unwrap();
+    let s = store.clone();
+    let server = serve_on(&d.path().join("s.sock"), move || {
+        let port: Arc<dyn SettingsStore> = Arc::new(s);
+        let mut service = SettingsService::<_, MemoryStore>::new_os_user_is_person(port, None);
+        service.catalog = catalog;
+        service
+    });
+    let c = RpcSettingsStore::open(&server.socket, &program("tasks"), times());
+    let own = Scope::Program(program("tasks"));
+    let on = Raw::Bool(true);
+    let refused = c.write(&own, Place::Profile, 0, &k, Some(&on)).unwrap_err();
+    assert_eq!(code(&refused), "global-only");
+    assert!(store.profile(&own, Place::Profile, 0).values.is_empty());
+    // a value that is stored all the same is not handed to the program
+    store.write(&own, Place::Profile, 0, &k, Some(&on)).unwrap();
+    c.stamp();
+    assert!(c.profile(&own, Place::Profile, 0).values.is_empty());
+    // for everybody it may be changed
+    c.write(&Scope::General, Place::Profile, 0, &k, Some(&on))
+        .unwrap();
+}
 
 #[test]
 fn a_program_neither_writes_nor_counts_a_global_only_value() {

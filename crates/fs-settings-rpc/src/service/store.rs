@@ -124,8 +124,9 @@ where
             }
         } else {
             let port = self.shared.svc.person.clone();
+            let guard = self.shared.guard.clone();
             blocking(move || {
-                let held = Overrides::of(port.program_rules());
+                let held = Overrides::of(port.program_rules(), guard.catalog());
                 held.screen(&scope, port.profile(&scope, place, profile))
             })
             .await?
@@ -157,8 +158,13 @@ where
             Some(read_raw(p.get_value()?).map_err(|c| err(&c))?)
         };
         let port = self.shared.svc.person.clone();
+        let guard = self.shared.guard.clone();
         let stamp = blocking(move || {
-            Overrides::of(port.program_rules()).admit(&scope, &key, raw.as_ref())?;
+            Overrides::of(port.program_rules(), guard.catalog()).admit(
+                &scope,
+                &key,
+                raw.as_ref(),
+            )?;
             port.write(&scope, place, profile, &key, raw.as_ref())?;
             Ok::<u64, Coded<SettingCode>>(port.stamp().0)
         })

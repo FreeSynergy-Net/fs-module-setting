@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- SECURITY (K3 of the review of SM-R; written with AI help, Claude Sonnet 5.5): a deliberate change in the moved crate `fs-settings-rpc` - the door of the service holds the floor of a declaration too (`by-nature = global`, `ProgramRules::for_declaration` with the door's catalog), at reading and at writing.
+- Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): die Tür hält jetzt auch die feste Untergrenze einer Angabe (nur global), beim Lesen und beim Schreiben; bewusste Änderung am umgezogenen Crate.
 - Break (SECURITY; W-1, written with AI help, Claude Sonnet 5.5): `fs-settings-rpc` on the new shape of `fs-settings` (`SettingsStore::program_rules`). `SettingsCore` changes through the write rules (`Surface::writable`, then `save_writable`) in the scope it was opened for (`SettingsCore::writing`; without it the own program); their no is passed on: 403 `forbidden` `settings.locked: <reason>` or `settings.global-only` or `settings.no-right`, 422 `invalid` `settings.does-not-fit` (was 409 `conflict` `locked` and 400 `bad-arguments`). The contract `settings` carries no program rules, so the door of the service holds them: no program value of a global-only key is handed out or written, and `RpcSettingsStore::program_rules` is empty.
 - Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): Ändern nur über die Schreibregeln, Ablehnungen unverändert weitergegeben; die Programm-Regeln hält die Tür.
 

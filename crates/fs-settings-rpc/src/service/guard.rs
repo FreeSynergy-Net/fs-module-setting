@@ -44,6 +44,11 @@ impl Guard {
         }
     }
 
+    /// The keys this door knows.
+    pub(crate) fn catalog(&self) -> &Catalog {
+        self.settings.catalog()
+    }
+
     fn surface(&self, actor: Actor) -> Surface<'_> {
         Surface::new(&self.settings, actor)
     }
