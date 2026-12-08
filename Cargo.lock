@@ -591,9 +591,9 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "c78858575f69557b2302070b3932c6b823320d77ee29282529ec9110b6404dfa"
+checksum = "b41accaa94c0a28289073b0719e43bdcfaf66660a55af1c6abd0487b202cdcb5"
 
 [[package]]
 name = "fs-conformance"
@@ -625,9 +625,9 @@ checksum = "938718e308210aa71c94f1c630864c625b761629f07020b832d8b1d62f47a4c0"
 
 [[package]]
 name = "fs-object-model"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "343b680863c5db35415370bdd4b925846109703424a27bb4639dbce6b2cbe7bd"
+checksum = "c77e92c82579d6db1a58e573d391ad6741f74d3c44c4f0a99555b5aafc852fd5"
 dependencies = [
  "chrono",
  "serde",
@@ -636,9 +636,9 @@ dependencies = [
 
 [[package]]
 name = "fs-objects"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "d28744064d6da57fddf21a1872d9b9a7040bcf34c9662349a09c2f3d71e8335f"
+checksum = "e9b7fcffa0b8ac5088c923853134157b9ee777a43eb4f764815ede726fb6097d"
 dependencies = [
  "async-trait",
  "base64",
@@ -662,6 +662,7 @@ name = "fs-setting"
 version = "0.0.1"
 dependencies = [
  "fs-conformance",
+ "fs-interfaces",
  "fs-objects",
  "fs-settings",
  "fs-types",
@@ -685,9 +686,9 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "303dc9b0a72aa7dec9030d49a3ffb7ce8ecd3dd575f280c0b00d50ca4e4366d7"
+checksum = "6e4e8f69cf937f7528027b1cc0f203facd6ed29e019808ca7e3acf69946fd36a"
 dependencies = [
  "async-trait",
  "fs-components-words",
