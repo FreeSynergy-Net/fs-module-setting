@@ -97,6 +97,7 @@ impl SettingModule {
         .map_err(|c| io::Error::other(c.erase().name))?
         .with_os_user(Arc::new({
             // The caller of the call under way, else the service's own user: the transport admits no other.
+            // The change log therefore records the service's own OS user; this line must change if the transport ever admits another one.
             let own = system_os_user();
             move || current_os_user().or_else(|| own())
         }));
