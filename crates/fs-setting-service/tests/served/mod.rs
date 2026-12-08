@@ -12,15 +12,17 @@ use fs_interfaces::owner::{LocalOwner, OwnerProblem};
 use fs_kernel_service_shell::{Words, serve};
 use fs_setting_service::{Declarations, Declared, Layer, Log, Refusal, SettingModule};
 use fs_settings::{
-    Catalog, Declaration, GroupId, Kind, ProgramName, SettingCode, SettingKey, Value,
+    Catalog, Declaration, GroupId, Kind, Owner, OwnerKind, SettingCode, SettingKey, Value,
 };
 use fs_settings_rpc::{ClientTimes, RpcInstanceAdmin, RpcSettingsStore};
 use fs_types::coded::Param;
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 pub const THEME: &str = "program.settings.theme";
+pub const LOOK: &str = "fs.look.theme";
+pub const TASKS: &str = "program.tasks.compact";
 
-/// Declares one flag of the program `fs-settings`.
+/// Declares one flag each of the program `fs-settings`, the program `tasks` and the framework.
 struct Theme;
 
 impl fs_kernel_registry::Keyed for Theme {
@@ -30,17 +32,27 @@ impl fs_kernel_registry::Keyed for Theme {
 }
 
 impl Declared for Theme {
-    fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
-        Catalog::of(vec![Declaration::new(
-            key(),
-            Kind::Flag,
-            Value::Flag(false),
-            GroupId::new("look")?,
-        )])
+    fn declared(&self, owner: &Owner) -> Result<Catalog, Refusal> {
+        let mut all = Vec::new();
+        for text in [THEME, LOOK, TASKS] {
+            if text.starts_with(&format!("{}.{}.", owner.kind().prefix(), owner.name())) {
+                all.push(Declaration::new(
+                    SettingKey::parse(text)?,
+                    Kind::Flag,
+                    Value::Flag(false),
+                    GroupId::new("look")?,
+                ));
+            }
+        }
+        Catalog::of(all)
     }
 
-    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
-        Ok(vec![ProgramName::new("fs-settings")?])
+    fn owners(&self) -> Result<Vec<Owner>, Refusal> {
+        Ok(vec![
+            Owner::new(OwnerKind::Program, "settings")?,
+            Owner::new(OwnerKind::Program, "tasks")?,
+            Owner::new(OwnerKind::Framework, "look")?,
+        ])
     }
 }
 
@@ -146,4 +158,59 @@ pub fn cause(code: &fs_settings::Coded<SettingCode>) -> Option<String> {
         Param::Text(t) if k == fs_settings::keys::CAUSE => Some(t.clone()),
         _ => None,
     })
+}
+
+/// One row of a page: id, value, layer, number of commands it offers.
+pub type Row = (String, String, String, u32);
+
+/// The page of `scope` in `form`, or the detail of the problem.
+pub async fn page(
+    source: &form_source::Client,
+    form: &str,
+    scope: &str,
+) -> Result<Vec<Row>, String> {
+    let mut ask = source.page_request();
+    ask.get().set_form(form);
+    ask.get().set_scope(scope);
+    let why = |e: capnp::Error| {
+        fs_rpc::Problem::from_error(&e).map_or_else(|| e.to_string(), |p| p.detail)
+    };
+    let answer = ask.send().promise.await.map_err(why)?;
+    let mut rows = Vec::new();
+    let page = answer.get().unwrap().get_page().unwrap();
+    for record in page.get_records().unwrap() {
+        let field = |path: &str| {
+            record
+                .get_values()
+                .unwrap()
+                .iter()
+                .find(|v| v.get_path().unwrap() == path)
+                .map(|v| v.get_text().unwrap().to_string().unwrap())
+                .unwrap_or_default()
+        };
+        rows.push((
+            record.get_id().unwrap().to_string().unwrap(),
+            field("value"),
+            field("layer"),
+            record.get_may().unwrap().len(),
+        ));
+    }
+    Ok(rows)
+}
+
+/// Sends `value.set`; `Err` is the detail of the problem.
+pub async fn set(source: &form_source::Client, record: &str, value: &str) -> Result<(), String> {
+    let mut ask = source.invoke_request();
+    ask.get().set_command("value.set");
+    ask.get().set_record(record);
+    let mut args = ask.get().init_args(1);
+    args.reborrow().get(0).set_path("value");
+    args.get(0).set_text(value);
+    let answer = ask.send().promise.await.map_err(|e| e.to_string())?;
+    let answer = answer.get().unwrap();
+    if answer.get_failed() {
+        let why = fs_rpc::Problem::read(answer.get_problem().unwrap()).unwrap();
+        return Err(why.detail);
+    }
+    Ok(())
 }

@@ -7,8 +7,9 @@ use fs_settings::{
     Catalog, Declaration, GroupId, Kind, ProgramName, SettingCode, SettingKey, Value,
 };
 
-fn program(name: &str) -> ProgramName {
-    ProgramName::new(name).unwrap()
+fn program(name: &str) -> fs_settings::Owner {
+    let short = ProgramName::new(name).unwrap();
+    fs_settings::Owner::new(fs_settings::OwnerKind::Program, short.as_str()).unwrap()
 }
 
 fn key(text: &str) -> SettingKey {
@@ -25,11 +26,11 @@ impl Keyed for Says {
 }
 
 impl Declared for Says {
-    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
+    fn owners(&self) -> Result<Vec<fs_settings::Owner>, Refusal> {
         Ok(Vec::new())
     }
 
-    fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
+    fn declared(&self, _: &fs_settings::Owner) -> Result<Catalog, Refusal> {
         Catalog::of(
             self.1
                 .iter()

@@ -5,7 +5,7 @@
 //! - guarded `a_bot_does_not_see_a_human_only_setting`, `a_bot_cannot_set_a_human_only_setting`: rpc `module_core`, same names.
 //! - guarded `counter_rules_that_allow_everything_let_the_bot_in`: rpc `counter_rules_that_allow_everything_show_it_but_the_target_still_refuses`.
 //! - guarded `the_hub_runs_on_the_same_capability`: here `the_owner_writes_through_both_doors_of_one_socket`.
-//! - guarded `without_the_module_person_only_the_form_source_stays_off`: here `unowned` (all three).
+//! - guarded `without_the_module_person_only_the_form_source_stays_off`: here `unowned` and `forms`.
 //! - `guarded_blocking` `a_set_over_the_form_source_does_not_stop_the_loop`: here `the_owner_writes_through_both_doors..` (off the
 //!   loop thread) + rpc `kb21_a_blocking_port_does_not_stop_other_callers` (the hub; not timed at the form source).
 //! - `guarded_blocking` `without_a_place_for_the_module_person_the_owner_is_unreachable`: fs-person-service

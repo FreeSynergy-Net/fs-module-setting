@@ -7,19 +7,23 @@ use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use fs_rpc::{Caller, Guarded, Start, prepare_data_dir};
-use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock};
-use fs_settings::{Catalog, Health, ProgramName, SettingsStore};
-use fs_settings_rpc::{SettingsCore, SettingsService, claim_line, current_os_user, refused_line};
-use fs_types::PersonRef;
+use fs_rpc::handled::Handled;
+use fs_rpc::{Caller, Guarded, Ports, Start, prepare_data_dir};
+use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock, system_os_user};
+use fs_settings::{Catalog, Health, SettingsStore};
+use fs_settings_rpc::{SettingsService, claim_line, current_os_user, refused_line};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 use crate::declarations::Declarations;
 use crate::doors::SettingService;
 use crate::layer::Layer;
 use crate::log::Log;
+use crate::parts::SettingParts;
+use crate::rights::{HumanOnlyKeys, rules_of};
+use crate::views::Views;
 
-/// The program whose own settings the form source shows.
-const PROGRAM: &str = "fs-settings";
+/// Stands in the form views while there is no owner. Nobody acts as it, and the door refuses every change before.
+const NOBODY: &str = "urn:fs:owner:not-known-yet";
 
 /// The module before it is built.
 #[derive(Clone)]
@@ -32,7 +36,8 @@ pub struct SettingModule {
 /// What was read from disk, off the runtime.
 struct Opened {
     hub: SettingsService<DbSettingsStore, DbSettingsStore>,
-    form: Option<SettingsCore<DbSettingsStore>>,
+    views: Views,
+    catalog: Catalog,
 }
 
 impl SettingModule {
@@ -61,25 +66,28 @@ impl SettingModule {
         let data = prepare_data_dir(start.data())?;
         let owner = start.owner().cloned();
         let (module, opening) = (self.clone(), owner.clone());
-        let opened = tokio::task::spawn_blocking(move || module.open(data, opening))
+        let opened = tokio::task::spawn_blocking(move || module.open(data, opening.as_ref()))
             .await
             .map_err(io::Error::other)??;
-        // Whom a connection acts for: the owner; while there is none, the person of its OS user, who may read and nothing else.
-        let ports = start.ports_with(move |caller: &Caller| {
-            owner
-                .clone()
-                .or_else(|| Some(fs_settings_rpc::person_of(caller)))
-        });
-        let hub = opened.hub.callers_with(|_| ports);
-        // The form door gets the seat of the hub's ports; `Start::ports` is the same actor source with the same person.
-        let form = opened
-            .form
-            .map(|core| start.ports().map(|ports| Guarded::new(core, ports)))
-            .transpose()?;
+        // Whom a connection acts for: the owner; while there is none, the person of its OS user, who may read and nothing
+        // else. Both doors ask the same function.
+        let ports = |owner: Option<PersonRef>| -> Ports {
+            start.ports_with(move |caller: &Caller| {
+                owner
+                    .clone()
+                    .or_else(|| Some(fs_settings_rpc::person_of(caller)))
+            })
+        };
+        let hub_ports = ports(owner.clone());
+        let hub = opened.hub.callers_with(|_| hub_ports);
+        let rules = rules_of(owner.clone(), HumanOnlyKeys::of(&opened.catalog));
+        let core = Handled::new(SettingParts::new(opened.views, rules)?)
+            .map_err(|why| io::Error::other(why.detail))?;
+        let form = Guarded::new(core, ports(owner));
         Ok(SettingService { hub, form })
     }
 
-    fn open(self, data: PathBuf, owner: Option<PersonRef>) -> io::Result<Opened> {
+    fn open(self, data: PathBuf, owner: Option<&PersonRef>) -> io::Result<Opened> {
         let store = DbSettingsStore::open(
             &DbPlace::Dir(data),
             self.layer.is_instance(),
@@ -87,7 +95,11 @@ impl SettingModule {
             system_clock(),
         )
         .map_err(|c| io::Error::other(c.erase().name))?
-        .with_os_user(Arc::new(current_os_user));
+        .with_os_user(Arc::new({
+            // The caller of the call under way, else the service's own user: the transport admits no other.
+            let own = system_os_user();
+            move || current_os_user().or_else(|| own())
+        }));
         // A broken or newer file: the service runs on the built-in defaults, and says why.
         if let Health::Defaults(codes) = store.health() {
             for code in &codes {
@@ -96,34 +108,38 @@ impl SettingModule {
         }
         let store = Arc::new(store);
         let instance = self.layer.is_instance().then(|| store.clone());
+        // Read once: every owner, each whole.
+        let declared = self.declarations.by_owner(&self.log);
+        let mut catalog = Catalog::new();
+        for d in declared.iter().flat_map(|(_, own)| own.iter()) {
+            catalog
+                .add(d.clone())
+                .map_err(|c| io::Error::other(c.erase().name))?;
+        }
         // On purpose: the transport admits the service's own OS user only, and the owner is the administrator.
         let mut hub = SettingsService::new_os_user_is_person(store.clone(), instance);
-        hub.owner.clone_from(&owner);
-        hub.catalog = self.declarations.catalog(&self.log);
+        hub.owner = owner.cloned();
+        hub.catalog = catalog.clone();
         let log = self.log.clone();
         hub.claimed_by = Some(Arc::new(move |by: &str| log.note(&claim_line(by))));
         let log = self.log.clone();
         hub.refused_note = Some(Arc::new(move |code: &str| log.note(&refused_line(code))));
-        let form = if let Some(owner) = owner {
-            Some(self.form(store, owner)?)
-        } else {
+        if owner.is_none() {
             self.log
-                .note("the owner is unknown: nobody writes, the form source refuses");
-            None
+                .note("the owner is unknown: everything is read only");
+        }
+        let nobody = PersonRef {
+            id: Reference::parse(NOBODY).map_err(|_| io::Error::other(NOBODY))?,
+            art: PersonArt::Person,
+            abzug: None,
         };
-        Ok(Opened { hub, form })
-    }
-
-    fn form(
-        &self,
-        store: Arc<DbSettingsStore>,
-        owner: PersonRef,
-    ) -> io::Result<SettingsCore<DbSettingsStore>> {
-        let program = ProgramName::new(PROGRAM).map_err(|c| io::Error::other(c.erase().name))?;
-        let own = self.declarations.declared(&program).unwrap_or_else(|why| {
-            self.log.refusal(&why);
-            Catalog::new()
-        });
-        Ok(SettingsCore::new(program, own, store, owner))
+        // Here, off the runtime: a view reads the store when it is made.
+        let views = Views::of(&declared, &store, owner, &nobody)
+            .map_err(|why| io::Error::other(why.detail))?;
+        Ok(Opened {
+            hub,
+            views,
+            catalog,
+        })
     }
 }

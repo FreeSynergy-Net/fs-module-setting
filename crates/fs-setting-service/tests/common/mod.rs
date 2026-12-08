@@ -8,8 +8,9 @@ use fs_setting_service::{Declarations, Packages, Refusal};
 use fs_settings::{Catalog, CatalogPlace, ProgramName, SettingCode};
 use fs_trusted_path::{Owner, SystemPlaces, Trust};
 
-pub fn program(name: &str) -> ProgramName {
-    ProgramName::new(name).unwrap()
+pub fn program(name: &str) -> fs_settings::Owner {
+    let short = ProgramName::new(name).unwrap();
+    fs_settings::Owner::new(fs_settings::OwnerKind::Program, short.as_str()).unwrap()
 }
 
 pub fn file(entries: &[String]) -> String {
@@ -36,10 +37,19 @@ pub fn install(root: &Path, name: &str, text: &str) {
 
 /// `root` is the one system place; the user who runs the test counts as the system.
 pub fn source(root: &Path) -> Result<Packages, Refusal> {
+    source_in(root, root)
+}
+
+/// `system` is the one system place, `programs` the folder of the program packages in it.
+#[allow(dead_code)]
+pub fn source_in(system: &Path, programs: &Path) -> Result<Packages, Refusal> {
     let me = tempfile::tempdir().unwrap();
     let uid = fs::metadata(me.path()).unwrap().uid();
     let trust = Trust::for_test(vec![Owner::uid(uid)]);
-    Packages::within(SystemPlaces::for_test(vec![root.to_owned()], trust), root)
+    Packages::within(
+        SystemPlaces::for_test(vec![system.to_owned()], trust),
+        programs,
+    )
 }
 
 pub fn packages(root: &Path) -> Declarations {

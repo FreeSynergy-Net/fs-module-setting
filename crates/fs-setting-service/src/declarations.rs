@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use fs_kernel_registry::{Refused, Registry};
-use fs_settings::{Catalog, Coded, ProgramName, SettingCode, SettingKey, keys};
+use fs_settings::{Catalog, Coded, Owner, SettingCode, SettingKey, keys};
 
 use crate::declared::{Declared, Refusal, own_prefix};
 use crate::log::Log;
@@ -24,42 +24,37 @@ impl Declarations {
         Self::default()
     }
 
-    /// The sources of an installed system. A source that is refused is no source: its code is noted once, no other folder
+    /// The sources of an installed system. A folder that is refused is no source: its code is noted once, no other folder
     /// is tried.
     #[must_use]
     pub fn installed(log: &Log) -> Self {
         let mut all = Self::new();
-        match Packages::installed() {
-            Ok(packages) => {
-                // The registry is empty here, so the key cannot be taken.
-                let _ = all.register(Box::new(packages));
-            }
-            Err(why) => log.refusal(&why),
-        }
+        // The registry is empty here, so the key cannot be taken.
+        let _ = all.register(Box::new(Packages::installed(log)));
         all
     }
 
-    /// Every key of every program a source knows. A program whose answer is refused adds nothing (closed), and its code
-    /// is noted.
+    /// What every owner a source knows declares, owner by owner, each one whole. An owner whose answer is refused adds
+    /// nothing (closed), and its code is noted.
     #[must_use]
-    pub fn catalog(&self, log: &Log) -> Catalog {
-        let mut programs = BTreeSet::new();
+    pub fn by_owner(&self, log: &Log) -> Vec<(Owner, Catalog)> {
+        let mut owners = BTreeSet::new();
         for source in self.sources.iter() {
-            match source.programs() {
-                Ok(found) => programs.extend(found.iter().map(|p| p.as_str().to_owned())),
+            match source.owners() {
+                Ok(found) => owners.extend(found),
                 Err(why) => log.refusal(&why),
             }
         }
-        let mut all = Catalog::new();
-        for program in programs.iter().filter_map(|p| ProgramName::new(p).ok()) {
-            let added = self
-                .declared(&program)
-                .and_then(|own| own.iter().try_for_each(|d| all.add(d.clone()).map(drop)));
-            if let Err(why) = added {
-                log.refusal(&why);
-            }
-        }
-        all
+        owners
+            .into_iter()
+            .filter_map(|owner| match self.declared(&owner) {
+                Ok(own) => Some((owner, own)),
+                Err(why) => {
+                    log.refusal(&why);
+                    None
+                }
+            })
+            .collect()
     }
 
     /// Adds a source under its own key.
@@ -71,18 +66,18 @@ impl Declarations {
         Ok(self)
     }
 
-    /// One catalog of what all sources declare for `program`. The sources are not trusted to keep the name rule: it is checked
+    /// One catalog of what all sources declare for `owner`. The sources are not trusted to keep the name rule: it is checked
     /// here again.
     ///
     /// # Errors
     /// The refusal of a source; `catalog-invalid` (`cause` = `owner`) for a key under another name; `catalog-clash` (`key`,
     /// `first`, `second` = the two sources) for a key two sources declare, even when both say the same.
-    pub fn declared(&self, program: &ProgramName) -> Result<Catalog, Refusal> {
-        let own = own_prefix(program);
+    pub fn declared(&self, owner: &Owner) -> Result<Catalog, Refusal> {
+        let own = own_prefix(owner);
         let mut all = Catalog::new();
         let mut from: BTreeMap<SettingKey, &str> = BTreeMap::new();
         for source in self.sources.iter() {
-            for d in source.declared(program)?.iter() {
+            for d in source.declared(owner)?.iter() {
                 if !d.key.as_str().starts_with(&own) {
                     return Err(Coded::new(SettingCode::CatalogInvalid)
                         .with_text(keys::FILE, source.key())

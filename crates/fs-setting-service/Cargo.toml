@@ -21,33 +21,40 @@ path = "src/main.rs"
 [dependencies]
 fs-setting = { path = "../fs-setting", version = "0.0.1", registry = "freesynergy" }
 # The doors of the contract `settings`, and fs-rpc under them.
-fs-settings-rpc = { version = "0.5", registry = "freesynergy" }
-fs-rpc = { version = "0.5", registry = "freesynergy" }
+fs-settings-rpc = { version = "0.6.0", registry = "freesynergy" }
+fs-rpc = { version = "0.6.0", registry = "freesynergy" }
 # How every module service starts: words, owner, socket, signals, exit code.
-fs-kernel-service-shell = { version = "0.5", registry = "freesynergy" }
+fs-kernel-service-shell = { version = "0.6.0", registry = "freesynergy" }
+# The base of every module: owner-only rights, the form table, refusals and arguments.
+fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-service-kit = { version = "0.6.0", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
-fs-person-service = { version = "0.4", registry = "freesynergy", default-features = false, features = ["client"] }
-# `LocalOwner`; `read_commands` for the packed `data/commands.json`.
-fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
+fs-person-service = { version = "0.5.0", registry = "freesynergy", default-features = false, features = ["client"] }
+# `LocalOwner`; `read_commands` for the packed `catalog/commands.json`.
+fs-interfaces = { version = "0.6.1", registry = "freesynergy" }
+fs-module = { version = "0.6.1", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
 tokio = { version = "1", features = ["rt"] }
 # `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
-fs-settings = { version = "0.3.2", registry = "freesynergy" }
+fs-settings = { version = "0.4", registry = "freesynergy" }
+# The forms of the packed catalog are data: name and version are read from it.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 # The ONE registry type.
-fs-kernel-registry = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.6.1", registry = "freesynergy" }
 # "Is this a place of the system?": the ONE check of it.
-fs-trusted-path = { version = "0.5", registry = "freesynergy" }
+fs-trusted-path = { version = "0.6.0", registry = "freesynergy" }
 
 [target.'cfg(unix)'.dependencies]
 # `openat` with `O_NOFOLLOW` without `unsafe`.
 rustix = { version = "1", features = ["fs"] }
 
 [dev-dependencies]
-fs-kernel-registry = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.6.1", registry = "freesynergy" }
 tokio = { version = "1", features = ["rt", "net", "time"] }
-fs-module = { version = "0.6.0", registry = "freesynergy" }
+fs-module = { version = "0.6.1", registry = "freesynergy" }
 tempfile = "3"
 # A test folder is never the system's: the tests name their own circle of trust.
-fs-trusted-path = { version = "0.5", registry = "freesynergy", features = ["test-support"] }
+fs-trusted-path = { version = "0.6.0", registry = "freesynergy", features = ["test-support"] }

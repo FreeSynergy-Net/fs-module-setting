@@ -13,7 +13,7 @@ use crate::doors::SettingService;
 use crate::module::SettingModule;
 
 /// The declaration of the module: its commands, and that it starts without an owner (then nothing changes).
-pub(crate) const DECLARATION: &str = include_str!("../data/commands.json");
+pub(crate) const DECLARATION: &str = crate::parts::COMMANDS;
 
 impl ModuleService for SettingModule {
     fn module(&self) -> ModuleName {

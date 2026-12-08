@@ -11,8 +11,7 @@ use common::{code, file, install, packages, program, source};
 use fs_kernel_registry::Keyed;
 use fs_setting_service::{Declared, MAX_FILE_BYTES, Refusal};
 use fs_settings::{
-    Catalog, Coded, Declaration, GroupId, Kind, Place, ProgramName, SettingCode, SettingKey, Value,
-    keys,
+    Catalog, Coded, Declaration, GroupId, Kind, Place, SettingCode, SettingKey, Value, keys,
 };
 
 fn key(text: &str) -> SettingKey {
@@ -36,11 +35,11 @@ impl Keyed for Says {
 }
 
 impl Declared for Says {
-    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
+    fn owners(&self) -> Result<Vec<fs_settings::Owner>, Refusal> {
         Ok(Vec::new())
     }
 
-    fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
+    fn declared(&self, _: &fs_settings::Owner) -> Result<Catalog, Refusal> {
         Catalog::of(
             self.1
                 .iter()
@@ -259,8 +258,12 @@ fn the_catalog_of_a_service_holds_every_readable_program() {
     let noted = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
     let lines = noted.clone();
     let log = fs_setting_service::Log::to(move |l| lines.lock().unwrap().push(l.to_owned()));
-    let all = packages(dir.path()).catalog(&log);
-    let keys: Vec<&str> = all.iter().map(|d| d.key.as_str()).collect();
+    let all = packages(dir.path()).by_owner(&log);
+    let keys: Vec<&str> = all
+        .iter()
+        .flat_map(|(_, own)| own.iter())
+        .map(|d| d.key.as_str())
+        .collect();
     assert_eq!(keys, ["program.tasks.a"]);
     assert_eq!(noted.lock().unwrap().len(), 1);
 }

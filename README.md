@@ -14,7 +14,7 @@ contract (`fs-settings-rpc`), the keys of other programs, drawing, forms and tex
 ## Crates
 
 - `fs-setting`: `DbSettingsStore` (the store ports over the database), where the database file lies, `repair`.
-- `fs-setting-service`: the service: the contract `settings` and the form source on one socket and one seat, the owner from the module person (unknown owner: reading works, every change is refused with the reason `owner-not-known-yet`), `--instance-layer` for the instance's database, no door for a run, `maker()` (feature `maker`) for a program that links the module in. The key declarations come from the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.toml` of the installed program that is asked for, only from a folder of the system (`fs-trusted-path`) and without following links. A program gets only keys under `program.<name>.`; the same key from two sources is refused; nothing declared means nothing can be set.
+- `fs-setting-service`: the service: the contract `settings` and the form source on one socket and one seat, the owner from the module person (unknown owner: reading works, every change is refused with the reason `owner-not-known-yet`), `--instance-layer` for the instance's database, no door for a run, `maker()` (feature `maker`) for a program that links the module in. The key declarations come from the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.toml` of every installed owner, only from folders of the system (`fs-trusted-path`) and without following links. An owner gets only keys under its own prefix; the same key from two sources is refused; nothing declared means nothing can be set.
 
 ## About the AI help
 

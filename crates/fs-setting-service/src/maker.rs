@@ -13,10 +13,10 @@ use crate::layer::Layer;
 use crate::log::Log;
 use crate::module::SettingModule;
 
-const CATALOG: &[CatalogFile] = &[CatalogFile::new(
-    "commands.json",
-    crate::start::DECLARATION.as_bytes(),
-)];
+const CATALOG: &[CatalogFile] = &[
+    CatalogFile::new("commands.json", crate::parts::COMMANDS.as_bytes()),
+    CatalogFile::new("forms.json", crate::parts::FORMS.as_bytes()),
+];
 
 /// The maker of the module `settings` (the person's layer).
 #[derive(Clone, Copy, Debug, Default)]
