@@ -8,7 +8,9 @@ use std::sync::{Arc, Mutex};
 use fs_rpc::{Caller, CallerError, PerConnection};
 use fs_settings::{InstanceStore, Raw};
 use fs_settings_rpc::{Actor, RpcInstanceAdmin, SettingsService};
-use support::{Faked, Spy, dir, key, nobody, serve_on, serve_per, times};
+#[cfg(unix)]
+use support::serve_on;
+use support::{Faked, Spy, dir, key, nobody, serve_per, times};
 
 const FORGED: &str = "https://example.org/people/forged";
 
