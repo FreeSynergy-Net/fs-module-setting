@@ -14,7 +14,7 @@ contract (`fs-settings-rpc`), the keys of other programs, drawing, forms and tex
 ## Crates
 
 - `fs-setting`: `DbSettingsStore` (the store ports over the database), where the database file lies, `repair`.
-- `fs-setting-service`: so far only where the key declarations come from: the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.json` of the installed program that is asked for. A program gets only keys under `program.<name>.`; the same key from two sources is refused; nothing declared means nothing can be set.
+- `fs-setting-service`: so far only where the key declarations come from: the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.toml` of the installed program that is asked for, only from a folder of the system (`fs-trusted-path`) and without following links. A program gets only keys under `program.<name>.`; the same key from two sources is refused; nothing declared means nothing can be set.
 
 ## About the AI help
 
@@ -31,7 +31,7 @@ der Dienst hier ist, unter dem Vertrag `settings` bereit. Es soll die einzige St
 **Stand: 0.0.1, erstes Paket, nicht veröffentlicht.** Hier ist: das Crate `fs-setting`, aus dem Programm `fs-settings` herübergezogen:
 die Ports `SettingsStore` und `InstanceStore` von `fs-settings` über den typisierten Zeilen von fs-objects `v5::setting`, die
 Startfolge mit Notbetrieb, Reparatur und das gebündelte Schreiben. Seit SM-2 außerdem: die Schlüssel-Angaben (Crate
-`fs-setting-service`: Trait `Declared`, Registry, installierte Programm-Pakete mit `catalog/settings.json`). Ein Programm bekommt nur
+`fs-setting-service`: Trait `Declared`, Registry, installierte Programm-Pakete mit `catalog/settings.toml`, nur aus einem Ordner des Systems und ohne Links zu folgen). Ein Programm bekommt nur
 Schlüssel unter `program.<name>.`; derselbe Schlüssel aus zwei Quellen wird abgelehnt. NOCH NICHT hier: der laufende Dienst (Socket, Türen, Befehle), die
 Austauschformate, ein Paket. Bis dahin arbeitet das Programm `fs-settings` mit seiner
 eigenen Kopie dieses Codes weiter.

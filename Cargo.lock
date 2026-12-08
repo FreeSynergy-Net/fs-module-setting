@@ -666,9 +666,9 @@ version = "0.0.1"
 dependencies = [
  "fs-kernel-registry",
  "fs-settings",
- "serde_json",
+ "fs-trusted-path",
+ "rustix 1.1.6",
  "tempfile",
- "toml",
 ]
 
 [[package]]
@@ -683,6 +683,15 @@ dependencies = [
  "fs-types",
  "serde",
  "toml",
+]
+
+[[package]]
+name = "fs-trusted-path"
+version = "0.4.0"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "72966c1f0f2c21ce827799b0edc0194027cd0cf954b55e01b138ce8a2aa8a73f"
+dependencies = [
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

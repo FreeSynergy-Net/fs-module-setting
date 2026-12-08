@@ -14,8 +14,9 @@
 
 mod declarations;
 mod declared;
+mod open;
 mod packages;
 
 pub use declarations::Declarations;
 pub use declared::{Declared, Refusal};
-pub use packages::{INSTALLED_FILE, MAX_FILE_BYTES, Packages};
+pub use packages::{MAX_FILE_BYTES, Packages};
