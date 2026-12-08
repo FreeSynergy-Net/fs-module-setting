@@ -6,12 +6,14 @@
 use std::sync::Arc;
 
 use fs_conformance::{Options, run};
+use fs_interfaces::module::{Actor, Caller, Context};
 use fs_setting::DbProfileRecords;
 use fs_settings::ProfileRecords;
 use fs_settings::suite::{ProfileRecordsFixture, ProfileRecordsSuite};
+use fs_types::{PersonArt, PersonRef};
 
 mod support;
-use support::{db_file, open_instance};
+use support::{db_file, iri, open_instance};
 
 struct DbFixture {
     dir: tempfile::TempDir,
@@ -25,6 +27,19 @@ impl ProfileRecordsFixture for DbFixture {
         std::fs::create_dir_all(&dir).unwrap();
         let store = Arc::new(open_instance(&db_file(&dir), 1));
         Arc::new(DbProfileRecords::new(store).expect("an instance store"))
+    }
+
+    fn person(&self) -> Context {
+        let caller = Caller::Connection {
+            system_id: "1000".into(),
+            system_name: None,
+        };
+        let person = PersonRef {
+            id: iri("https://example.org/ada"),
+            art: PersonArt::Person,
+            abzug: None,
+        };
+        Context::from_connection(caller, Actor::Person, person)
     }
 }
 

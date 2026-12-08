@@ -1,6 +1,6 @@
 //! `DbProfileRecords`: the port `ProfileRecords` of `fs-settings` over the record rows of the INSTANCE database. Plain keeping, as
-//! `MemoryRecords`: no shipped check, no name folding, no subject check, no lock right (all of that is `ProfileStore`). One
-//! difference: a blank lock reason is refused (`bad-arguments`), because the table keeps none.
+//! `MemoryRecords`: no shipped check, no name folding, no subject check, no lock right (all of that is `ProfileStore`). A blank
+//! lock reason is refused (`bad-arguments`), as the port asks.
 //!
 //! Sync over the store's own runtime: every call panics on a thread that drives a tokio runtime. Async callers run the whole
 //! `ProfileStore` call on a blocking thread (`spawn_blocking`); dropping the last handle of the store panics there too.
