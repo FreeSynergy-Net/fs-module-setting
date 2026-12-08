@@ -1,0 +1,41 @@
+[package]
+name = "fs-settings-rpc"
+description = "FreeSynergy settings over RPC: the client RpcSettingsStore (the port SettingsStore over the contract settings), the server skeleton SettingsService (the contract over any port) and ensure_service (one settings service per person)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[features]
+# The suite `store` of fs-settings over RPC (tests only; never in the normal graph).
+conformance = ["fs-settings/conformance"]
+
+[dependencies]
+fs-rpc = { version = "0.6.1", registry = "freesynergy" }
+# Versions from the registry `freesynergy`, taken by a range.
+# fs-settings spans two lines on purpose: the sources of 0.4.0 and 0.5.0 are the same (only the versions of its neighbours moved),
+# so a user of either line keeps compiling. The next line (it changes the port SettingsStore) is a break here too.
+fs-settings = { version = ">=0.4.0, <0.6.0", registry = "freesynergy" }
+fs-types = { version = "0.1", registry = "freesynergy" }
+# `settings_capnp` (contract settings 0.2) and `common_capnp` come from fs-interfaces; no schema copy in this crate.
+fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
+# `read_commands` + `declaration`: the module makes its declaration from its data file (`data/commands.json`).
+fs-module = { version = "0.6.0", registry = "freesynergy" }
+capnp = "0.27"
+capnp-rpc = "0.27"
+tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time"] }
+futures = "0.3"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[dev-dependencies]
+# The frame of the suites (repo fs-types).
+fs-conformance = { version = "0.1", registry = "freesynergy" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time", "rt-multi-thread"] }
+# The sample persons for tests/module_core.rs, and the suite of `module_v1` (a test feature: no product build enables it).
+fs-interfaces = { version = "0.6.0", registry = "freesynergy", features = ["fake"] }
+fs-module = { version = "0.6.0", registry = "freesynergy", features = ["conformance"] }

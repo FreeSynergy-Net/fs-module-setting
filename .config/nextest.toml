@@ -1,0 +1,8 @@
+# Read on top of the one configuration of the gate (fs-tool-release configs/nextest.toml); only what this repo adds.
+# Security (CLAUDE.md section 4, hard limit 2): the whole wire crate (door, actor, identity, caller), who owns the database and
+# from which folder a declaration is read. Run: cargo nextest run --workspace --all-features --profile security
+[profile.security]
+default-filter = "package(fs-settings-rpc) | binary(/os_user|unowned|places/) | test(/restricted|security/)"
+fail-fast = false
+retries = 0
+slow-timeout = { period = "60s", terminate-after = 5 }

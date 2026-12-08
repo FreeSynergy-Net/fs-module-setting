@@ -10,6 +10,8 @@ permissions:
 jobs:
   check:
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@2a63db92f5f04c45a3e512978aa65ad78ad143f0
-    # with:
+    with:
+      profile_extra: security # door-side code lives here (fs-settings-rpc): every unreviewed push runs the security profile again, not the rotation
+    # (more, optional)
     #   working-directory: "."
     #   apt-packages: "libssl-dev"

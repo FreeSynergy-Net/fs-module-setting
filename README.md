@@ -3,16 +3,17 @@
 FreeSynergy module `setting`: keeps the settings and profiles of one person (or of one instance) in the database and, once the service
 is here, serves them under the contract `settings`. It is meant to be the only place that writes settings to disk.
 
-**Status: 0.0.1, not released.** What is here: the crate `fs-setting`, moved from the program `fs-settings`: the ports
+**Status: 0.7.0, not released.** What is here: the crate `fs-setting`, moved from the program `fs-settings`: the ports
 `SettingsStore` and `InstanceStore` of `fs-settings` over the typed rows of fs-objects `v5::setting`, the start sequence with the
 emergency mode, repair, and the batch write. Since SM-2 also: the key
 declarations (crate `fs-setting-service`). The service is there too (`fs-setting-service serve`). What is NOT here yet: the module commands beyond set and reset, the exchange formats, a package. Until then the program `fs-settings` keeps working with its own copy of this code.
 
 **What does NOT belong here:** what a setting or a profile is and the rules about them (`fs-settings` in the kernel), the doors of the
-contract (`fs-settings-rpc`), the keys of other programs, drawing, forms and texts.
+contract beyond their wire (the crate `fs-settings-rpc` holds the wire only), the keys of other programs, drawing, forms and texts.
 
 ## Crates
 
+- `fs-settings-rpc`: wire + client cache/watch of contract `settings`, no rule of its own. Moved here from `fs-kernel-rpc` (head `2fa2b10f`); versions up to 0.6.x were published from there.
 - `fs-setting`: `DbSettingsStore` (the store ports over the database), where the database file lies, `repair`.
 - `fs-setting-service`: the service: the contract `settings` and the form source on one socket and one seat, the owner from the module person (unknown owner: reading works, every change is refused with the reason `owner-not-known-yet`), `--instance-layer` for the instance's database, no door for a run, `maker()` (feature `maker`) for a program that links the module in. The key declarations come from the trait `Declared`, the registry `Declarations`, and `Packages`, which reads `catalog/settings.toml` of every installed owner, only from folders of the system (`fs-trusted-path`) and without following links. An owner gets only keys under its own prefix; the same key from two sources is refused; nothing declared means nothing can be set.
 
@@ -28,7 +29,7 @@ Licence: MIT OR Apache-2.0.
 FreeSynergy-Modul `setting`: hält die Einstellungen und Profile einer Person (oder einer Instanz) in der Datenbank und stellt sie, sobald
 der Dienst hier ist, unter dem Vertrag `settings` bereit. Es soll die einzige Stelle sein, die Einstellungen auf die Platte schreibt.
 
-**Stand: 0.0.1, erstes Paket, nicht veröffentlicht.** Hier ist: das Crate `fs-setting`, aus dem Programm `fs-settings` herübergezogen:
+**Stand: 0.7.0, nicht veröffentlicht.** Hier ist: das Crate `fs-setting`, aus dem Programm `fs-settings` herübergezogen:
 die Ports `SettingsStore` und `InstanceStore` von `fs-settings` über den typisierten Zeilen von fs-objects `v5::setting`, die
 Startfolge mit Notbetrieb, Reparatur und das gebündelte Schreiben. Seit SM-2 außerdem: die Schlüssel-Angaben (Crate
 `fs-setting-service`: Trait `Declared`, Registry, installierte Programm-Pakete mit `catalog/settings.toml`, nur aus einem Ordner des Systems und ohne Links zu folgen). Ein Programm bekommt nur
