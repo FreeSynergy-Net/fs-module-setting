@@ -69,7 +69,7 @@ impl Packages {
     pub fn installed(log: &Log) -> Self {
         let places = SystemPlaces::standard();
         let mut roots = Vec::new();
-        for kind in OwnerKind::ALL.iter().copied() {
+        for kind in OwnerKind::all() {
             let root = PathBuf::from(CatalogPlace::of(kind).root());
             if root.symlink_metadata().is_err() {
                 continue;
@@ -108,7 +108,10 @@ impl Packages {
             return Err(Coded::new(SettingCode::FileTooLarge).with_text(keys::FILE, shown(&path)));
         }
         CatalogFile::parse(&text, &parts.join("/"))?
-            .fill(&Installed)
+            .fill(&Installed {
+                roots: &self.roots,
+                places: &self.places,
+            })
             .map(Some)
     }
 

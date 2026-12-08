@@ -62,3 +62,56 @@ fn the_framework_and_modules_declare_too() {
         .collect();
     assert_eq!(keys, ["fs.look.theme", "module.person.a"]);
 }
+
+/// The shipped entry of `fs.shell.frontend` names `installed:frontend`: the installed manifests are offered, and a view
+/// that a program's own files describe is never a frontend.
+#[test]
+fn a_view_is_never_offered_as_a_frontend() {
+    let dir = tempfile::tempdir().unwrap();
+    let (programs, scaffold, frontends) = (
+        dir.path().join("programs"),
+        dir.path().join("scaffold"),
+        dir.path().join("frontends"),
+    );
+    for root in [&programs, &scaffold, &frontends] {
+        fs::create_dir_all(root).unwrap();
+        common::mode(root, 0o755);
+    }
+    common::mode(dir.path(), 0o755);
+    let choice = "[[setting]]\nowner = \"fs.shell\"\nkey = \"fs.shell.frontend\"\n\
+                  enum-from = \"installed:frontend\"\ngroup = \"look\"\n\
+                  schema = { type = \"string\", default = \"standard\" }\n";
+    install(&scaffold, ".", &file(&[choice.to_owned()]));
+    common::mode(&scaffold.join("catalog"), 0o755);
+    let put = |path: &str| {
+        let path = dir.path().join(path);
+        let folder = path.parent().unwrap();
+        fs::create_dir_all(folder).unwrap();
+        fs::write(&path, "").unwrap();
+        for step in folder.ancestors().take_while(|a| *a != dir.path()) {
+            common::mode(step, 0o755);
+        }
+        common::mode(&path, 0o644);
+    };
+    put("frontends/calendars/calendar-month.metainfo.xml");
+    put("frontends/tasks/board.metainfo.xml");
+    // Views: layouts of a frontend package and of a program, none of them a manifest.
+    put("frontends/calendars/forms/calendar-week.toml");
+    put("programs/calendars/forms/calendar-agenda.toml");
+    let source = common::source_in(dir.path(), &programs)
+        .unwrap()
+        .with_root(fs_settings::OwnerKind::Framework, &scaffold)
+        .unwrap()
+        .with_root(fs_settings::OwnerKind::Frontend, &frontends)
+        .unwrap();
+    let mut all = fs_setting_service::Declarations::new();
+    all.register(Box::new(source)).unwrap();
+    let declared = all.by_owner(&fs_setting_service::Log::to(|_| {}));
+    let offered: Vec<String> = declared
+        .iter()
+        .flat_map(|(_, own)| own.iter())
+        .filter(|d| d.key.as_str() == "fs.shell.frontend")
+        .flat_map(|d| d.kind.choices().unwrap_or_default().to_vec())
+        .collect();
+    assert_eq!(offered, ["standard", "board", "calendar-month"]);
+}

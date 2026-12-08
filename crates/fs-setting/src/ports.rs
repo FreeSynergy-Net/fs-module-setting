@@ -12,8 +12,8 @@ pub use fs_objects::v5::setting::{
 pub use fs_objects::v5::{Error as RowsError, Inspect, Store};
 pub use fs_settings::{
     Coded, Health, Instance, InstanceLogEntry, InstanceStore, Lock, LockChange, Place, ProfileCode,
-    ProfileName, ProfileRecords, ProfileRef, ProfileSet, ProgramName, Raw, Scope, SettingCode,
-    SettingKey, SettingsStore, Snapshot, Stamp, Stampd, index_step_ok, keys,
+    ProfileName, ProfileRecords, ProfileRef, ProfileSet, ProgramName, ProgramRules, Raw, Scope,
+    SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd, index_step_ok, keys,
 };
 pub use fs_types::coded::Param;
 pub use fs_types::{BasicValue, ObjectId, Reference, Utc};

@@ -8,8 +8,8 @@ use crate::db_instance::{enrich, lock_error};
 use crate::db_store::DbSettingsStore;
 use crate::error_map::{from_profile_code, map, profile};
 use crate::ports::{
-    Coded, Health, IndexRows, Instance, Lock, Place, ProfileSet, Raw, RowsError, Scope,
-    SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Writer, index_step_ok, params,
+    Coded, Health, IndexRows, Instance, Lock, Place, ProfileSet, ProgramRules, Raw, RowsError,
+    Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Writer, index_step_ok, params,
 };
 use crate::prim::{place_row, scope_row, to_prim, to_raw};
 
@@ -57,6 +57,12 @@ impl SettingsStore for DbSettingsStore {
         } else {
             self.source.instance()
         }
+    }
+
+    /// The empty set: this store keeps no answers of the person yet, the rows come with SN-6. Only the floors of the
+    /// declarations hold until then.
+    fn program_rules(&self) -> ProgramRules {
+        ProgramRules::default()
     }
 
     fn profile(&self, scope: &Scope, place: Place, profile_no: u64) -> Snapshot {

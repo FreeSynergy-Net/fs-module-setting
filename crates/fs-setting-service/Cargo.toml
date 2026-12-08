@@ -38,7 +38,7 @@ capnp = "0.27"
 capnp-rpc = "0.27"
 tokio = { version = "1", features = ["rt"] }
 # `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
-fs-settings = { version = "0.4", registry = "freesynergy" }
+fs-settings = { version = "0.5", registry = "freesynergy" }
 # The forms of the packed catalog are data: name and version are read from it.
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

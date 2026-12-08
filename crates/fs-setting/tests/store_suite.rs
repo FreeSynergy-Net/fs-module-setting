@@ -9,8 +9,8 @@ use fs_conformance::{Options, run};
 use fs_setting::DbSettingsStore;
 use fs_settings::suite::{StoreFixture, StoreSuite};
 use fs_settings::{
-    Health, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet, Raw, Scope,
-    SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
+    Health, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet, ProgramRules,
+    Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
 };
 use fs_types::ObjectId;
 use fs_types::coded::Coded;
@@ -39,6 +39,9 @@ impl SettingsStore for Reopening {
     }
     fn instance(&self) -> Instance {
         self.inner.read().unwrap().instance()
+    }
+    fn program_rules(&self) -> ProgramRules {
+        self.inner.read().unwrap().program_rules()
     }
     fn profile(&self, scope: &Scope, place: Place, profile: u64) -> Snapshot {
         self.inner.read().unwrap().profile(scope, place, profile)
