@@ -3,15 +3,17 @@
 //! fixed here and nowhere else.
 //! Pattern: Facade (all imports from the libraries below in one place).
 
+pub use fs_interfaces::module::{Refusal, Value};
+pub use fs_interfaces::object::Node;
 pub use fs_objects::v5::setting::{
-    Actor, DOMAIN, IndexChange, IndexRows, Outcome, PlaceRow, Prim, ScopeRow, SettingOp,
-    SettingRows, Writer,
+    Actor, DOMAIN, IndexChange, IndexRows, Outcome, PlaceRow, Prim, RecordNode, ScopeRow,
+    SettingOp, SettingRows, Writer,
 };
 pub use fs_objects::v5::{Error as RowsError, Inspect, Store};
 pub use fs_settings::{
     Coded, Health, Instance, InstanceLogEntry, InstanceStore, Lock, LockChange, Place, ProfileCode,
-    ProfileName, ProfileRef, ProfileSet, ProgramName, Raw, Scope, SettingCode, SettingKey,
-    SettingsStore, Snapshot, Stamp, Stampd, index_step_ok, keys,
+    ProfileName, ProfileRecords, ProfileRef, ProfileSet, ProgramName, Raw, Scope, SettingCode,
+    SettingKey, SettingsStore, Snapshot, Stamp, Stampd, index_step_ok, keys,
 };
 pub use fs_types::coded::Param;
 pub use fs_types::{BasicValue, ObjectId, Reference, Utc};

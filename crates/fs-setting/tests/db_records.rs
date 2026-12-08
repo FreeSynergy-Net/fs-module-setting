@@ -1,0 +1,92 @@
+//! Cut case 13: the records over the instance file. They survive a reopen; a part of a record is refused; a person file gets no
+//! adapter and keeps its record tables empty.
+
+use std::sync::Arc;
+
+use fs_interfaces::module::{HiddenField, HiddenReason, Value};
+use fs_interfaces::object::Node;
+use fs_setting::DbProfileRecords;
+use fs_settings::ProfileRecords;
+
+mod support;
+use support::{db_file, open, open_instance};
+
+fn records(file: &std::path::Path) -> DbProfileRecords {
+    DbProfileRecords::new(Arc::new(open_instance(file, 1))).unwrap()
+}
+
+/// A tree of depth 2 with two children and two grandchildren, in an order that is not the alphabet's.
+fn tree(name: &str, mark: &str) -> Node {
+    let node = |id: &str, role: &str, children: Vec<Node>| {
+        let mut n = Node::new("profile", id);
+        n.role = role.into();
+        n.values = vec![Value::new("z", mark), Value::new("a", "")];
+        n.children = children;
+        n
+    };
+    let first = node(
+        "z",
+        "part",
+        vec![node("y", "", vec![]), node("b", "", vec![])],
+    );
+    node(name, "", vec![first, node("c", "child", vec![])])
+}
+
+#[test]
+fn case13_records_earlier_and_locks_survive_a_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = db_file(dir.path());
+    let r = records(&file);
+    r.put("settings", tree("p", "1")).unwrap();
+    r.put("settings", tree("p", "2")).unwrap();
+    r.put("settings", tree("gone", "3")).unwrap();
+    r.remove("settings", "gone").unwrap();
+    r.set_lock("settings", "p", Some("why")).unwrap();
+    drop(r);
+    let r = records(&file);
+    assert_eq!(r.list("settings").unwrap(), vec![tree("p", "2")]);
+    assert_eq!(r.list("run").unwrap(), Vec::<Node>::new());
+    assert_eq!(r.earlier("settings", "p").unwrap(), Some(tree("p", "1")));
+    let gone = r.earlier("settings", "gone").unwrap();
+    assert_eq!(gone, Some(tree("gone", "3")));
+    assert_eq!(r.lock_of("settings", "p").unwrap().as_deref(), Some("why"));
+    r.set_lock("settings", "p", None).unwrap();
+    assert_eq!(r.lock_of("settings", "p").unwrap(), None);
+}
+
+#[test]
+fn case13_a_part_of_a_record_is_refused_and_nothing_is_kept() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = records(&db_file(dir.path()));
+    r.put("settings", tree("p", "1")).unwrap();
+    let mut more = tree("p", "2");
+    more.children[0].children[1].more = "cursor".into();
+    let mut hidden = tree("p", "2");
+    hidden.children[1].hidden = vec![HiddenField::new("z", HiddenReason::NoRight)];
+    for part in [more, hidden] {
+        assert_eq!(r.put("settings", part).unwrap_err().kind, "unavailable");
+    }
+    assert_eq!(r.list("settings").unwrap(), vec![tree("p", "1")]);
+    assert_eq!(r.earlier("settings", "p").unwrap(), None);
+}
+
+#[test]
+fn case13_a_person_file_gets_no_adapter_and_no_rows() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = db_file(dir.path());
+    assert!(DbProfileRecords::new(Arc::new(open(&file))).is_none());
+    // The same file read as instance: the tables are there and empty.
+    let r = records(&file);
+    assert_eq!(r.list("settings").unwrap(), Vec::<Node>::new());
+}
+
+#[test]
+fn case13_a_store_in_emergency_mode_answers_unavailable() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = db_file(dir.path());
+    std::fs::write(&file, b"not a database").unwrap();
+    let r = records(&file);
+    assert_eq!(r.list("settings").unwrap_err().kind, "unavailable");
+    let kept = r.put("settings", tree("p", "1"));
+    assert_eq!(kept.unwrap_err().kind, "unavailable");
+}
