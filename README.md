@@ -6,7 +6,7 @@ is here, serves them under the contract `settings`. It is meant to be the only p
 **Status: 0.7.0, not released.** What is here: the crate `fs-setting`, moved from the program `fs-settings`: the ports
 `SettingsStore` and `InstanceStore` of `fs-settings` over the typed rows of fs-objects `v5::setting`, the start sequence with the
 emergency mode, repair, and the batch write. Since SM-2 also: the key
-declarations (crate `fs-setting-service`). The service is there too (`fs-setting-service serve`). What is NOT here yet: the module commands beyond set and reset, the exchange formats, a package. Until then the program `fs-settings` keeps working with its own copy of this code.
+declarations (crate `fs-setting-service`). The service is there too (`fs-setting-service serve`). What is NOT here yet: the module commands beyond set and reset, the exchange formats; the package is described but not released yet. Until then the program `fs-settings` keeps working with its own copy of this code.
 
 **What does NOT belong here:** what a setting or a profile is and the rules about them (`fs-settings` in the kernel), the doors of the
 contract beyond their wire (the crate `fs-settings-rpc` holds the wire only), the keys of other programs, drawing, forms and texts.
@@ -34,7 +34,7 @@ die Ports `SettingsStore` und `InstanceStore` von `fs-settings` über den typisi
 Startfolge mit Notbetrieb, Reparatur und das gebündelte Schreiben. Seit SM-2 außerdem: die Schlüssel-Angaben (Crate
 `fs-setting-service`: Trait `Declared`, Registry, installierte Programm-Pakete mit `catalog/settings.toml`, nur aus einem Ordner des Systems und ohne Links zu folgen). Ein Programm bekommt nur
 Schlüssel unter `program.<name>.`; derselbe Schlüssel aus zwei Quellen wird abgelehnt. Der Dienst ist da (Vertrag und Formular-Quelle auf einem Sitz, Eigentümer vom module person, sonst wird jede Änderung mit Grund abgelehnt, `maker()` zum Einbinden). NOCH NICHT hier: weitere Befehle, die
-Austauschformate, ein Paket. Bis dahin arbeitet das Programm `fs-settings` mit seiner
+Austauschformate; das Paket ist beschrieben, aber noch nicht veröffentlicht. Bis dahin arbeitet das Programm `fs-settings` mit seiner
 eigenen Kopie dieses Codes weiter.
 
 Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Die Commits nennen das (`Co-Authored-By`). Jede Änderung wird durch Tests

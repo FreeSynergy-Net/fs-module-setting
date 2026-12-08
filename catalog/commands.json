@@ -1,0 +1,23 @@
+{
+  "module": "settings",
+  "version": "0.7.0",
+  "contract": "settings",
+  "scope": "own-contract",
+  "form_source_level": 1,
+  "owner": "optional",
+  "requires": [
+    { "module": "person", "required": true, "at_least": "0.5.0" }
+  ],
+  "commands": [
+    {
+      "capability": "value.set",
+      "object": "Setting",
+      "activity": "Update",
+      "params": [
+        { "path": "key" },
+        { "path": "value", "required": true, "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
+      ]
+    },
+    { "capability": "value.reset", "object": "Setting", "activity": "Update" }
+  ]
+}
