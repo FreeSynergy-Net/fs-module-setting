@@ -39,7 +39,7 @@ fn every_owner_is_listed_and_a_scope_narrows_to_an_owner_or_one_record() {
 }
 
 #[test]
-fn a_change_shows_as_the_current_value_in_the_layer_of_its_owner() {
+fn a_change_of_any_owner_goes_to_the_general_layer() {
     served(Layer::PERSON, Some(me()), |socket| {
         form(socket, async |source| {
             set(&source, LOOK, "true").await.unwrap();
@@ -52,7 +52,7 @@ fn a_change_shows_as_the_current_value_in_the_layer_of_its_owner() {
             );
             assert_eq!(
                 (of(TASKS).1.as_str(), of(TASKS).2.as_str()),
-                ("true", "program")
+                ("true", "person")
             );
             assert_eq!(of(THEME).1, "false");
             assert_eq!(of(LOOK).3, 2);
@@ -101,7 +101,10 @@ fn a_locked_row_offers_nothing_and_says_why() {
             let rows = page(&source, FIELDS, THEME).await.unwrap();
             assert_eq!(rows.len(), 1);
             assert_eq!((rows[0].1.as_str(), rows[0].3), ("true", 0), "{rows:?}");
-            assert_eq!(set(&source, THEME, "false").await.unwrap_err(), "locked");
+            assert_eq!(
+                set(&source, THEME, "false").await.unwrap_err(),
+                "settings.locked: kept"
+            );
             let said = |path: &'static str| field(&source, THEME, THEME, path);
             assert_eq!(said("reason").await, "settings.locked");
             assert_eq!(said("lock-reason").await, "kept");

@@ -15,7 +15,6 @@ mod choices;
 mod declarations;
 mod declared;
 mod doors;
-mod general;
 mod layer;
 mod log;
 #[cfg(feature = "maker")]

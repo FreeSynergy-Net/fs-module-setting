@@ -1,4 +1,5 @@
-//! The settings of all owners as one: a view per program, and one view for the owners that are no program.
+//! The settings of all owners as one: a view per program, and one view for the owners that are no program. This is the
+//! door of the settings program, so a change of every view goes to `Global` (for everything).
 //!
 //! Pattern: Composite - each child is a `SettingsCore` (its rows, its arguments, its checks, its change log); this object
 //! only chooses the child by key, merges the rows and cuts the page. It checks no right.
@@ -20,7 +21,6 @@ use fs_settings_rpc::SettingsCore;
 use fs_types::PersonRef;
 use fs_types::value_kind::ValueKind;
 
-use crate::general;
 use crate::page_cut::{MAX_PAGE, cut};
 use crate::scope::SettingScope;
 
@@ -33,8 +33,6 @@ struct View {
     core: SettingsCore<DbSettingsStore>,
     /// What the rules of `fs-settings` are asked through.
     settings: Arc<Settings>,
-    /// Where a change of these keys goes; `Global` for the settings of no program.
-    scope: WriteScope,
     keys: BTreeSet<SettingKey>,
 }
 
@@ -46,18 +44,13 @@ struct State {
 
 impl View {
     /// The states of `keys` for `who`. Reads the store: call it off the runtime.
-    fn states(
-        settings: &Settings,
-        scope: &WriteScope,
-        who: &Context,
-        keys: &[SettingKey],
-    ) -> Vec<(String, State)> {
+    fn states(settings: &Settings, who: &Context, keys: &[SettingKey]) -> Vec<(String, State)> {
         let surface = Surface::of(settings, who);
         let no_right = || Some("settings.no-right".to_owned());
         keys.iter()
             .filter_map(|key| {
                 let kind = settings.catalog().get(key)?.kind.name().to_string();
-                let refused = match surface.editable(key, scope) {
+                let refused = match surface.editable(key, &WriteScope::Global) {
                     Ruling::Yes(()) => None,
                     Ruling::No(why) => why
                         .iter()
@@ -94,7 +87,7 @@ impl Views {
         let named = |name: &str| {
             ProgramName::new(name).map_err(|_| refuse("internal", 500, "program name"))
         };
-        let child = |program: ProgramName, catalog: Catalog, scope: WriteScope| {
+        let child = |program: ProgramName, catalog: Catalog| {
             let keys = catalog.iter().map(|d| d.key.clone()).collect();
             let owner = owner.unwrap_or(nobody).clone();
             let settings = Settings::open(
@@ -104,18 +97,16 @@ impl Views {
                 Arc::new(NoSystem),
             );
             View {
-                core: SettingsCore::new(program, catalog, store.clone(), owner),
+                core: SettingsCore::new(program, catalog, store.clone(), owner)
+                    .writing(WriteScope::Global),
                 settings: Arc::new(settings),
-                scope,
                 keys,
             }
         };
         let (mut all, mut rest) = (Vec::new(), Catalog::new());
         for (of, catalog) in declared {
             if of.kind() == OwnerKind::Program {
-                let program = named(of.name())?;
-                let scope = WriteScope::Program(program.clone());
-                all.push(child(program, catalog.clone(), scope));
+                all.push(child(named(of.name())?, catalog.clone()));
             } else {
                 for d in catalog.iter() {
                     rest.add(d.clone())
@@ -123,7 +114,7 @@ impl Views {
                 }
             }
         }
-        all.push(child(named(GENERAL)?, rest, WriteScope::Global));
+        all.push(child(named(GENERAL)?, rest));
         Ok(Self {
             all,
             changeable: owner.is_some(),
@@ -214,15 +205,15 @@ impl Views {
                     .filter(|k| rows.iter().any(|r| r.id == k.as_str()))
                     .cloned()
                     .collect();
-                (v.settings.clone(), v.scope.clone(), keys)
+                (v.settings.clone(), keys)
             })
-            .filter(|(_, _, keys)| !keys.is_empty())
+            .filter(|(_, keys)| !keys.is_empty())
             .collect();
         let who = cx.clone();
         tokio::task::spawn_blocking(move || {
             asked
                 .iter()
-                .flat_map(|(settings, scope, keys)| View::states(settings, scope, &who, keys))
+                .flat_map(|(settings, keys)| View::states(settings, &who, keys))
                 .collect()
         })
         .await
@@ -260,11 +251,7 @@ impl Views {
             .as_deref()
             .and_then(|r| SettingKey::parse(r).ok());
         let held = key.and_then(|k| Some((self.all.iter().find(|v| v.keys.contains(&k))?, k)));
-        let (view, key) = held.ok_or_else(|| refuse("unknown-record", 404, "no such setting"))?;
-        if view.scope.program().is_some() {
-            view.core.apply(sent).await
-        } else {
-            general::save(&view.settings, key, sent).await
-        }
+        let (view, _) = held.ok_or_else(|| refuse("unknown-record", 404, "no such setting"))?;
+        view.core.apply(sent).await
     }
 }
