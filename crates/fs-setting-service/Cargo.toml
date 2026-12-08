@@ -42,6 +42,8 @@ fs-settings = { version = "0.5", registry = "freesynergy" }
 # The forms of the packed catalog are data: name and version are read from it.
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# `Ruling` and `Why`: the answer of the write rules of fs-settings.
+fs-kernel-decision = { version = "0.6.3", registry = "freesynergy" }
 # The ONE registry type.
 fs-kernel-registry = { version = "0.6.1", registry = "freesynergy" }
 # "Is this a place of the system?": the ONE check of it.

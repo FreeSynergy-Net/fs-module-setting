@@ -1,7 +1,15 @@
 {
   "owner": "optional",
   "commands": [
-    { "capability": "value.set", "object": "Setting", "activity": "Update" },
+    {
+      "capability": "value.set",
+      "object": "Setting",
+      "activity": "Update",
+      "params": [
+        { "path": "key" },
+        { "path": "value", "required": true, "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
+      ]
+    },
     { "capability": "value.reset", "object": "Setting", "activity": "Update" }
   ]
 }

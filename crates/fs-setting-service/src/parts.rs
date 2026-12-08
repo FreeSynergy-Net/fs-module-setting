@@ -18,7 +18,7 @@ use fs_module::{CommandKind, declaration, read_commands};
 use fs_rpc::handled::Parts;
 use fs_types::Utc;
 
-use crate::scope::SettingScope;
+use crate::scope::Asked;
 use crate::views::Views;
 
 /// The packed catalog of the module: its commands and the forms it offers.
@@ -90,11 +90,11 @@ impl SettingParts {
         })
     }
 
-    fn asked(&self, form: &str, scope: &str) -> Result<SettingScope, Refusal> {
+    fn asked(&self, form: &str, scope: &str) -> Result<Asked, Refusal> {
         if self.forms.get(form).is_none() {
             return Err(Refusal::of("unknown-form", 404, "no such form"));
         }
-        SettingScope::parse(scope).ok_or_else(|| Refusal::of("bad-arguments", 400, "no scope"))
+        Asked::parse(scope).ok_or_else(|| Refusal::of("bad-arguments", 400, "no scope"))
     }
 }
 
@@ -116,8 +116,10 @@ impl ModuleRead for SettingParts {
     }
 
     async fn page(&self, cx: &Context, query: PageQuery) -> Result<Page, Refusal> {
-        let scope = self.asked(&query.form, &query.scope)?;
-        self.views.page(cx, &scope, &query).await
+        match self.asked(&query.form, &query.scope)? {
+            Asked::Settings(scope) => self.views.page(cx, &scope, &query).await,
+            Asked::Choices(key) => self.views.choices(cx, &key, &query),
+        }
     }
 
     async fn blob(&self, _: &Context, _: &str, _: &str) -> Result<Blob, Refusal> {

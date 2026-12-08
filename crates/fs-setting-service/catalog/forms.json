@@ -18,6 +18,8 @@
       "locked": "locked",
       "lock-reason": "lock-reason",
       "order": "order",
+      "kind": "kind",
+      "reason": "reason",
       "change": "value.set",
       "reset": "value.reset"
     },
@@ -34,7 +36,9 @@
       "layer": "text",
       "locked": "flag",
       "lock-reason": "text",
-      "order": "number"
+      "order": "number",
+      "kind": "text",
+      "reason": "text"
     }
   },
   {
@@ -44,7 +48,7 @@
     "map": {
       "items": "Setting",
       "label": "label",
-      "state": "layer",
+      "state": "reason",
       "columns": ["group", "key", "value"]
     },
     "fields": {
@@ -52,7 +56,10 @@
       "group": "text",
       "key": "text",
       "value": "text",
-      "layer": "text"
+      "layer": "text",
+      "kind": "text",
+      "reason": "text",
+      "lock-reason": "text"
     }
   }
 ]

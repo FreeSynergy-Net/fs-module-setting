@@ -21,8 +21,10 @@ use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 pub const THEME: &str = "program.settings.theme";
 pub const LOOK: &str = "fs.look.theme";
 pub const TASKS: &str = "program.tasks.compact";
+pub const MODE: &str = "fs.look.mode";
 
-/// Declares one flag each of the program `fs-settings`, the program `tasks` and the framework.
+/// Declares one flag each of the program `fs-settings`, the program `tasks` and the framework, and one choice of the
+/// framework.
 struct Theme;
 
 impl fs_kernel_registry::Keyed for Theme {
@@ -43,6 +45,16 @@ impl Declared for Theme {
                     GroupId::new("look")?,
                 ));
             }
+        }
+        if owner.kind() == OwnerKind::Framework {
+            all.push(Declaration::new(
+                SettingKey::parse(MODE)?,
+                Kind::Choice {
+                    keys: vec!["light".to_owned(), "dark".to_owned()],
+                },
+                Value::Choice("light".to_owned()),
+                GroupId::new("look")?,
+            ));
         }
         Catalog::of(all)
     }
@@ -213,4 +225,26 @@ pub async fn set(source: &form_source::Client, record: &str, value: &str) -> Res
         return Err(why.detail);
     }
     Ok(())
+}
+
+/// The field `path` of the record `id` on the page of `scope` in `rows@1.0.0`.
+pub async fn field(source: &form_source::Client, scope: &str, id: &str, path: &str) -> String {
+    let mut ask = source.page_request();
+    ask.get().set_form("rows@1.0.0");
+    ask.get().set_scope(scope);
+    let answer = ask.send().promise.await.unwrap();
+    let page = answer.get().unwrap().get_page().unwrap();
+    let record = page
+        .get_records()
+        .unwrap()
+        .iter()
+        .find(|r| r.get_id().unwrap().to_str().unwrap() == id)
+        .expect("the record");
+    record
+        .get_values()
+        .unwrap()
+        .iter()
+        .find(|v| v.get_path().unwrap() == path)
+        .map(|v| v.get_text().unwrap().to_string().unwrap())
+        .unwrap_or_default()
 }

@@ -7,6 +7,28 @@ use fs_settings::SettingKey;
 /// The longest key there is, so the longest scope.
 const MAX: usize = 96;
 
+/// The start of the scope that asks for the choices of one key.
+const CHOICES: &str = "setting-choices:";
+
+/// What a page scope asks for. Pattern: Value Object - closed two, matched only where the page is answered.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum Asked {
+    /// Settings, as far as the scope covers.
+    Settings(SettingScope),
+    /// The values one setting may take (`setting-choices:{key}`).
+    Choices(SettingKey),
+}
+
+impl Asked {
+    /// `None`: the text is no scope.
+    pub(crate) fn parse(text: &str) -> Option<Self> {
+        match text.strip_prefix(CHOICES) {
+            Some(key) => SettingKey::parse(key).ok().map(Self::Choices),
+            None => SettingScope::parse(text).map(Self::Settings),
+        }
+    }
+}
+
 /// `""` = all owners; a dotted prefix at a dot boundary (`program.tasks`, `fs.look`) = that owner or area; a full key =
 /// exactly that one record.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

@@ -6,7 +6,7 @@ mod served;
 use fs_setting_service::Layer;
 use fs_settings::{InstanceStore, LockChange, Place, Raw, Scope, SettingsStore, Stampd};
 use fs_types::{BasicValue, Reference, Utc};
-use served::{LOOK, TASKS, THEME, admin, form, key, me, page, served, set, store};
+use served::{LOOK, MODE, TASKS, THEME, admin, field, form, key, me, page, served, set, store};
 
 const ROWS: &str = "rows@1.0.0";
 const FIELDS: &str = "fields-in-groups@1.0.0";
@@ -21,11 +21,11 @@ fn every_owner_is_listed_and_a_scope_narrows_to_an_owner_or_one_record() {
         form(socket, async |source| {
             for shape in [ROWS, FIELDS] {
                 let all = page(&source, shape, "").await.unwrap();
-                assert_eq!(ids(&all), [LOOK, THEME, TASKS], "{shape}");
+                assert_eq!(ids(&all), [MODE, LOOK, THEME, TASKS], "{shape}");
             }
             for (scope, want) in [
                 ("program.tasks", vec![TASKS]),
-                ("fs", vec![LOOK]),
+                ("fs", vec![MODE, LOOK]),
                 (THEME, vec![THEME]),
                 ("module.nobody", vec![]),
             ] {
@@ -74,7 +74,7 @@ fn without_an_owner_the_person_reads_and_every_change_says_why() {
     served(Layer::PERSON, None, |socket| {
         form(socket, async |source| {
             let rows = page(&source, ROWS, "").await.unwrap();
-            assert_eq!(ids(&rows), [LOOK, THEME, TASKS]);
+            assert_eq!(ids(&rows), [MODE, LOOK, THEME, TASKS]);
             assert!(rows.iter().all(|r| r.3 == 0), "{rows:?}");
             for id in [LOOK, THEME, TASKS] {
                 let why = set(&source, id, "true").await.unwrap_err();
@@ -102,6 +102,32 @@ fn a_locked_row_offers_nothing_and_says_why() {
             assert_eq!(rows.len(), 1);
             assert_eq!((rows[0].1.as_str(), rows[0].3), ("true", 0), "{rows:?}");
             assert_eq!(set(&source, THEME, "false").await.unwrap_err(), "locked");
+            let said = |path: &'static str| field(&source, THEME, THEME, path);
+            assert_eq!(said("reason").await, "settings.locked");
+            assert_eq!(said("lock-reason").await, "kept");
+        });
+    });
+}
+
+#[test]
+fn the_choices_of_a_key_are_rows_and_a_value_outside_them_is_refused() {
+    served(Layer::PERSON, Some(me()), |socket| {
+        form(socket, async |source| {
+            let choices = format!("setting-choices:{MODE}");
+            let rows = page(&source, ROWS, &choices).await.unwrap();
+            assert_eq!(ids(&rows), ["light", "dark"]);
+            for none in [LOOK, "fs.look.nothing"] {
+                let rows = page(&source, ROWS, &format!("setting-choices:{none}")).await;
+                assert!(rows.unwrap().is_empty(), "{none}");
+            }
+            assert_eq!(
+                set(&source, MODE, "blue").await.unwrap_err(),
+                "settings.does-not-fit"
+            );
+            set(&source, MODE, "dark").await.unwrap();
+            assert_eq!(field(&source, MODE, MODE, "value").await, "dark");
+            assert_eq!(field(&source, MODE, MODE, "kind").await, "choice");
+            assert_eq!(field(&source, MODE, MODE, "reason").await, "");
         });
     });
 }

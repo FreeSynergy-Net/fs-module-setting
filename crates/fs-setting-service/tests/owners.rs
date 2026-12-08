@@ -63,25 +63,44 @@ fn the_framework_and_modules_declare_too() {
     assert_eq!(keys, ["fs.look.theme", "module.person.a"]);
 }
 
-/// The shipped entry of `fs.shell.frontend` names `installed:frontend`: the installed manifests are offered, and a view
-/// that a program's own files describe is never a frontend.
+/// The framework's data file as `fs-settings` ships it (the keys the settings program changes first): every source it
+/// names is known here, the installed manifests and themes are offered, and a view is never a frontend.
 #[test]
 fn a_view_is_never_offered_as_a_frontend() {
     let dir = tempfile::tempdir().unwrap();
-    let (programs, scaffold, frontends) = (
+    let (programs, scaffold, frontends, themes) = (
         dir.path().join("programs"),
         dir.path().join("scaffold"),
         dir.path().join("frontends"),
+        dir.path().join("themes"),
     );
-    for root in [&programs, &scaffold, &frontends] {
+    for root in [&programs, &scaffold, &frontends, &themes] {
         fs::create_dir_all(root).unwrap();
         common::mode(root, 0o755);
     }
     common::mode(dir.path(), 0o755);
-    let choice = "[[setting]]\nowner = \"fs.shell\"\nkey = \"fs.shell.frontend\"\n\
-                  enum-from = \"installed:frontend\"\ngroup = \"look\"\n\
-                  schema = { type = \"string\", default = \"standard\" }\n";
-    install(&scaffold, ".", &file(&[choice.to_owned()]));
+    let choice = |owner: &str, key: &str, from: &str, default: &str| {
+        format!(
+            "[[setting]]\nowner = \"{owner}\"\nkey = \"{key}\"\nenum-from = \"{from}\"\n\
+             group = \"look\"\nschema = {{ type = \"string\", default = \"{default}\" }}\n"
+        )
+    };
+    let shipped = [
+        choice(
+            "fs.shell",
+            "fs.shell.frontend",
+            "installed:frontend",
+            "standard",
+        ),
+        choice("fs.look", "fs.look.style", "installed:style", "standard"),
+        choice(
+            "fs.shell",
+            "fs.shell.week-start",
+            "words:week-start",
+            "auto",
+        ),
+    ];
+    install(&scaffold, ".", &file(&shipped));
     common::mode(&scaffold.join("catalog"), 0o755);
     let put = |path: &str| {
         let path = dir.path().join(path);
@@ -98,20 +117,31 @@ fn a_view_is_never_offered_as_a_frontend() {
     // Views: layouts of a frontend package and of a program, none of them a manifest.
     put("frontends/calendars/forms/calendar-week.toml");
     put("programs/calendars/forms/calendar-agenda.toml");
+    put("themes/calm/theme.css");
     let source = common::source_in(dir.path(), &programs)
         .unwrap()
         .with_root(fs_settings::OwnerKind::Framework, &scaffold)
         .unwrap()
         .with_root(fs_settings::OwnerKind::Frontend, &frontends)
+        .unwrap()
+        .with_root(fs_settings::OwnerKind::Theme, &themes)
         .unwrap();
     let mut all = fs_setting_service::Declarations::new();
     all.register(Box::new(source)).unwrap();
     let declared = all.by_owner(&fs_setting_service::Log::to(|_| {}));
-    let offered: Vec<String> = declared
-        .iter()
-        .flat_map(|(_, own)| own.iter())
-        .filter(|d| d.key.as_str() == "fs.shell.frontend")
-        .flat_map(|d| d.kind.choices().unwrap_or_default().to_vec())
-        .collect();
-    assert_eq!(offered, ["standard", "board", "calendar-month"]);
+    let offered = |key: &str| -> Vec<String> {
+        declared
+            .iter()
+            .flat_map(|(_, own)| own.iter())
+            .filter(|d| d.key.as_str() == key)
+            .flat_map(|d| d.kind.choices().unwrap_or_default().to_vec())
+            .collect()
+    };
+    assert_eq!(
+        offered("fs.shell.frontend"),
+        ["standard", "board", "calendar-month"]
+    );
+    assert_eq!(offered("fs.look.style"), ["standard", "calm"]);
+    assert_eq!(offered("fs.shell.week-start").first().unwrap(), "auto");
+    assert!(offered("fs.shell.week-start").contains(&"mon".to_owned()));
 }
