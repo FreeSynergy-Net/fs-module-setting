@@ -1,0 +1,22 @@
+[package]
+name = "fs-setting-service"
+description = "FreeSynergy module setting: the parts of the settings service; first part: the sources of the key declarations (trait Declared) and the installed packages as the first source"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
+fs-settings = { version = "0.2.3", registry = "freesynergy" }
+# The ONE registry type.
+fs-kernel-registry = { version = "0.5", registry = "freesynergy" }
+# The installed file is JSON; it is turned into the table the one reader takes.
+serde_json = "1"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"

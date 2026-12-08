@@ -606,6 +606,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-registry"
+version = "0.5.4"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "938718e308210aa71c94f1c630864c625b761629f07020b832d8b1d62f47a4c0"
+
+[[package]]
 name = "fs-object-model"
 version = "0.1.2"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -652,6 +658,17 @@ dependencies = [
  "tempfile",
  "tokio",
  "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "fs-setting-service"
+version = "0.0.1"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-settings",
+ "serde_json",
+ "tempfile",
+ "toml",
 ]
 
 [[package]]
