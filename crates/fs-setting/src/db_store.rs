@@ -129,6 +129,7 @@ impl DbSettingsStore {
     /// May THIS thread run a call of the store? False on a thread that drives a tokio runtime (a call would panic there);
     /// true on a blocking thread. Found by trying an empty call: tokio has no question for it, and `Handle::try_current`
     /// is also true on a blocking thread.
+    /// The probe unwinds: no program that links this crate may be built with `panic = "abort"`.
     pub(crate) fn callable_here(&self) -> bool {
         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run(async {}))).is_ok()
     }

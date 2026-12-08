@@ -1,131 +1,82 @@
-//! The started service over its socket: who writes, and the form source next to the contract.
+//! The started service over its socket, with an owner: who writes, the form source next to the contract, the claim of `by`.
+//!
+//! The security tests of the old program (`fs-settings`, head `871c4d21`) and what holds each row now (rpc = `fs-settings-rpc`
+//! tests, here = this crate's tests):
+//! - guarded `a_bot_does_not_see_a_human_only_setting`, `a_bot_cannot_set_a_human_only_setting`: rpc `module_core`, same names.
+//! - guarded `counter_rules_that_allow_everything_let_the_bot_in`: rpc `counter_rules_that_allow_everything_show_it_but_the_target_still_refuses`.
+//! - guarded `the_hub_runs_on_the_same_capability`: here `the_owner_writes_through_both_doors_of_one_socket`.
+//! - guarded `without_the_module_person_only_the_form_source_stays_off`: here `unowned` (all three).
+//! - `guarded_blocking` `a_set_over_the_form_source_does_not_stop_the_loop`: here `the_owner_writes_through_both_doors..` (off the
+//!   loop thread) + rpc `kb21_a_blocking_port_does_not_stop_other_callers` (the hub; not timed at the form source).
+//! - `guarded_blocking` `without_a_place_for_the_module_person_the_owner_is_unreachable`: fs-person-service
+//!   `a_program_without_an_absolute_path_cannot_ask_the_module_person`.
+//! - `guarded_blocking` `an_empty_catalog_is_told_once` (no right in it): rpc `the_default_is_fail_closed_and_a_missing_catalog_shows_a_bot_nothing`.
+//! - `guarded_suite` `the_suite_level_1_passes_over_the_guarded_program`: rpc `the_suite_level_1_passes_over_guarded_settings_core`.
+//! - `os_user` `a_forged_environment_changes_nothing`: `fs-setting` `a_forged_environment_does_not_reach_the_log`.
+//! - `actor_form` `the_actor_is_the_id_and_never_the_name`: rpc `the_actor_is_the_id_not_the_name`.
+//! - `actor_form` `a_user_without_a_passwd_line_keeps_the_uid`: fs-rpc `the_name_comes_from_the_entry_with_that_user_id_and_the_first_wins`.
+//! - `actor_form` `a_user_without_a_name_gets_an_actor_and_no_user_is_refused`: rpc `an_unusable_id_is_refused_with_a_code_and_a_log_line`.
+//! - claims `a_claimed_by_is_logged_and_never_the_actor`: here, same name.
+//! - claims `the_command_line_claims_nothing`: the command line is not moved (cut).
 #![cfg(unix)]
 
-use std::path::{Path, PathBuf};
-use std::thread;
-use std::time::{Duration, Instant};
+mod served;
 
-use fs_interfaces::formsource_capnp::form_source;
-use fs_interfaces::owner::{LocalOwner, OwnerProblem};
-use fs_setting_service::{Declarations, Declared, Log, Refusal, SettingModule, Words};
-use fs_settings::{
-    Catalog, Place, ProgramName, Raw, Scope, SettingCode, SettingKey, SettingsStore,
-};
-use fs_settings_rpc::{ClientTimes, RpcSettingsStore};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_setting_service::Layer;
+use fs_settings::{InstanceStore, Place, Raw, Scope, SettingsStore, Stampd};
+use fs_types::{BasicValue, Reference, Utc};
+use served::{THEME, admin, form, key, me, served, store};
 
-/// Declares nothing: the rights of a write do not depend on it for a person.
-struct Nothing;
-
-impl fs_kernel_registry::Keyed for Nothing {
-    fn key(&self) -> &'static str {
-        "nothing"
-    }
-}
-
-impl Declared for Nothing {
-    fn declared(&self, _: &ProgramName) -> Result<Catalog, Refusal> {
-        Ok(Catalog::new())
-    }
-    fn programs(&self) -> Result<Vec<ProgramName>, Refusal> {
-        Ok(Vec::new())
-    }
-}
-
-struct Me(Option<PersonRef>);
-
-impl LocalOwner for Me {
-    fn owner(&self) -> Result<PersonRef, OwnerProblem> {
-        self.0.clone().ok_or_else(|| OwnerProblem::Unreachable {
-            reason: "no person module".into(),
-        })
-    }
-}
-
-fn me() -> PersonRef {
-    PersonRef {
-        id: Reference::parse("urn:uuid:01900000-0000-7000-8000-000000000000").unwrap(),
-        art: PersonArt::Person,
-        abzug: None,
-    }
-}
-
-/// Serves in a thread, runs `asks` against the socket, stops the service and gives its exit code.
-fn served(owner: Option<PersonRef>, asks: impl FnOnce(&Path)) -> i32 {
-    let dir = tempfile::tempdir().unwrap();
-    let socket: PathBuf = dir.path().join("s.sock");
-    let words = Words::new([
-        "serve".into(),
-        "--socket".into(),
-        socket.clone().into_os_string(),
-        "--data".into(),
-        dir.path().join("data").into_os_string(),
-    ]);
-    let service = thread::spawn(move || {
-        let mut sources = Declarations::new();
-        sources.register(Box::new(Nothing)).unwrap();
-        SettingModule::new(words.layer(), sources, Log::stderr()).serve(words, &Me(owner))
-    });
-    let until = Instant::now() + Duration::from_secs(20);
-    while std::os::unix::net::UnixStream::connect(&socket).is_err() {
-        assert!(Instant::now() < until, "the service did not come up");
-        thread::sleep(Duration::from_millis(20));
-    }
-    asks(&socket);
-    local(fs_rpc::stop_server(&socket)).expect("stop");
-    service.join().unwrap()
-}
-
-fn local<T>(f: impl Future<Output = T>) -> T {
-    let rt = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()
-        .unwrap();
-    tokio::task::LocalSet::new().block_on(&rt, f)
-}
-
-fn write(socket: &Path) -> Result<(), SettingCode> {
-    let times = ClientTimes {
-        call: Duration::from_secs(10),
-        retry: Duration::from_secs(2),
-    };
-    let key = SettingKey::parse("program.fs-settings.theme").unwrap();
-    let scope = Scope::Program(ProgramName::new("fs-settings").unwrap());
-    RpcSettingsStore::manage(socket, times)
-        .write(&scope, Place::Profile, 0, &key, Some(&Raw::Bool(true)))
-        .map_err(|c| c.code())
-}
-
-/// Whether the form source answers on the same socket.
-fn form_answers(socket: &Path) -> bool {
-    local(async {
-        let connection = fs_rpc::connect::<form_source::Client>(socket)
-            .await
-            .unwrap();
-        connection
-            .client
-            .hello_request()
-            .send()
-            .promise
-            .await
-            .is_ok()
-    })
+fn theme_scope() -> Scope {
+    Scope::Program(fs_settings::ProgramName::new("fs-settings").unwrap())
 }
 
 #[test]
-fn the_owner_writes_and_the_form_source_answers() {
-    let code = served(Some(me()), |socket| {
-        assert_eq!(write(socket), Ok(()));
-        assert!(form_answers(socket));
+fn the_owner_writes_through_both_doors_of_one_socket() {
+    served(Layer::PERSON, Some(me()), |socket| {
+        let wrote = store(socket).write(
+            &theme_scope(),
+            Place::Profile,
+            0,
+            &key(),
+            Some(&Raw::Bool(true)),
+        );
+        assert!(wrote.is_ok(), "{wrote:?}");
+        // `value.reset` goes to the database store: off the loop thread, or it would panic.
+        form(socket, async |source| {
+            source.hello_request().send().promise.await.unwrap();
+            let mut ask = source.invoke_request();
+            ask.get().set_command("value.reset");
+            ask.get().set_record(THEME);
+            let answer = ask.send().promise.await.unwrap();
+            assert!(!answer.get().unwrap().get_failed());
+        });
     });
-    assert_eq!(code, 0);
 }
 
 #[test]
-fn an_unknown_owner_means_nobody_writes_and_no_form() {
-    let code = served(None, |socket| {
-        assert_eq!(write(socket), Err(SettingCode::NoRight));
-        assert!(!form_answers(socket));
+fn a_claimed_by_is_logged_and_never_the_actor() {
+    let claimed = "https://example.net/claimed";
+    let lines = served(Layer::INSTANCE, Some(me()), |socket| {
+        let admin = admin(socket);
+        let stamp = Stampd {
+            by: Reference::parse(claimed).unwrap(),
+            at: Utc::from_millis(0),
+        };
+        assert!(
+            admin
+                .write_instance(&key(), Some(&Raw::Bool(true)), &stamp)
+                .unwrap()
+        );
+        let log = admin.instance_log(None, 10);
+        assert_eq!(log.len(), 1);
+        assert!(!format!("{log:?}").contains(claimed), "{log:?}");
+        assert!(format!("{log:?}").contains("urn:fs:os-user:"), "{log:?}");
     });
-    assert_eq!(code, 0);
+    assert!(
+        lines
+            .iter()
+            .any(|l| l.contains(claimed) && l.contains("ignored")),
+        "{lines:?}"
+    );
 }

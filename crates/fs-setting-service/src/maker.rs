@@ -15,7 +15,7 @@ use crate::module::SettingModule;
 
 const CATALOG: &[CatalogFile] = &[CatalogFile::new(
     "commands.json",
-    include_bytes!("../data/commands.json"),
+    crate::start::DECLARATION.as_bytes(),
 )];
 
 /// The maker of the module `settings` (the person's layer).

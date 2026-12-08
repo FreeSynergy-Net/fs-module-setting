@@ -6,22 +6,22 @@
 use std::rc::Rc;
 
 use capnp::capability::Client;
-use fs_rpc::{
-    Caller, CallerError, Guarded, Made, PerConnection, Ports, id_usable, with_form_source,
-};
+use fs_rpc::{Caller, CallerError, Guarded, Made, PerConnection, id_usable, with_form_source};
 use fs_setting::DbSettingsStore;
 use fs_settings_rpc::{SettingsCallers, SettingsCore};
 
+use crate::unowned::Unowned;
+
 /// The built module: what answers on a connection.
 pub struct SettingService {
-    pub(crate) seats: Ports,
+    /// Holds the ONE `Ports` of this service: every seat of both doors comes from it.
     pub(crate) hub: SettingsCallers<DbSettingsStore, DbSettingsStore>,
     /// `None` while the owner is unknown.
     pub(crate) form: Option<Guarded<SettingsCore<DbSettingsStore>>>,
 }
 
 impl SettingService {
-    /// Does this service answer the form source?
+    /// Does this service serve the records of the form source (it refuses all while the owner is unknown)?
     #[must_use]
     pub fn serves_form(&self) -> bool {
         self.form.is_some()
@@ -31,14 +31,15 @@ impl SettingService {
 impl PerConnection for SettingService {
     fn bootstrap(&mut self, caller: &Caller) -> Client {
         let seat = id_usable(caller.id())
-            .then(|| self.seats.seat(caller, None))
+            .then(|| self.hub.ports().seat(caller, None))
             .flatten()
             .map(Rc::new);
         let hub = self.hub.connect_seat(caller, seat.clone());
-        match &self.form {
-            Some(form) => with_form_source(hub, form.connect_seat(seat)),
-            None => hub,
-        }
+        let form = match &self.form {
+            Some(form) => form.connect_seat(seat),
+            None => capnp_rpc::new_client(Unowned),
+        };
+        with_form_source(hub, form)
     }
 
     fn refused(&mut self, why: &CallerError) {

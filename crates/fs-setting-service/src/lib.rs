@@ -1,7 +1,7 @@
 //! `fs-setting-service`: the service of the module setting. Its ONE responsibility: start the module (database, owner, key
 //! declarations) and put its doors on a connection: the contract `settings` and the form source, both on ONE seat.
 //!
-//! Rules: the owner comes from the module person, and while it is unknown nobody writes. A program declares only keys under
+//! Rules: the owner comes from the module person, and while it is unknown nobody writes (the answer says why). A program declares only keys under
 //! `program.<name>.`; the same key from two sources is refused; what cannot be read declares nothing. No door for a run.
 //!
 //! Not here: storage (`fs-setting`), what a setting is (`fs-settings`), the wire and who may write (`fs-settings-rpc`).
@@ -21,8 +21,8 @@ mod maker;
 mod module;
 mod open;
 mod packages;
-mod serve;
-mod whose;
+mod start;
+mod unowned;
 
 pub use declarations::Declarations;
 pub use declared::{Declared, Refusal};
@@ -33,4 +33,3 @@ pub use log::Log;
 pub use maker::{SettingMaker, maker};
 pub use module::SettingModule;
 pub use packages::{MAX_FILE_BYTES, Packages};
-pub use serve::Words;

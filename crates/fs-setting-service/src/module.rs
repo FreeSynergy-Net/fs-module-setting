@@ -7,24 +7,25 @@ use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use fs_rpc::{Guarded, Start, prepare_data_dir};
+use fs_rpc::{Caller, Guarded, Start, prepare_data_dir};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock};
 use fs_settings::{Catalog, Health, ProgramName, SettingsStore};
 use fs_settings_rpc::{SettingsCore, SettingsService, claim_line, current_os_user, refused_line};
+use fs_types::PersonRef;
 
 use crate::declarations::Declarations;
 use crate::doors::SettingService;
 use crate::layer::Layer;
 use crate::log::Log;
-use crate::whose::Whose;
 
 /// The program whose own settings the form source shows.
 const PROGRAM: &str = "fs-settings";
 
 /// The module before it is built.
+#[derive(Clone)]
 pub struct SettingModule {
     pub(crate) layer: Layer,
-    declarations: Declarations,
+    declarations: Arc<Declarations>,
     pub(crate) log: Log,
 }
 
@@ -40,7 +41,7 @@ impl SettingModule {
     pub fn new(layer: Layer, declarations: Declarations, log: Log) -> Self {
         Self {
             layer,
-            declarations,
+            declarations: Arc::new(declarations),
             log,
         }
     }
@@ -56,23 +57,29 @@ impl SettingModule {
     ///
     /// # Errors
     /// The data folder cannot be prepared, or the database cannot be started at all.
-    pub async fn build(self, start: &Start) -> io::Result<SettingService> {
+    pub async fn build(&self, start: &Start) -> io::Result<SettingService> {
         let data = prepare_data_dir(start.data())?;
-        let whose = Whose::new(start.owner());
-        let opening = whose.clone();
-        let opened = tokio::task::spawn_blocking(move || self.open(data, &opening))
+        let owner = start.owner().cloned();
+        let (module, opening) = (self.clone(), owner.clone());
+        let opened = tokio::task::spawn_blocking(move || module.open(data, opening))
             .await
             .map_err(io::Error::other)??;
-        Ok(SettingService {
-            seats: start.ports_with(whose.clone()),
-            hub: opened.hub.callers(),
-            form: opened
-                .form
-                .map(|core| Guarded::new(core, start.ports_with(whose))),
-        })
+        // Whom a connection acts for: the owner; while there is none, the person of its OS user, who may read and nothing else.
+        let ports = start.ports_with(move |caller: &Caller| {
+            owner
+                .clone()
+                .or_else(|| Some(fs_settings_rpc::person_of(caller)))
+        });
+        let hub = opened.hub.callers_with(|_| ports);
+        // The form door gets the seat of the hub's ports; `Start::ports` is the same actor source with the same person.
+        let form = opened
+            .form
+            .map(|core| start.ports().map(|ports| Guarded::new(core, ports)))
+            .transpose()?;
+        Ok(SettingService { hub, form })
     }
 
-    fn open(self, data: PathBuf, whose: &Whose) -> io::Result<Opened> {
+    fn open(self, data: PathBuf, owner: Option<PersonRef>) -> io::Result<Opened> {
         let store = DbSettingsStore::open(
             &DbPlace::Dir(data),
             self.layer.is_instance(),
@@ -91,17 +98,17 @@ impl SettingModule {
         let instance = self.layer.is_instance().then(|| store.clone());
         // On purpose: the transport admits the service's own OS user only, and the owner is the administrator.
         let mut hub = SettingsService::new_os_user_is_person(store.clone(), instance);
-        hub.owner = whose.owner().cloned();
+        hub.owner.clone_from(&owner);
         hub.catalog = self.declarations.catalog(&self.log);
         let log = self.log.clone();
         hub.claimed_by = Some(Arc::new(move |by: &str| log.note(&claim_line(by))));
         let log = self.log.clone();
         hub.refused_note = Some(Arc::new(move |code: &str| log.note(&refused_line(code))));
-        let form = if let Some(owner) = whose.owner() {
-            Some(self.form(store, owner.clone())?)
+        let form = if let Some(owner) = owner {
+            Some(self.form(store, owner)?)
         } else {
             self.log
-                .note("the owner is unknown: nobody writes, no form source");
+                .note("the owner is unknown: nobody writes, the form source refuses");
             None
         };
         Ok(Opened { hub, form })
@@ -110,7 +117,7 @@ impl SettingModule {
     fn form(
         &self,
         store: Arc<DbSettingsStore>,
-        owner: fs_types::PersonRef,
+        owner: PersonRef,
     ) -> io::Result<SettingsCore<DbSettingsStore>> {
         let program = ProgramName::new(PROGRAM).map_err(|c| io::Error::other(c.erase().name))?;
         let own = self.declarations.declared(&program).unwrap_or_else(|why| {

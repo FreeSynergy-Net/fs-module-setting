@@ -13,7 +13,7 @@ use crate::ports::{
 use crate::prim::{place_row, scope_row, to_prim};
 
 impl DbSettingsStore {
-    /// True when this file family is the instance database (`serve --instance`): instance writes are possible.
+    /// True when this file family is the instance database (`serve --instance-layer`): instance writes are possible.
     #[must_use]
     pub fn is_instance(&self) -> bool {
         self.instance_mode

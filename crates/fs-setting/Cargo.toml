@@ -20,7 +20,7 @@ fs-settings = { version = "0.3.2", registry = "freesynergy" }
 fs-objects = { version = "0.2", registry = "freesynergy", features = ["v5"] }
 fs-types = { version = "0.1", registry = "freesynergy" }
 # `Node` and `Refusal` of the port `ProfileRecords`.
-fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
 fs-conformance = { version = "0.1", registry = "freesynergy", optional = true }
 tokio = { version = "1", features = ["rt"] }
 

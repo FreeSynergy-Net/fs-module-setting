@@ -5,6 +5,7 @@
 use std::io;
 use std::path::PathBuf;
 
+use fs_kernel_service_shell::{Switch, Words};
 use fs_setting::{DbPlace, resolve};
 
 /// One layer of settings a service serves.
@@ -25,6 +26,15 @@ impl Layer {
         socket: "settings-instance",
         instance: true,
     };
+
+    /// The layer the words of a start ask for: the person's, with `--instance-layer` (taken out of them) the instance's.
+    pub fn chosen(words: &mut Words) -> Self {
+        if words.take(Switch::new("--instance-layer")) {
+            Self::INSTANCE
+        } else {
+            Self::PERSON
+        }
+    }
 
     /// The name of the socket (and of `Control.version`'s program).
     #[must_use]

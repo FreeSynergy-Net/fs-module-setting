@@ -1,4 +1,5 @@
 {
+  "owner": "optional",
   "commands": [
     { "capability": "value.set", "object": "Setting", "activity": "Update" },
     { "capability": "value.reset", "object": "Setting", "activity": "Update" }
