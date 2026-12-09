@@ -25,7 +25,7 @@
       },
       "params": [
         { "path": "key" },
-        { "path": "value", "required": true, "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
+        { "path": "value", "required": true, "label": "settings.param.value", "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
       ]
     },
     {

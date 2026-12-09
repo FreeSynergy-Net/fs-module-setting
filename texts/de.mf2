@@ -1,0 +1,3 @@
+# Worte des settings-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung des Befehlskatalogs (catalog/commands.json).
+# Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+settings.param.value = Neuer Wert
