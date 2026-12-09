@@ -116,9 +116,17 @@ fn the_scaffold_file_of_the_released_starter_is_read() {
     let keys: Vec<String> = all
         .by_owner(&log)
         .iter()
-        .flat_map(|(_, own)| own.iter().map(|d| d.key.as_str().to_owned()).collect::<Vec<_>>())
+        .flat_map(|(_, own)| {
+            own.iter()
+                .map(|d| d.key.as_str().to_owned())
+                .collect::<Vec<_>>()
+        })
         .collect();
-    assert!(notes.lock().unwrap().is_empty(), "refused: {:?}", notes.lock().unwrap());
+    assert!(
+        notes.lock().unwrap().is_empty(),
+        "refused: {:?}",
+        notes.lock().unwrap()
+    );
     for key in [
         "fs.shell.frontend",
         "fs.shell.language",

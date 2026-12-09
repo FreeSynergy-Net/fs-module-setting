@@ -2,6 +2,7 @@
 //!
 //! Pattern: Strategy (the sink of a line), standard error in a program, a collector in a test.
 
+use std::fmt::Write as _;
 use std::sync::Arc;
 
 use fs_types::coded::Param;
@@ -38,7 +39,7 @@ impl Log {
         let mut line = why.clone().erase().name.to_owned();
         for (key, param) in why.params() {
             if let (true, Param::Text(text)) = (SHOWN.contains(&key), param) {
-                line.push_str(&format!(" {key}={text}"));
+                let _ = write!(line, " {key}={text}");
             }
         }
         self.note(&line);

@@ -43,7 +43,11 @@ fn a_refused_root_leaves_out_only_itself() {
         common::mode(root, 0o755);
     }
     common::mode(dir.path(), 0o755);
-    install(&scaffold, ".", "version = \"0.1\"\nsecret-value = \"hunter2\"\nnonsense = [\n");
+    install(
+        &scaffold,
+        ".",
+        "version = \"0.1\"\nsecret-value = \"hunter2\"\nnonsense = [\n",
+    );
     common::mode(&scaffold.join("catalog"), 0o755);
     install(
         &modules,
@@ -63,14 +67,18 @@ fn a_refused_root_leaves_out_only_itself() {
     let keys: Vec<String> = all
         .by_owner(&log)
         .iter()
-        .flat_map(|(_, own)| own.iter().map(|d| d.key.as_str().to_owned()).collect::<Vec<_>>())
+        .flat_map(|(_, own)| {
+            own.iter()
+                .map(|d| d.key.as_str().to_owned())
+                .collect::<Vec<_>>()
+        })
         .collect();
     assert_eq!(keys, ["module.person.a"]);
     let notes = notes.lock().unwrap();
     assert!(
-        notes
-            .iter()
-            .any(|n| n.contains("catalog-invalid") && n.contains("file=") && n.contains("settings.toml")),
+        notes.iter().any(|n| n.contains("catalog-invalid")
+            && n.contains("file=")
+            && n.contains("settings.toml")),
         "{notes:?}"
     );
     assert!(notes.iter().all(|n| !n.contains("hunter2")), "{notes:?}");
