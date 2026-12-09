@@ -2,6 +2,16 @@
 
 Version = tag.
 
+## 0.7.1
+
+The module reads the scaffold file of fs-settings 0.6.3; one refused source no longer empties the page (written with AI help, Claude Sonnet 5.5).
+
+- `fs-settings` 0.6.0 -> 0.6.3 in the three crates: the scaffold file that fs-starter 0.0.19 installs names text objects, which 0.6.0 refused as a whole (`catalog-invalid`), so the settings page showed no settings. A test reads that file as it is shipped.
+- `Packages::owners`: a refused root or file is noted in the log and left out alone; the owners of the other roots are still served.
+- The log line of a refusal names the file and kind next to the code (never a value).
+- The command parameter `value` has a word for its label (`settings.param.value`, `texts/en.mf2`, `texts/de.mf2`).
+- Auf Deutsch: Das Modul liest die Gerüst-Datei von fs-settings 0.6.3; eine abgelehnte Quelle leert die Seite nicht mehr.
+
 ## 0.7.0
 
 First release of this repository (written with AI help, Claude Sonnet 5.5): the settings module as the package `fs-module-settings`, with the crates `fs-setting`, `fs-setting-service` and `fs-settings-rpc`.
