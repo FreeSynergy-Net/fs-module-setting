@@ -30,6 +30,7 @@ pub const MAX_FILE_BYTES: u64 = 64 * 1024;
 pub struct Packages {
     roots: Vec<(OwnerKind, PathBuf)>,
     places: SystemPlaces,
+    log: Log,
 }
 
 impl Packages {
@@ -49,7 +50,12 @@ impl Packages {
     /// As [`Packages::new`].
     pub fn within(places: SystemPlaces, programs: impl Into<PathBuf>) -> Result<Self, Refusal> {
         let roots = Vec::new();
-        Self { roots, places }.with_root(OwnerKind::Program, programs)
+        Self {
+            roots,
+            places,
+            log: Log::to(|_| {}),
+        }
+        .with_root(OwnerKind::Program, programs)
     }
 
     /// Also the packages of `kind` in `root`, a folder of the system.
@@ -79,7 +85,18 @@ impl Packages {
                 Err(why) => log.refusal(&why),
             }
         }
-        Self { roots, places }
+        Self {
+            roots,
+            places,
+            log: log.clone(),
+        }
+    }
+
+    /// Notes a refused root or file in `log` (by default nowhere): the owners of the other ones are still served.
+    #[must_use]
+    pub fn with_log(mut self, log: &Log) -> Self {
+        self.log = log.clone();
+        self
     }
 
     /// The declaration file in `folder` below `root` (empty: in `root` itself); `None` when there is none.
@@ -160,7 +177,11 @@ impl Declared for Packages {
     fn owners(&self) -> Result<Vec<Owner>, Refusal> {
         let mut all = Vec::new();
         for (kind, root) in &self.roots {
-            all.extend(self.below(*kind, root)?);
+            // One refused root or file leaves out only that source; the owners of the others stay.
+            match self.below(*kind, root) {
+                Ok(found) => all.extend(found),
+                Err(why) => self.log.refusal(&why),
+            }
         }
         Ok(all)
     }
