@@ -4,7 +4,12 @@
 
 use std::sync::Arc;
 
+use fs_types::coded::Param;
+
 use crate::declared::Refusal;
+
+/// The parameters of a refusal that name a place or a cause, never a value.
+const SHOWN: [&str; 5] = ["file", "kind", "cause", "first", "second"];
 
 /// The log of the service: one line per note.
 #[derive(Clone)]
@@ -27,8 +32,21 @@ impl Log {
         (self.0)(&format!("fs-setting-service: {what}"));
     }
 
-    /// Writes the code of a refusal (a code, never a sentence).
+    /// Writes a refusal as one line: its code and the texts that say where it happened (`file`, `kind`, `cause`, `first`,
+    /// `second`). The value of a setting and any other parameter are never written.
     pub fn refusal(&self, why: &Refusal) {
-        self.note(why.clone().erase().name.as_ref());
+        let mut line = why.clone().erase().name.to_owned();
+        for (key, param) in why.params() {
+            if let (true, Param::Text(text)) = (SHOWN.contains(&key), param) {
+                line.push_str(&format!(" {key}={text}"));
+            }
+        }
+        self.note(&line);
+    }
+}
+
+impl std::fmt::Debug for Log {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Log")
     }
 }
