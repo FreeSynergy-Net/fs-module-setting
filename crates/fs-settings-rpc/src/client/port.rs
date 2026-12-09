@@ -9,31 +9,32 @@ use std::collections::BTreeMap;
 use std::sync::PoisonError;
 
 use fs_settings::{
-    Health, Instance, KnownRules, Place, ProfileCode, ProfileSet, ProgramRules, Raw, Scope,
-    SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, keys,
+    Health, Instance, KnownRules, Place, ProfileSet, ProgramRules, Raw, Scope, SettingCode,
+    SettingKey, SettingsStore, Snapshot, Stamp,
 };
 
 use super::RpcSettingsStore;
 use super::cache::Cache;
 use super::worker::CallError;
 use crate::wire::{
-    place_to_wire, read_index, read_known_rules, read_problems, read_snapshot, write_index,
-    write_raw, write_scope,
+    place_to_wire, read_index, read_known_rules, read_problems, read_snapshot, write_raw,
+    write_scope,
 };
 
 /// The index and what went wrong reading it.
 type IndexRead = (ProfileSet<u64>, Vec<Coded<SettingCode>>);
 
-/// Rounds of the compare-and-set of `update_index` before `store-busy`.
-pub const INDEX_ROUNDS: usize = 3;
-
 impl RpcSettingsStore {
-    fn cache(&self) -> std::sync::MutexGuard<'_, Cache> {
+    pub(super) fn cache(&self) -> std::sync::MutexGuard<'_, Cache> {
         self.cache.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
     /// Notes the outcome of a call: answered (and the stamp the service gave, if any) or not.
-    fn note<T>(&self, r: &Result<T, Coded<SettingCode>>, stamp: impl FnOnce(&T) -> Option<u64>) {
+    pub(super) fn note<T>(
+        &self,
+        r: &Result<T, Coded<SettingCode>>,
+        stamp: impl FnOnce(&T) -> Option<u64>,
+    ) {
         let mut c = self.cache();
         match r {
             Err(e) if e.code() == SettingCode::StoreUnreachable => c.lost(),
@@ -45,7 +46,7 @@ impl RpcSettingsStore {
         }
     }
 
-    fn fresh_index(&self) -> Result<IndexRead, Coded<SettingCode>> {
+    pub(super) fn fresh_index(&self) -> Result<IndexRead, Coded<SettingCode>> {
         let r = self.worker.call(|l| {
             Box::pin(async move {
                 let resp = l.store.index_request().send().promise.await?;
@@ -262,45 +263,6 @@ impl SettingsStore for RpcSettingsStore {
     }
 
     fn update_index(&self, f: &mut IndexFn<'_>) -> Result<ProfileSet<u64>, Coded<SettingCode>> {
-        for _ in 0..INDEX_ROUNDS {
-            let (current, _) = self.fresh_index()?;
-            let mut wanted = current.clone();
-            f(&mut wanted).map_err(|p| profile_problem(&p))?;
-            let r = self.worker.call(move |l| {
-                Box::pin(async move {
-                    let mut req = l.store.replace_index_request();
-                    {
-                        let mut b = req.get();
-                        write_index(b.reborrow().init_expected(), &current);
-                        write_index(b.init_wanted(), &wanted);
-                    }
-                    let resp = req.send().promise.await?;
-                    Ok::<ProfileSet<u64>, CallError>(read_index(resp.get()?.get_index()?)?)
-                })
-            });
-            self.note(&r, |_| None);
-            match r {
-                Ok(set) => {
-                    self.cache().index = None;
-                    return Ok(set);
-                }
-                Err(e) if e.code() == SettingCode::IndexChanged => {}
-                Err(e) => return Err(e),
-            }
-        }
-        Err(Coded::new(SettingCode::StoreBusy)
-            .with_text(keys::SOCKET, self.socket.display().to_string()))
+        self.update_index_cas(f)
     }
-}
-
-/// A profile code of the closure as the setting code `profile{cause, name}` (the same shape the stores answer).
-pub(crate) fn profile_problem(p: &Coded<ProfileCode>) -> Coded<SettingCode> {
-    use fs_types::coded::{ErrorCode, Param};
-    let mut c = Coded::new(SettingCode::Profile).with_text(keys::CAUSE, p.code().as_str());
-    for (k, v) in p.params() {
-        if let Param::Text(t) = v {
-            c = c.with_text(k, t.clone());
-        }
-    }
-    c
 }

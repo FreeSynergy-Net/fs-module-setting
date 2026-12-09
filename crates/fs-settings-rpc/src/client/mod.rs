@@ -7,6 +7,7 @@
 mod admin;
 mod cache;
 mod ctx;
+mod index_cas;
 mod port;
 mod store;
 mod stuck;
