@@ -84,3 +84,49 @@ fn the_scaffold_file_fills_its_keys_with_what_is_installed() {
     assert_eq!(offered("fs.look.style"), ["standard", "calm"]);
     assert!(offered("fs.shell.week-start").contains(&"mon".to_owned()));
 }
+
+/// The scaffold file as fs-starter 0.0.19 installs it (`/usr/share/freesynergy/scaffold/catalog/settings.toml`, copied
+/// unchanged from the release package): it names text objects (`label`, `about`, `choice-texts`, `choice-prefix`; the
+/// format of fs-settings 0.6.1+). The module must read it; a refused scaffold file empties the whole page
+/// (settings-empty diagnosis, 09.12.2026: "Keine Pakete haben Einstellungen angemeldet").
+#[test]
+fn the_scaffold_file_of_the_released_starter_is_read() {
+    let dir = tempfile::tempdir().unwrap();
+    let (programs, scaffold) = (dir.path().join("programs"), dir.path().join("scaffold"));
+    for root in [&programs, &scaffold] {
+        fs::create_dir_all(root).unwrap();
+        common::mode(root, 0o755);
+    }
+    common::mode(dir.path(), 0o755);
+    common::install(
+        &scaffold,
+        ".",
+        include_str!("fixtures/scaffold-of-starter-0.0.19.toml"),
+    );
+    common::mode(&scaffold.join("catalog"), 0o755);
+    let source = common::source_in(dir.path(), &programs)
+        .unwrap()
+        .with_root(OwnerKind::Framework, &scaffold)
+        .unwrap();
+    let mut all = fs_setting_service::Declarations::new();
+    all.register(Box::new(source)).unwrap();
+    let notes = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let seen = std::sync::Arc::clone(&notes);
+    let log = fs_setting_service::Log::to(move |line| seen.lock().unwrap().push(line.to_owned()));
+    let keys: Vec<String> = all
+        .by_owner(&log)
+        .iter()
+        .flat_map(|(_, own)| own.iter().map(|d| d.key.as_str().to_owned()).collect::<Vec<_>>())
+        .collect();
+    assert!(notes.lock().unwrap().is_empty(), "refused: {:?}", notes.lock().unwrap());
+    for key in [
+        "fs.shell.frontend",
+        "fs.shell.language",
+        "fs.look.style",
+        "fs.shell.refresh-ms",
+        "fs.shell.week-start",
+        "fs.look.scheme",
+    ] {
+        assert!(keys.iter().any(|k| k == key), "{key} missing in {keys:?}");
+    }
+}

@@ -675,9 +675,9 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "68a38313ba4b4475fe5709adea376ac7974d68669a6adb142f6a88017abdc079"
+checksum = "723215e4574055d6ef4cbe9bacdc8f9d2ec56cb0ffced8c6ec13923092dc4c8a"
 dependencies = [
  "fs-types",
  "serde",
@@ -965,9 +965,9 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "40d881600e8a46898019ec0da98623739c7b864ead24337e4b3bad25b4cf5c93"
+checksum = "aa432bb625b42450a004c39854585b6e21c61c0ace5ebba8f8eaa95f0250f321"
 dependencies = [
  "async-trait",
  "fs-components-words",
@@ -977,6 +977,7 @@ dependencies = [
  "fs-kernel-registry",
  "fs-types",
  "serde",
+ "serde_json",
  "toml",
 ]
 
