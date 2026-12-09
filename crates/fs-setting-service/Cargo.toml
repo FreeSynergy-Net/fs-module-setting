@@ -19,9 +19,9 @@ name = "fs-setting-service"
 path = "src/main.rs"
 
 [dependencies]
-fs-setting = { path = "../fs-setting", version = "0.7.1", registry = "freesynergy" }
+fs-setting = { path = "../fs-setting", version = "0.8.0", registry = "freesynergy" }
 # The doors of the contract `settings`, and fs-rpc under them.
-fs-settings-rpc = { path = "../fs-settings-rpc", version = "0.7.1", registry = "freesynergy" }
+fs-settings-rpc = { path = "../fs-settings-rpc", version = "0.8.0", registry = "freesynergy" }
 fs-rpc = { version = "0.6.0", registry = "freesynergy" }
 # How every module service starts: words, owner, socket, signals, exit code.
 fs-kernel-service-shell = { version = "0.6.0", registry = "freesynergy" }
@@ -31,14 +31,14 @@ fs-kernel-service-kit = { version = "0.6.0", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
 fs-person-service = { version = "0.5.0", registry = "freesynergy", default-features = false, features = ["client"] }
 # `LocalOwner`; `read_commands` for the packed `catalog/commands.json`.
-fs-interfaces = { version = "0.6.1", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.8", registry = "freesynergy" }
 fs-module = { version = "0.6.1", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
 tokio = { version = "1", features = ["rt"] }
 # `Catalog`, `Declaration`, the ONE reader of a declaration file (`CatalogFile`) and the installed roots (`CatalogPlace`).
-fs-settings = { version = "0.6.3", registry = "freesynergy" }
+fs-settings = { version = "0.7.0", registry = "freesynergy" }
 # The forms of the packed catalog are data: name and version are read from it.
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

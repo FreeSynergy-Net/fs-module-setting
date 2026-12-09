@@ -16,7 +16,9 @@ use super::listeners::Subscription;
 use super::overrides::Overrides;
 use super::{Door, Shared, blocking, err};
 use crate::settings_capnp::store;
-use crate::wire::{place_of_wire, read_index, read_raw, read_scope, write_index, write_problems};
+use crate::wire::{
+    place_of_wire, read_index, read_raw, read_scope, write_index, write_known_rules, write_problems,
+};
 
 /// What a `Store` capability may touch.
 #[derive(Clone, Debug)]
@@ -194,6 +196,18 @@ where
         .map_err(|c| err(&c))?;
         self.shared.listeners.tell(stamp);
         results.get().set_stamp(stamp);
+        Ok(())
+    }
+
+    async fn program_rules(
+        self: Rc<Self>,
+        _: store::ProgramRulesParams,
+        mut results: store::ProgramRulesResults,
+    ) -> Result<(), capnp::Error> {
+        self.shared.clears(&self.door, READ_COMMAND).await?;
+        let port = self.shared.svc.person.clone();
+        let known = blocking(move || port.known_rules()).await?;
+        write_known_rules(results.get().init_rules(), &known);
         Ok(())
     }
 

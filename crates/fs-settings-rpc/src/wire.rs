@@ -9,12 +9,12 @@ use std::collections::BTreeMap;
 use fs_interfaces::common_capnp::problem;
 use fs_rpc::Problem;
 use fs_settings::{
-    Place, ProfileName, ProfileRef, ProfileSet, ProgramName, Raw, Scope, SettingCode, SettingKey,
-    Snapshot, keys,
+    KnownRules, Place, ProfileName, ProfileRef, ProfileSet, ProgramName, ProgramRule, ProgramRules,
+    Raw, Scope, SettingCode, SettingKey, Snapshot, keys,
 };
 
 use crate::problem::{from_problem, to_problem};
-use crate::settings_capnp::{self as w, entry, index, named, raw, scope};
+use crate::settings_capnp::{self as w, entry, index, named, program_rules, raw, scope};
 
 /// `store-broken{cause=wire}`: the other end sent something the contract does not allow.
 #[must_use]
@@ -211,3 +211,45 @@ pub fn read_index(r: index::Reader<'_>) -> Result<ProfileSet<u64>, Coded<Setting
 pub use crate::wire_log::{
     read_id, read_lock, read_log_entry, write_id, write_lock, write_log_entry,
 };
+
+/// Pattern: Adapter (wire answer -> `KnownRules`). Reads the answer of `Store.programRules`: `unknown` is `NotKnown`; an
+/// entry whose rule this end does not know is `GlobalOnly` (the strict one); a key that is no setting makes the whole
+/// answer `NotKnown`. Nothing unread is ever "may".
+#[must_use]
+pub fn read_known_rules(r: program_rules::Reader<'_>) -> KnownRules {
+    let Ok(program_rules::Known(Ok(list))) = r.which() else {
+        return KnownRules::NotKnown;
+    };
+    let mut rules = Vec::new();
+    for e in list {
+        let Some(key) = e
+            .get_key()
+            .ok()
+            .and_then(|k| k.to_str().ok())
+            .and_then(|k| SettingKey::parse(k).ok())
+        else {
+            return KnownRules::NotKnown;
+        };
+        let rule = match e.get_rule() {
+            Ok(w::ProgramRule::May) => ProgramRule::May,
+            Ok(w::ProgramRule::GlobalOnly) | Err(_) => ProgramRule::GlobalOnly,
+        };
+        rules.push((key, rule));
+    }
+    KnownRules::Known(rules.into_iter().collect::<ProgramRules>())
+}
+
+/// Writes `known` as the answer of `Store.programRules`. `fs-settings` 0.7 offers no way to list the rules, so only the
+/// state "the person said nothing" (the empty set) is written as `known`; every other answer is written as `unknown`
+/// (the strict side, never a lie in the permissive direction) until the rules can be listed.
+pub fn write_known_rules(out: program_rules::Builder<'_>, known: &KnownRules) {
+    match known {
+        KnownRules::Known(rules) if *rules == ProgramRules::default() => {
+            out.init_known(0);
+        }
+        _ => {
+            let mut list = out.init_unknown(1);
+            to_problem(&Coded::new(SettingCode::RulesNotKnown)).write(list.reborrow().get(0));
+        }
+    }
+}

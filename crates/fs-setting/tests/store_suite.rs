@@ -43,6 +43,9 @@ impl SettingsStore for Reopening {
     fn program_rules(&self) -> ProgramRules {
         self.inner.read().unwrap().program_rules()
     }
+    fn known_rules(&self) -> fs_settings::KnownRules {
+        self.inner.read().unwrap().known_rules()
+    }
     fn profile(&self, scope: &Scope, place: Place, profile: u64) -> Snapshot {
         self.inner.read().unwrap().profile(scope, place, profile)
     }

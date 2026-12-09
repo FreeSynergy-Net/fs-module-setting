@@ -675,9 +675,9 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.6.3"
+version = "0.7.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "723215e4574055d6ef4cbe9bacdc8f9d2ec56cb0ffced8c6ec13923092dc4c8a"
+checksum = "f33824b850d7b9eb52f01aa2f01a418178b108fe28a977067472cd684273b2b2"
 dependencies = [
  "fs-types",
  "serde",
@@ -696,9 +696,9 @@ dependencies = [
 
 [[package]]
 name = "fs-interfaces"
-version = "0.6.6"
+version = "0.6.8"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "5452a32dd5764a1365b06feef602d4b7321a9afe164a39b7da5f76536454b573"
+checksum = "7562dea3657e2adc11e1a1f1e9bd24e0c47691bb9cdb4790e5279256a4f7cda7"
 dependencies = [
  "capnp",
  "fs-kernel-decision",
@@ -727,9 +727,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-decision"
-version = "0.6.6"
+version = "0.6.8"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "bb266a31a10f215f62b383e7f4abca87b0db3bef95d07d009699505dd269e571"
+checksum = "83afaf624a82c4e78ca230bb1946034e4b18d3232eb3b79c1748b311d5550d69"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -737,18 +737,18 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.6.6"
+version = "0.6.8"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "af73097c46c5dba7a4df313abe456e3381df2d30c5d8134800349e8eaae7781b"
+checksum = "a8d918dd94eea6139b09b11225d5f6f3fa83e526616fd7c5c292e6214e311ee1"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.6.6"
+version = "0.6.8"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "82a671c1ff10a8df653eb0c95f9a3e7592227c0722b2ca0849c26872ad325af2"
+checksum = "9e0bfac0533f711cc67cb94691bfd8b5c1ec3a4203b06bdaa7784a486e7532e6"
 
 [[package]]
 name = "fs-kernel-rights"
@@ -922,7 +922,7 @@ dependencies = [
 
 [[package]]
 name = "fs-setting"
-version = "0.7.1"
+version = "0.8.0"
 dependencies = [
  "fs-conformance",
  "fs-interfaces",
@@ -938,7 +938,7 @@ dependencies = [
 
 [[package]]
 name = "fs-setting-service"
-version = "0.7.1"
+version = "0.8.0"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -965,9 +965,9 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.6.3"
+version = "0.7.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "aa432bb625b42450a004c39854585b6e21c61c0ace5ebba8f8eaa95f0250f321"
+checksum = "54bec3a5d164bec5bc179b63e6a72136c0195977353e1879e18d353014796656"
 dependencies = [
  "async-trait",
  "fs-components-words",
@@ -983,7 +983,7 @@ dependencies = [
 
 [[package]]
 name = "fs-settings-rpc"
-version = "0.7.1"
+version = "0.8.0"
 dependencies = [
  "capnp",
  "capnp-rpc",

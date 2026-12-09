@@ -47,6 +47,9 @@ impl SettingsStore for Noisy {
     fn program_rules(&self) -> fs_settings::ProgramRules {
         self.0.program_rules()
     }
+    fn known_rules(&self) -> fs_settings::KnownRules {
+        self.0.known_rules()
+    }
     fn instance(&self) -> Instance {
         self.0.instance()
     }

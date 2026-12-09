@@ -3,7 +3,7 @@
 use crate::Coded;
 use std::collections::HashMap;
 
-use fs_settings::{Instance, ProfileSet, Scope, SettingCode, Snapshot, Stamp};
+use fs_settings::{Instance, ProfileSet, ProgramRules, Scope, SettingCode, Snapshot, Stamp};
 
 /// Where the service stands, as far as this client saw.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -27,6 +27,8 @@ pub(crate) struct Cache {
     pub(crate) snapshots: HashMap<(Scope, bool, u64), Snapshot>,
     pub(crate) index: Option<(ProfileSet<u64>, Vec<Coded<SettingCode>>)>,
     pub(crate) instance: Option<Instance>,
+    /// The rules the service gave, only when it said `known`: `NotKnown` is never kept, so it is asked again.
+    pub(crate) rules: Option<ProgramRules>,
 }
 
 impl Cache {
@@ -52,6 +54,7 @@ impl Cache {
     /// The service did not answer: what was read stays (last known), the stamp moves once.
     pub(crate) fn lost(&mut self) {
         self.set_link(Reach::Down);
+        self.rules = None;
     }
 
     pub(crate) fn reachable(&self) -> bool {
@@ -69,5 +72,6 @@ impl Cache {
         self.snapshots.clear();
         self.index = None;
         self.instance = None;
+        self.rules = None;
     }
 }

@@ -2,6 +2,16 @@
 
 Version = tag.
 
+## 0.8.0
+
+The module moves to fs-settings 0.7.0 and implements `known_rules` (written with AI help, Claude Sonnet 5.5). Breaking: the dependency `fs-settings ^0.7` (one fs-settings in the graph with fs-starter).
+
+- `fs-settings` 0.6.3 -> 0.7.0 and `fs-interfaces` 0.6.8 (the contract method `programRules` @8) in the three crates.
+- `DbSettingsStore::known_rules`: `Known(program_rules())` from its own rows (today the empty set); `Held<T>` and `RpcInstanceAdmin` forward `known_rules`.
+- `RpcSettingsStore::known_rules`: `NotKnown` until the door has answered `programRules` with `known`; every error and every unreadable entry is the strict side; `known` is dropped with a new stamp and when the connection is lost, so it is asked again.
+- The door answers `programRules`: `known` for the empty set; every other answer as `unknown` until fs-settings can list its rules (fail closed). Open (next step): the commands `setting.program-rule.set/clear` and the rows.
+- Auf Deutsch: Das Modul läuft auf fs-settings 0.7.0 und kennt `known_rules`; unbekannte Regeln schließen Änderungen eines Programms (nie ein stilles Ja).
+
 ## 0.7.1
 
 The module reads the scaffold file of fs-settings 0.6.3; one refused source no longer empties the page (written with AI help, Claude Sonnet 5.5).

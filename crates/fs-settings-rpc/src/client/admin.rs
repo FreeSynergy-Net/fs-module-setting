@@ -8,9 +8,9 @@ use crate::IndexFn;
 use std::path::Path;
 
 use fs_settings::{
-    Health, HistoryPage, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet,
-    ProgramRules, Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
-    keys,
+    Health, HistoryPage, Instance, InstanceLogEntry, InstanceStore, KnownRules, LockChange, Place,
+    ProfileSet, ProgramRules, Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp,
+    Stampd, keys,
 };
 use fs_types::ObjectId;
 use fs_types::coded::Param;
@@ -51,6 +51,9 @@ impl SettingsStore for RpcInstanceAdmin {
     }
     fn program_rules(&self) -> ProgramRules {
         self.inner.program_rules()
+    }
+    fn known_rules(&self) -> KnownRules {
+        self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
         self.inner.instance()

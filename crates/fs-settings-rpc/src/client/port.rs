@@ -9,15 +9,16 @@ use std::collections::BTreeMap;
 use std::sync::PoisonError;
 
 use fs_settings::{
-    Health, Instance, Place, ProfileCode, ProfileSet, ProgramRules, Raw, Scope, SettingCode,
-    SettingKey, SettingsStore, Snapshot, Stamp, keys,
+    Health, Instance, KnownRules, Place, ProfileCode, ProfileSet, ProgramRules, Raw, Scope,
+    SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, keys,
 };
 
 use super::RpcSettingsStore;
 use super::cache::Cache;
 use super::worker::CallError;
 use crate::wire::{
-    place_to_wire, read_index, read_problems, read_snapshot, write_index, write_raw, write_scope,
+    place_to_wire, read_index, read_known_rules, read_problems, read_snapshot, write_index,
+    write_raw, write_scope,
 };
 
 /// The index and what went wrong reading it.
@@ -156,10 +157,38 @@ impl SettingsStore for RpcSettingsStore {
         i
     }
 
-    /// The empty set: the contract `settings` has no method for the rules. They are held at the door (`service::overrides`),
-    /// which hands out no program value of a global-only key and refuses to write one (`global-only`).
+    /// What the service said, or the empty set when it did not say (see [`Self::known_rules`]: that is the answer to ask,
+    /// this one only serves what reads values; the door holds the rules too, `service::overrides`).
     fn program_rules(&self) -> ProgramRules {
-        ProgramRules::default()
+        match self.known_rules() {
+            KnownRules::Known(rules) => rules,
+            KnownRules::NotKnown => ProgramRules::default(),
+        }
+    }
+
+    /// `NotKnown` until the door has answered `programRules` (@8) with `known`; fail closed on every error. Only `known`
+    /// is kept; it is dropped with a new stamp and when the connection is lost, so it is asked again after a reconnect.
+    fn known_rules(&self) -> KnownRules {
+        if let Some(rules) = self.cache().rules.clone() {
+            return KnownRules::Known(rules);
+        }
+        let r = self.worker.call(|l| {
+            Box::pin(async move {
+                let resp = l.store.program_rules_request().send().promise.await?;
+                Ok::<KnownRules, CallError>(read_known_rules(resp.get()?.get_rules()?))
+            })
+        });
+        self.note(&r, |_| None);
+        match r {
+            Ok(KnownRules::Known(rules)) => {
+                let mut c = self.cache();
+                if c.reachable() {
+                    c.rules = Some(rules.clone());
+                }
+                KnownRules::Known(rules)
+            }
+            Ok(KnownRules::NotKnown) | Err(_) => KnownRules::NotKnown,
+        }
     }
 
     fn profile(&self, scope: &Scope, place: Place, profile: u64) -> Snapshot {

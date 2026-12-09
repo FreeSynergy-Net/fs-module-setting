@@ -237,3 +237,14 @@ fn kc6b_many_threads_many_rounds() {
         assert_eq!(store.stamp().0, before + 64, "round {round}");
     }
 }
+
+/// SN-6: the database keeps the rules itself, so it says `Known`; today the empty set (the person said nothing).
+#[test]
+fn the_database_knows_its_rules() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = open(&db_file(dir.path()));
+    assert_eq!(
+        store.known_rules(),
+        fs_settings::KnownRules::Known(store.program_rules())
+    );
+}
