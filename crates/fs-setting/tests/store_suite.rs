@@ -5,7 +5,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, RwLock};
 
-use fs_conformance::{Options, run};
+use fs_conformance::{Need, Options, RuleId, run};
 use fs_setting::DbSettingsStore;
 use fs_settings::suite::{StoreFixture, StoreSuite};
 use fs_settings::{
@@ -133,7 +133,8 @@ impl StoreFixture for DbFixture {
     }
 }
 
-/// KC16: 12 rules, conformant, none skipped. The suite is driven by a plain executor, not by a tokio runtime: the store's port is sync
+/// KC16: 13 rules; 12 conformant, `store-rules-known` skipped by name (a database cannot be silenced: it always knows its rules, so the
+/// second half of that rule needs a fixture that can); never passed by luck. The suite is driven by a plain executor, not by a tokio runtime: the store's port is sync
 /// and starts its own runtime (it must not be called from inside one).
 #[test]
 fn kc16_store_suite_over_the_database() {
@@ -141,7 +142,13 @@ fn kc16_store_suite_over_the_database() {
         dir: tempfile::tempdir().unwrap(),
         made: Mutex::new(Vec::new()),
     };
-    let report = futures::executor::block_on(run(&StoreSuite, &mut fixture, &Options::default()));
+    let options = Options {
+        partial: true,
+        ..Options::default()
+    };
+    let report = futures::executor::block_on(run(&StoreSuite, &mut fixture, &options));
     assert!(report.is_conformant(), "{:?}", report.failures);
-    assert_eq!((report.checked, report.skipped.len()), (12, 0));
+    assert_eq!((report.checked, report.skipped.len()), (12, 1));
+    assert_eq!(report.skipped[0].rule, RuleId::new("store-rules-known"));
+    assert_eq!(report.skipped[0].need, Need::new("fixture.silence-rules"));
 }

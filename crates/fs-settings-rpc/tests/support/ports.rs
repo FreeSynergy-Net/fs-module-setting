@@ -216,3 +216,73 @@ impl SettingsStore for Slow {
         self.inner.update_index(f)
     }
 }
+
+/// A person store whose rules can fall silent: then it says `NotKnown` and its stamp moves once (as a service that lost its rules).
+///
+/// Pattern: Test double (Decorator over a memory store).
+#[derive(Clone)]
+pub struct Mute {
+    pub inner: MemoryStore,
+    pub silent: Arc<std::sync::atomic::AtomicBool>,
+}
+
+impl Mute {
+    pub fn new(inner: MemoryStore, silent: bool) -> Self {
+        Self {
+            inner,
+            silent: Arc::new(std::sync::atomic::AtomicBool::new(silent)),
+        }
+    }
+    fn is_silent(&self) -> bool {
+        self.silent.load(std::sync::atomic::Ordering::SeqCst)
+    }
+}
+
+impl SettingsStore for Mute {
+    fn stamp(&self) -> Stamp {
+        let s = self.inner.stamp();
+        if self.is_silent() {
+            Stamp(s.0.wrapping_add(1 << 40))
+        } else {
+            s
+        }
+    }
+    fn health(&self) -> Health {
+        self.inner.health()
+    }
+    fn program_rules(&self) -> fs_settings::ProgramRules {
+        self.inner.program_rules()
+    }
+    fn known_rules(&self) -> fs_settings::KnownRules {
+        if self.is_silent() {
+            fs_settings::KnownRules::NotKnown
+        } else {
+            self.inner.known_rules()
+        }
+    }
+    fn instance(&self) -> Instance {
+        self.inner.instance()
+    }
+    fn profile(&self, s: &Scope, p: Place, id: u64) -> Snapshot {
+        self.inner.profile(s, p, id)
+    }
+    fn write(
+        &self,
+        s: &Scope,
+        p: Place,
+        id: u64,
+        k: &SettingKey,
+        r: Option<&Raw>,
+    ) -> Result<(), Coded<SettingCode>> {
+        self.inner.write(s, p, id, k, r)
+    }
+    fn clear(&self, s: &Scope, id: u64) -> Result<(), Coded<SettingCode>> {
+        self.inner.clear(s, id)
+    }
+    fn index(&self) -> (ProfileSet<u64>, Vec<Coded<SettingCode>>) {
+        self.inner.index()
+    }
+    fn update_index(&self, f: &mut IndexFn<'_>) -> Result<ProfileSet<u64>, Coded<SettingCode>> {
+        self.inner.update_index(f)
+    }
+}

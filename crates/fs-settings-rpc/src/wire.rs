@@ -253,3 +253,39 @@ pub fn write_known_rules(out: program_rules::Builder<'_>, known: &KnownRules) {
         }
     }
 }
+
+#[cfg(test)]
+mod known_rules_tests {
+    //! Pattern: Specification (the closed side of `read_known_rules` on the wire: a `known` answer with a bad key is `NotKnown`).
+    use super::*;
+
+    fn answer(keys: &[&str]) -> KnownRules {
+        let mut message = capnp::message::Builder::new_default();
+        let root = message.init_root::<program_rules::Builder<'_>>();
+        let mut list = root.init_known(u32::try_from(keys.len()).unwrap());
+        for (i, key) in keys.iter().enumerate() {
+            let mut e = list.reborrow().get(u32::try_from(i).unwrap());
+            e.set_key(key);
+            e.set_rule(w::ProgramRule::May);
+        }
+        read_known_rules(message.get_root_as_reader().unwrap())
+    }
+
+    #[test]
+    fn a_known_entry_with_a_key_that_is_no_setting_makes_the_answer_not_known() {
+        assert_eq!(answer(&["Not A Key!"]), KnownRules::NotKnown);
+        // one good entry does not save the answer
+        assert_eq!(
+            answer(&["program.tasks.week-start", "Not A Key!"]),
+            KnownRules::NotKnown
+        );
+    }
+
+    #[test]
+    fn a_known_entry_with_a_good_key_is_known() {
+        assert!(matches!(
+            answer(&["program.tasks.week-start"]),
+            KnownRules::Known(_)
+        ));
+    }
+}

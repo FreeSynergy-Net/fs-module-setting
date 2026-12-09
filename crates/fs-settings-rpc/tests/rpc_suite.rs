@@ -1,4 +1,4 @@
-//! KB18: the suite `store` of fs-settings over RPC. 11 rules conform; `store-health-said` is skipped and listed (a client over a socket
+//! KB18: the suite `store` of fs-settings over RPC. 12 rules conform (the rules row included); `store-health-said` is skipped and listed (a client over a socket
 //! cannot damage the storage under the service); the health the service says has its own test (`rpc_health_watch`).
 #![cfg(feature = "conformance")]
 
@@ -10,13 +10,15 @@ use fs_conformance::{Need, Options, RuleId, run};
 use fs_settings::suite::{StoreFixture, StoreSuite};
 use fs_settings::{Catalog, Declares, InstanceStore, MemoryStore, SettingsStore, ShellSettings};
 use fs_settings_rpc::SettingsService;
-use support::{Combined, Server, dir, serve_on};
+use support::{Combined, Mute, Server, dir, serve_on};
 use tempfile::TempDir;
 
 struct RpcFixture {
     dir: TempDir,
     n: usize,
     servers: Vec<Server>,
+    /// The silence switch of every store made, in order (the suite holds the latest).
+    mutes: Vec<Arc<std::sync::atomic::AtomicBool>>,
 }
 
 impl StoreFixture for RpcFixture {
@@ -24,8 +26,10 @@ impl StoreFixture for RpcFixture {
         self.n += 1;
         let socket = self.dir.path().join(format!("s{}.sock", self.n));
         let store = MemoryStore::new();
+        let mute = Mute::new(store.clone(), false);
+        self.mutes.push(Arc::clone(&mute.silent));
         self.servers.push(serve_on(&socket, move || {
-            let person: Arc<dyn SettingsStore> = Arc::new(store.clone());
+            let person: Arc<dyn SettingsStore> = Arc::new(mute);
             let mut svc = SettingsService::new_os_user_is_person(person, Some(Arc::new(store)));
             // The suite expects the actor it passes in `Stampd` (`https://example.org/people/suite`); over RPC the actor is the
             // connection's, so the fixture's connection IS that actor.
@@ -43,6 +47,17 @@ impl StoreFixture for RpcFixture {
     fn break_store(&mut self, _: &dyn InstanceStore) -> bool {
         false
     }
+
+    /// The person store behind the door stops knowing its rules: the door sends `unknown`, the client must say `NotKnown`. The stamp
+    /// moves with it, so the client drops what it kept (asking the stamp is what a program does before it reads).
+    fn silence_rules(&mut self, store: &dyn InstanceStore) -> bool {
+        let Some(mute) = self.mutes.last() else {
+            return false;
+        };
+        mute.store(true, std::sync::atomic::Ordering::SeqCst);
+        let _ = store.stamp();
+        true
+    }
 }
 
 #[test]
@@ -53,6 +68,7 @@ fn kb18_store_suite_over_rpc() {
             dir: dir(),
             n: 0,
             servers: Vec::new(),
+            mutes: Vec::new(),
         };
         let options = Options {
             partial: true,
@@ -63,7 +79,7 @@ fn kb18_store_suite_over_rpc() {
     .join()
     .unwrap();
     assert!(done.is_conformant(), "{:?}", done.failures);
-    assert_eq!(done.checked, 11);
+    assert_eq!(done.checked, 12);
     assert_eq!(done.skipped.len(), 1);
     assert_eq!(done.skipped[0].rule, RuleId::new("store-health-said"));
     assert_eq!(done.skipped[0].need, Need::new("fixture.break-store"));
