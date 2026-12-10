@@ -19,9 +19,9 @@ name = "fs-setting-service"
 path = "src/main.rs"
 
 [dependencies]
-fs-setting = { path = "../fs-setting", version = "0.8.0", registry = "freesynergy" }
+fs-setting = { path = "../fs-setting", version = "0.8.1", registry = "freesynergy" }
 # The doors of the contract `settings`, and fs-rpc under them.
-fs-settings-rpc = { path = "../fs-settings-rpc", version = "0.8.0", registry = "freesynergy" }
+fs-settings-rpc = { path = "../fs-settings-rpc", version = "0.8.1", registry = "freesynergy" }
 fs-rpc = { version = "0.6.0", registry = "freesynergy" }
 # How every module service starts: words, owner, socket, signals, exit code.
 fs-kernel-service-shell = { version = "0.6.0", registry = "freesynergy" }

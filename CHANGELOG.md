@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## 0.8.1
+
+Fix (written with AI help, Claude Sonnet 5.5): the form `rows@1.0.0` now names the field `layer` in its map (`"layer": "layer"`), so the host row carries it and the "State" column of the settings window is no longer empty. Test in `tests/forms.rs`. Auf Deutsch: Die Form `rows` nennt das Feld `layer` in ihrer Abbildung; die Spalte „Stand“ ist nicht mehr leer.
+
 ## 0.8.0
 
 The module moves to fs-settings 0.7.0 and implements `known_rules` (written with AI help, Claude Sonnet 5.5). Breaking: the dependency `fs-settings ^0.7` (one fs-settings in the graph with fs-starter).

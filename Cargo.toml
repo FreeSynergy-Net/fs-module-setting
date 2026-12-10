@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/fs-setting", "crates/fs-setting-service", "crates/fs-settings-rpc"]
 
 [workspace.package]
-version = "0.8.0"
+version = "0.8.1"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-setting"
 edition = "2024"

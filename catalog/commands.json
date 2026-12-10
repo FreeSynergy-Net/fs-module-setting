@@ -1,6 +1,6 @@
 {
   "module": "settings",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "contract": "settings",
   "contract_version": "0.1.0",
   "scope": "own-contract",
