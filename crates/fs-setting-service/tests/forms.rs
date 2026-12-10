@@ -134,3 +134,25 @@ fn the_choices_of_a_key_are_rows_and_a_value_outside_them_is_refused() {
         });
     });
 }
+
+#[test]
+fn the_rows_page_carries_the_layer_and_the_map_names_it() {
+    // The host builds a row only from the channels the map names; a field it does not name never reaches the window
+    // (the empty "Stand" column of 0.8.0).
+    let forms: serde_json::Value =
+        serde_json::from_str(include_str!("../../../catalog/forms.json")).unwrap();
+    let rows = forms
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|f| f["name"] == "rows")
+        .expect("the rows form is declared");
+    assert_eq!(rows["map"]["layer"], "layer");
+    assert!(rows["fields"].get("layer").is_some());
+    served(Layer::PERSON, Some(me()), |socket| {
+        form(socket, async |source| {
+            set(&source, LOOK, "true").await.unwrap();
+            assert_eq!(field(&source, LOOK, LOOK, "layer").await, "person");
+        });
+    });
+}

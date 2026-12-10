@@ -49,6 +49,7 @@
       "items": "Setting",
       "label": "label",
       "state": "reason",
+      "layer": "layer",
       "columns": ["group", "key", "value"]
     },
     "fields": {
