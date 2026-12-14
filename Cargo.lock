@@ -675,9 +675,8 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.7.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "f33824b850d7b9eb52f01aa2f01a418178b108fe28a977067472cd684273b2b2"
+version = "0.7.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-components?rev=eadb416578de403785f19034a93b81db0cae5a17#eadb416578de403785f19034a93b81db0cae5a17"
 dependencies = [
  "fs-types",
  "serde",
@@ -692,13 +691,6 @@ checksum = "0bf96e0a170ff0977996b10eea439e9fb08417abe796afa9d48fcb61d3b34bc7"
 dependencies = [
  "async-trait",
  "fs-types",
-]
-
-[[package]]
-name = "fs-fixture-kit"
-version = "0.7.0"
-dependencies = [
- "async-trait",
 ]
 
 [[package]]
@@ -718,13 +710,9 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
 dependencies = [
- "capnp",
- "fs-kernel-decision 0.7.0",
- "fs-kernel-formats 0.7.0",
- "fs-kernel-registry 0.7.0",
- "fs-types",
- "semver",
+ "fs-kernel-interfaces",
 ]
 
 [[package]]
@@ -757,9 +745,18 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
 dependencies = [
  "fs-kernel-registry 0.7.0",
  "fs-types",
+]
+
+[[package]]
+name = "fs-kernel-fixture-kit"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
+dependencies = [
+ "async-trait",
 ]
 
 [[package]]
@@ -774,9 +771,39 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
 dependencies = [
  "fs-kernel-registry 0.7.0",
  "fs-types",
+]
+
+[[package]]
+name = "fs-kernel-interfaces"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
+dependencies = [
+ "capnp",
+ "fs-kernel-decision 0.7.0",
+ "fs-kernel-formats 0.7.0",
+ "fs-kernel-registry 0.7.0",
+ "fs-types",
+ "semver",
+]
+
+[[package]]
+name = "fs-kernel-module"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
+dependencies = [
+ "capnp",
+ "capnp-rpc",
+ "fs-jscalendar",
+ "fs-kernel-fixture-kit",
+ "fs-kernel-interfaces",
+ "fs-types",
+ "serde_json",
+ "tokio",
+ "uuid",
 ]
 
 [[package]]
@@ -788,10 +815,12 @@ checksum = "8490b1ff68187398538b758b36ebc1a0f09d8ce38ed9bf520df11cd372a20a73"
 [[package]]
 name = "fs-kernel-registry"
 version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
 
 [[package]]
 name = "fs-kernel-rights"
 version = "0.6.7"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=fb42d7bf305b408ce164634fe1019706f9c1a856#fb42d7bf305b408ce164634fe1019706f9c1a856"
 dependencies = [
  "fs-interfaces 0.7.0",
  "fs-types",
@@ -800,6 +829,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-service-kit"
 version = "0.6.7"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=fb42d7bf305b408ce164634fe1019706f9c1a856#fb42d7bf305b408ce164634fe1019706f9c1a856"
 dependencies = [
  "capnp",
  "fs-interfaces 0.7.0",
@@ -813,6 +843,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-service-shell"
 version = "0.6.7"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=fb42d7bf305b408ce164634fe1019706f9c1a856#fb42d7bf305b408ce164634fe1019706f9c1a856"
 dependencies = [
  "capnp",
  "fs-interfaces 0.7.0",
@@ -849,16 +880,9 @@ dependencies = [
 [[package]]
 name = "fs-module"
 version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=d359f37504c56894bf0e54241e384e6fde135d94#d359f37504c56894bf0e54241e384e6fde135d94"
 dependencies = [
- "capnp",
- "capnp-rpc",
- "fs-fixture-kit",
- "fs-interfaces 0.7.0",
- "fs-jscalendar",
- "fs-types",
- "serde_json",
- "tokio",
- "uuid",
+ "fs-kernel-module",
 ]
 
 [[package]]
@@ -948,6 +972,7 @@ dependencies = [
 [[package]]
 name = "fs-rpc"
 version = "0.6.7"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=fb42d7bf305b408ce164634fe1019706f9c1a856#fb42d7bf305b408ce164634fe1019706f9c1a856"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1014,16 +1039,15 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.7.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "54bec3a5d164bec5bc179b63e6a72136c0195977353e1879e18d353014796656"
+version = "0.7.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-components?rev=eadb416578de403785f19034a93b81db0cae5a17#eadb416578de403785f19034a93b81db0cae5a17"
 dependencies = [
  "async-trait",
  "fs-components-words",
  "fs-conformance",
- "fs-interfaces 0.6.17",
- "fs-kernel-decision 0.6.17",
- "fs-kernel-registry 0.6.17",
+ "fs-interfaces 0.7.0",
+ "fs-kernel-decision 0.7.0",
+ "fs-kernel-registry 0.7.0",
  "fs-types",
  "serde",
  "serde_json",
@@ -1052,6 +1076,7 @@ dependencies = [
 [[package]]
 name = "fs-trusted-path"
 version = "0.6.7"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=fb42d7bf305b408ce164634fe1019706f9c1a856#fb42d7bf305b408ce164634fe1019706f9c1a856"
 dependencies = [
  "rustix 1.1.6",
  "same-file",
@@ -3729,15 +3754,3 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-
-[[patch.unused]]
-name = "fs-events"
-version = "0.7.0"
-
-[[patch.unused]]
-name = "fs-person-directory"
-version = "0.7.0"
-
-[[patch.unused]]
-name = "fs-storage"
-version = "0.7.0"
