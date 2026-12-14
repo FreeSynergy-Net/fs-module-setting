@@ -4,7 +4,9 @@ Version = tag.
 
 ## 0.8.2
 
-Fix (written with AI help, Claude Sonnet 5.5): the service starts with `serve_late` and the owner source `installation_source` (fs-person-service 0.6.6, fs-kernel-service-shell 0.6.7). It stays up before the person "me" exists, answers `not-set-up-yet` while it waits, and follows the owner when "me" appears, without a restart; before, it asked for the owner for 5 seconds at start and then kept "owner unknown" for good (the Stand column said "owner not known yet", the change dialog did not open). Pins: fs-rpc 0.6.7, fs-interfaces 0.6.17. New kit test `tests/waits_for_owner.rs` (rows NS1-NS11). Auf Deutsch: Der Dienst bleibt oben, bis die Person "me" da ist, und folgt ihr danach ohne Neustart.
+Fix (written with AI help, Claude Sonnet 5.5): the service starts with `serve_late` and the owner source `installation_source` (fs-person-service 0.6.6, fs-kernel-service-shell 0.6.7). It stays up before the person "me" exists, answers `not-set-up-yet` while it waits, and follows the owner when "me" appears, without a restart; before, it asked for the owner for 5 seconds at start and then kept "owner unknown" for good (the Stand column said "owner not known yet", the change dialog did not open). Pins: fs-rpc 0.6.7, fs-interfaces 0.6.17. New kit test `tests/waits_for_owner.rs` (rows NS1-NS11).
+
+Behaviour change: before "me" exists, reads are empty now (the service answers `not-set-up-yet` instead of serving stored values), so the shipped defaults of the declarations apply until the owner is known; a client that reads before "me" gets the declared default plus a `store-unreachable` notice, and connects again by itself afterwards. Needs `fs-module-person` 0.6.6 or newer (`requires` in `catalog/commands.json`).
 
 ## 0.8.1
 

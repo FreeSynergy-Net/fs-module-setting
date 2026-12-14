@@ -7,7 +7,7 @@
   "form_source_level": 1,
   "owner": "optional",
   "requires": [
-    { "module": "person", "required": true, "at_least": "0.5.0" }
+    { "module": "person", "required": true, "at_least": "0.6.6" }
   ],
   "commands": [
     {
