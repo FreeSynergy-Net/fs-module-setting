@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+The repo follows the 0.7.0 contract line (written with AI help, Claude Sonnet 5.5). Development patch only, NOT releasable until the registry has the 0.7.0 crates (the `[patch]` block at the end of the root `Cargo.toml` must go before any release). Requirements on `fs-interfaces`, `fs-module`, `fs-kernel-decision` and `fs-kernel-registry` are 0.7.0. Adapted: refusals are built from `kinds` constants or from the wire (`Refusal::saying`, `Refusal::from_wire`); `SettingsRules` is a `Decide<Ask>` with `Allowed` and `Denied`; `SettingsHub.open` no longer carries the program: the client sends none and the service reads `Context::program`, and a connection without a program reads the `general` scope only and writes nothing (`not-own`). Still open: `fs-settings` (fs-components) and `fs-person-service` are on the 0.6 line.
+
 ## 0.8.2
 
 Fix (written with AI help, Claude Sonnet 5.5): the service starts with `serve_late` and the owner source `installation_source` (fs-person-service 0.6.6, fs-kernel-service-shell 0.6.7). It stays up before the person "me" exists, answers `not-set-up-yet` while it waits, and follows the owner when "me" appears, without a restart; before, it asked for the owner for 5 seconds at start and then kept "owner unknown" for good (the Stand column said "owner not known yet", the change dialog did not open). Pins: fs-rpc 0.6.7, fs-interfaces 0.6.17. New kit test `tests/waits_for_owner.rs` (rows NS1-NS11).
