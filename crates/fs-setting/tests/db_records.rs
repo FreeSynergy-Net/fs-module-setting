@@ -4,6 +4,7 @@
 // `Refusal` is the one refusal type of the contract
 #![allow(clippy::result_large_err)]
 
+use fs_interfaces::object::Keyed;
 use std::sync::Arc;
 
 use fs_interfaces::module::{HiddenField, HiddenReason, Value};
@@ -67,7 +68,10 @@ fn case13_a_part_of_a_record_is_refused_and_nothing_is_kept() {
     let mut hidden = tree("p", "2");
     hidden.children[1].hidden = vec![HiddenField::new("z", HiddenReason::NoRight)];
     for part in [more, hidden] {
-        assert_eq!(r.put("settings", part).unwrap_err().kind, "unavailable");
+        assert_eq!(
+            r.put("settings", part).unwrap_err().kind().key(),
+            "unavailable"
+        );
     }
     assert_eq!(r.list("settings").unwrap(), vec![tree("p", "1")]);
     assert_eq!(r.earlier("settings", "p").unwrap(), None);
@@ -89,9 +93,9 @@ fn case13_a_store_in_emergency_mode_answers_unavailable() {
     let file = db_file(dir.path());
     std::fs::write(&file, b"not a database").unwrap();
     let r = records(&file);
-    assert_eq!(r.list("settings").unwrap_err().kind, "unavailable");
+    assert_eq!(r.list("settings").unwrap_err().kind().key(), "unavailable");
     let kept = r.put("settings", tree("p", "1"));
-    assert_eq!(kept.unwrap_err().kind, "unavailable");
+    assert_eq!(kept.unwrap_err().kind().key(), "unavailable");
 }
 
 #[test]
@@ -112,7 +116,7 @@ fn a_blank_lock_reason_is_bad_arguments_and_the_lock_stays() {
     r.set_lock("settings", "p", Some("why")).unwrap();
     for blank in ["", "   ", "\n", "\r\n", "\t \n"] {
         let refused = r.set_lock("settings", "p", Some(blank)).unwrap_err();
-        assert_eq!(refused.kind, "bad-arguments", "{blank:?}");
+        assert_eq!(refused.kind().key(), "bad-arguments", "{blank:?}");
     }
     assert_eq!(r.lock_of("settings", "p").unwrap().as_deref(), Some("why"));
 }
@@ -128,7 +132,7 @@ fn a_call_from_async_is_refused_and_a_blocking_one_works() {
         .unwrap();
     rt.block_on(async move {
         let refused = r.list("settings").unwrap_err();
-        assert_eq!(refused.kind, "unavailable");
+        assert_eq!(refused.kind().key(), "unavailable");
         let again = r.clone();
         let listed = tokio::task::spawn_blocking(move || again.list("settings"));
         assert_eq!(listed.await.unwrap().unwrap(), Vec::<Node>::new());
