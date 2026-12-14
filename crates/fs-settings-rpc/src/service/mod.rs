@@ -4,6 +4,7 @@
 //! check is here, not in the port); port calls are sync and may block, so each runs on `spawn_blocking`. Time and OS user of the
 //! log come from the service (`now`, `os_user`), never from the caller. Must run on a `LocalSet` (capnp-rpc), as fs-rpc `serve`.
 
+mod access;
 mod admin;
 mod config;
 mod door;

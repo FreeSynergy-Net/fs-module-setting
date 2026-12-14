@@ -11,7 +11,7 @@ use fs_settings_rpc::{
     RpcInstanceAdmin, RpcSettingsStore, SettingsService, ensure_service, find_service_program,
 };
 use fs_types::Utc;
-use support::{Spy, code, dir, key, nobody, person, program, serve_on, text, times};
+use support::{Spy, code, dir, key, nobody, person, program, serve_stamped, text, times};
 
 /// What the client CLAIMS in `admin(by)`; the actor is the connection's, below.
 const ADMIN: &str = "https://example.net/people/admin";
@@ -37,7 +37,8 @@ fn kb16_admin_only_on_instance_service_time_and_user_are_the_services() {
 
     let spy = Spy::new();
     let shared = spy.clone();
-    let server = serve_on(&tmp.path().join("i.sock"), move || {
+    // The program is in the stamp of the connection (the host attests it); a stamp without one writes nothing (`rpc_no_program.rs`).
+    let server = serve_stamped(&tmp.path().join("i.sock"), "tasks", move || {
         let mut svc = support::texts(SettingsService::new_os_user_is_person(
             shared.clone(),
             Some(shared),

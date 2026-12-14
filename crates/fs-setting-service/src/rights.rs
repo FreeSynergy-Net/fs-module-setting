@@ -9,8 +9,8 @@ use std::collections::BTreeSet;
 use fs_interfaces::module::{
     Actor, Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, RightsRules, Verdict,
 };
-use fs_kernel_decision::{Decide, Ruling};
 use fs_interfaces::object::refuse_profile_write;
+use fs_kernel_decision::{Decide, Ruling};
 use fs_kernel_rights::{FieldRef, NO_CONNECTION, NOT_A_PERSON, OwnerExtra, OwnerOnly, RefusalCode};
 use fs_settings::Catalog;
 use fs_types::PersonRef;

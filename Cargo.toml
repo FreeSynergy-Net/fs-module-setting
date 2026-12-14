@@ -14,22 +14,22 @@ rust-version = "1.89"
 # This block MUST be removed before any release; then take the registry versions.
 # Form found by the starter probe: the table named by the registry index URL (a second table form is ignored).
 [patch."https://github.com/FreeSynergy-Net/fs-crates"]
-fs-interfaces = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-interfaces" }
-fs-module = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-module" }
-fs-kernel-decision = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-decision" }
-fs-kernel-registry = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-registry" }
-fs-kernel-formats = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-formats" }
-fs-storage = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-storage" }
-fs-events = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-events" }
-fs-person-directory = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-person-directory" }
-fs-fixture-kit = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-fixture-kit" }
-fs-rpc = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-rpc" }
-fs-trusted-path = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-trusted-path" }
-fs-kernel-rights = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-rights" }
-fs-kernel-service-kit = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-service-kit" }
-fs-kernel-service-shell = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-service-shell" }
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-module = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-storage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-events = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-person-directory = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-fixture-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-rpc = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "b9e7587e3c8d0f1c3775389b0c600694aa68d864" }
+fs-trusted-path = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "b9e7587e3c8d0f1c3775389b0c600694aa68d864" }
+fs-kernel-rights = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "b9e7587e3c8d0f1c3775389b0c600694aa68d864" }
+fs-kernel-service-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "b9e7587e3c8d0f1c3775389b0c600694aa68d864" }
+fs-kernel-service-shell = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "b9e7587e3c8d0f1c3775389b0c600694aa68d864" }
 # fs-components 0.7.3 (unreviewed/components-070-r2 eadb4165): the settings library on the 0.7.0 line. DEV-ONLY, removed with the block above.
-fs-settings = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-components/crates/fs-settings" }
+fs-settings = { git = "https://github.com/FreeSynergy-Net/fs-kernel-components", rev = "eadb416578de403785f19034a93b81db0cae5a17" }
 # fs-module-person next/0.7.0 (1a34a2d0, 0.7.0 line): fs-person-service from the registry (0.6.6) is on the 0.6 shapes. DEV-ONLY, removed with the block above.
-fs-person = { path = "/srv/FreeSynergy/.scratch/c6/w/person/crates/fs-person" }
-fs-person-service = { path = "/srv/FreeSynergy/.scratch/c6/w/person/crates/fs-person-service" }
+fs-person = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "1a34a2d0cde19b155a148b6d94ab3e91a1e8bcb8" }
+fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "1a34a2d0cde19b155a148b6d94ab3e91a1e8bcb8" }

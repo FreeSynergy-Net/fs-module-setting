@@ -8,10 +8,10 @@ use std::rc::Rc;
 use fs_interfaces::common_capnp::subscription;
 use fs_rpc::{READ_COMMAND, WATCH_COMMAND};
 use fs_settings::{
-    InstanceStore, ProfileCode, ProfileSet, Scope, SettingCode, SettingKey, SettingsStore,
-    Snapshot, keys,
+    InstanceStore, ProfileCode, ProfileSet, SettingCode, SettingKey, SettingsStore, Snapshot,
 };
 
+use super::access::Access;
 use super::listeners::Subscription;
 use super::overrides::Overrides;
 use super::{Door, Shared, blocking, err};
@@ -19,50 +19,6 @@ use crate::settings_capnp::store;
 use crate::wire::{
     place_of_wire, read_index, read_raw, read_scope, write_index, write_known_rules, write_problems,
 };
-
-/// What a `Store` capability may touch.
-#[derive(Clone, Debug)]
-pub(crate) enum Access {
-    /// `open()`: the program of the stamp, `general` and `program(<this one>)`.
-    Own(fs_settings::ProgramName),
-    /// `open()` on a connection whose stamp names no program (`Context::program` is `None`): never "any program", so only the
-    /// `general` scope is read and every write is refused.
-    NoProgram,
-    /// `manage()`: every scope.
-    All,
-}
-
-impl Access {
-    fn allows(&self, scope: &Scope) -> bool {
-        match (self, scope) {
-            (Self::All, _) | (_, Scope::General) => true,
-            (Self::Own(me), Scope::Program(p)) => me == p,
-            (Self::NoProgram, Scope::Program(_)) => false,
-        }
-    }
-
-    /// As [`Self::refuse`] for a write: a connection without a program writes nothing, not even `general`.
-    fn refuse_write(&self, scope: &Scope) -> Result<(), Coded<SettingCode>> {
-        if matches!(self, Self::NoProgram) {
-            Err(not_own())
-        } else {
-            self.refuse(scope)
-        }
-    }
-
-    /// `write-failed{kind=not-own}`.
-    fn refuse(&self, scope: &Scope) -> Result<(), Coded<SettingCode>> {
-        if self.allows(scope) {
-            Ok(())
-        } else {
-            Err(not_own())
-        }
-    }
-}
-
-fn not_own() -> Coded<SettingCode> {
-    Coded::new(SettingCode::WriteFailed).with_text(keys::KIND, "not-own")
-}
 
 pub(crate) struct StoreImpl<S: ?Sized, I: ?Sized> {
     shared: Rc<Shared<S, I>>,

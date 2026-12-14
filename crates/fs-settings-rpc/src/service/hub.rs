@@ -181,9 +181,9 @@ where
         // (`obsolete_program`). No program in the stamp is never "any program".
         let access = match self.door.cx.program() {
             Some(program) => {
-                store::Access::Own(ProgramName::new(program.as_str()).map_err(|c| err(&c))?)
+                super::access::Access::Own(ProgramName::new(program.as_str()).map_err(|c| err(&c))?)
             }
-            None => store::Access::NoProgram,
+            None => super::access::Access::NoProgram,
         };
         let store = store::StoreImpl::new(self.shared.clone(), access, self.door.clone());
         results.get().set_store(capnp_rpc::new_client(store));
@@ -195,8 +195,11 @@ where
         _: settings_hub::ManageParams,
         mut results: settings_hub::ManageResults,
     ) -> Result<(), capnp::Error> {
-        let store =
-            store::StoreImpl::new(self.shared.clone(), store::Access::All, self.door.clone());
+        let store = store::StoreImpl::new(
+            self.shared.clone(),
+            super::access::Access::All,
+            self.door.clone(),
+        );
         results.get().set_store(capnp_rpc::new_client(store));
         Ok(())
     }

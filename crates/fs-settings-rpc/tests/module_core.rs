@@ -1,6 +1,5 @@
 //! `SettingsCore` under `Guarded`: the suite `module_v1` level 1, the commands, the lock, and the counter-proof that a bot does not see
-//! and cannot set a `human_only` setting BECAUSE of `SettingsRules` (with rules "everything is allowed" both tests are red).
-//!
+//! and cannot set a `human_only` setting BECAUSE of `SettingsRules`.
 //! Pattern: none (tests).
 #![allow(
     clippy::unused_async_trait_impl,
@@ -9,7 +8,6 @@
 )]
 
 mod module_support;
-
 use fs_interfaces::formsource_capnp::form_source;
 use fs_interfaces::module::{
     Allowed, Applied, Ask, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context,

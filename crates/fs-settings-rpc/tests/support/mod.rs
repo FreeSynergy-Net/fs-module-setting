@@ -179,6 +179,7 @@ mod more_ports;
 mod noisy;
 mod ports;
 mod runs;
+mod stamped;
 #[allow(unused_imports)]
 pub use admins::*;
 #[allow(unused_imports)]
@@ -193,3 +194,5 @@ pub use noisy::*;
 pub use ports::*;
 #[allow(unused_imports)]
 pub use runs::*;
+#[allow(unused_imports)] // shared by many test files, each uses some
+pub use stamped::serve_stamped;
