@@ -9,3 +9,22 @@ repository = "https://github.com/FreeSynergy-Net/fs-module-setting"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.89"
+
+# DEV-ONLY (CLAUDE.md 4b): the 0.7.0 interfaces line and the rpc head are not in the registry yet.
+# This block MUST be removed before any release; then take the registry versions.
+# Form found by the starter probe: the table named by the registry index URL (a second table form is ignored).
+[patch."https://github.com/FreeSynergy-Net/fs-crates"]
+fs-interfaces = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-interfaces" }
+fs-module = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-module" }
+fs-kernel-decision = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-decision" }
+fs-kernel-registry = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-registry" }
+fs-kernel-formats = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-kernel-formats" }
+fs-storage = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-storage" }
+fs-events = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-events" }
+fs-person-directory = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-person-directory" }
+fs-fixture-kit = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-interfaces/crates/fs-fixture-kit" }
+fs-rpc = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-rpc" }
+fs-trusted-path = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-trusted-path" }
+fs-kernel-rights = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-rights" }
+fs-kernel-service-kit = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-service-kit" }
+fs-kernel-service-shell = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-service-shell" }

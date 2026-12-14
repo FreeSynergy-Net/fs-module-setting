@@ -31,8 +31,8 @@ fs-kernel-service-kit = { version = "0.6.0", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
 fs-person-service = { version = "0.6.6", registry = "freesynergy", default-features = false, features = ["client"] }
 # `LocalOwner`; `read_commands` for the packed `catalog/commands.json`.
-fs-interfaces = { version = "0.6.17", registry = "freesynergy" }
-fs-module = { version = "0.6.1", registry = "freesynergy" }
+fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-module = { version = "0.7.0", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
@@ -43,9 +43,9 @@ fs-settings = { version = "0.7.0", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # `Ruling` and `Why`: the answer of the write rules of fs-settings.
-fs-kernel-decision = { version = "0.6.3", registry = "freesynergy" }
+fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
 # The ONE registry type.
-fs-kernel-registry = { version = "0.6.1", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
 # "Is this a place of the system?": the ONE check of it.
 fs-trusted-path = { version = "0.6.0", registry = "freesynergy" }
 
@@ -56,9 +56,9 @@ rustix = { version = "1", features = ["fs"] }
 [dev-dependencies]
 # The rows NS1-NS11 of a module that waits for its owner (tests/waits_for_owner.rs).
 fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy", features = ["kit"] }
-fs-kernel-registry = { version = "0.6.1", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
 tokio = { version = "1", features = ["rt", "net", "time"] }
-fs-module = { version = "0.6.1", registry = "freesynergy" }
+fs-module = { version = "0.7.0", registry = "freesynergy" }
 tempfile = "3"
 # A test folder is never the system's: the tests name their own circle of trust.
 fs-trusted-path = { version = "0.6.0", registry = "freesynergy", features = ["test-support"] }
