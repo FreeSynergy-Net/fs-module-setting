@@ -82,7 +82,7 @@ impl SettingModule {
         let hub = opened.hub.callers_with(|_| hub_ports);
         let rules = rules_of(owner.clone(), HumanOnlyKeys::of(&opened.catalog));
         let core = Handled::new(SettingParts::new(opened.views, rules)?)
-            .map_err(|why| io::Error::other(why.detail))?;
+            .map_err(|why| io::Error::other(why.detail().to_owned()))?;
         let form = Guarded::new(core, ports(owner));
         Ok(SettingService { hub, form })
     }
@@ -136,7 +136,7 @@ impl SettingModule {
         };
         // Here, off the runtime: a view reads the store when it is made.
         let views = Views::of(&declared, &store, owner, &nobody)
-            .map_err(|why| io::Error::other(why.detail))?;
+            .map_err(|why| io::Error::other(why.detail().to_owned()))?;
         Ok(Opened {
             hub,
             views,

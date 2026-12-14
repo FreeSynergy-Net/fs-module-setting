@@ -30,3 +30,6 @@ fs-kernel-service-kit = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/r
 fs-kernel-service-shell = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-rpc/crates/fs-kernel-service-shell" }
 # fs-components 0.7.3 (unreviewed/components-070-r2 eadb4165): the settings library on the 0.7.0 line. DEV-ONLY, removed with the block above.
 fs-settings = { path = "/srv/FreeSynergy/.scratch/c5/rel/setting-070/ref/fs-kernel-components/crates/fs-settings" }
+# fs-module-person next/0.7.0 (1a34a2d0, 0.7.0 line): fs-person-service from the registry (0.6.6) is on the 0.6 shapes. DEV-ONLY, removed with the block above.
+fs-person = { path = "/srv/FreeSynergy/.scratch/c6/w/person/crates/fs-person" }
+fs-person-service = { path = "/srv/FreeSynergy/.scratch/c6/w/person/crates/fs-person-service" }

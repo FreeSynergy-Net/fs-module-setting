@@ -41,8 +41,8 @@ impl Default for ClientTimes {
 /// Which capability of the hub this connection holds.
 #[derive(Clone, Debug)]
 pub(crate) enum Role {
-    /// `SettingsHub.open(program)`.
-    Program(String),
+    /// `SettingsHub.open()`: the service takes the program from the stamp of the connection, the name is not sent.
+    Program,
     /// `SettingsHub.manage()`.
     Manage,
     /// `SettingsHub.admin(by)` (and `manage()` for reading).

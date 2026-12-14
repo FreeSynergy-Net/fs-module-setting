@@ -80,7 +80,7 @@ pub(crate) struct SettingParts {
 
 impl SettingParts {
     pub(crate) fn new(views: Views, rules: Box<dyn RightsRules>) -> io::Result<Self> {
-        let bad = |why: Refusal| io::Error::other(why.detail);
+        let bad = |why: Refusal| io::Error::other(why.detail().to_owned());
         let commands = read_commands(COMMANDS, |_| CommandKind::Record)
             .map_err(|_| io::Error::other("catalog/commands.json"))?;
         let mut handlers: Handlers<Rc<Views>> = Handlers::new();

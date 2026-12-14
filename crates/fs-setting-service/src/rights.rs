@@ -7,8 +7,9 @@
 use std::collections::BTreeSet;
 
 use fs_interfaces::module::{
-    Actor, Ask, Caller, Context, HiddenReason, READ_COMMAND, RightsRules, Verdict,
+    Actor, Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, RightsRules, Verdict,
 };
+use fs_kernel_decision::{Decide, Ruling};
 use fs_interfaces::object::refuse_profile_write;
 use fs_kernel_rights::{FieldRef, NO_CONNECTION, NOT_A_PERSON, OwnerExtra, OwnerOnly, RefusalCode};
 use fs_settings::Catalog;
@@ -78,14 +79,19 @@ impl NotYetOwned {
     }
 }
 
-impl RightsRules for NotYetOwned {
-    fn may(&self, ask: &Ask<'_>) -> Verdict {
+impl<'a> Decide<Ask<'a>> for NotYetOwned {
+    type Yes = Allowed;
+    type No = Denied;
+
+    fn decide(&self, ask: &Ask<'a>) -> Verdict {
         Self::stranger(ask.who)
             .or_else(|| Self::change(ask))
             .or_else(|| self.0.refuse(ask))
-            .map_or(Verdict::Allow, RefusalCode::verdict)
+            .map_or(Ruling::Yes(Allowed::new()), RefusalCode::verdict)
     }
+}
 
+impl RightsRules for NotYetOwned {
     fn hidden(&self, who: &Context, record: &str, _field: &str) -> Option<HiddenReason> {
         if Self::stranger(who).is_some() {
             return Some(HiddenReason::NoRight);
@@ -146,7 +152,7 @@ mod tests {
             let rules = rules_of(owner, keys());
             for command in [READ_COMMAND, "value.set", "value.reset"] {
                 let ask = Ask::new(&bot, command, Some(SECRET), fs_types::Utc::from_millis(0));
-                assert_eq!(rules.may(&ask), NOT_A_PERSON.verdict(), "{command}");
+                assert_eq!(rules.decide(&ask), NOT_A_PERSON.verdict(), "{command}");
             }
             assert_eq!(
                 rules.hidden(&bot, SECRET, "value"),

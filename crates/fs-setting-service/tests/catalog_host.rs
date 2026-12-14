@@ -41,13 +41,13 @@ fn every_command_says_what_it_does_to_the_data() {
     assert!(commands.iter().all(|c| c.human_only));
     let said: Vec<_> = commands
         .iter()
-        .map(|c| (c.key.as_str(), c.access.clone()))
+        .map(|c| (c.key.to_string(), c.access.clone()))
         .collect();
     assert_eq!(
         said,
         [
-            (fs_settings_rpc::SET, Some(Access::Write)),
-            (fs_settings_rpc::RESET, Some(Access::Delete)),
+            (fs_settings_rpc::SET.to_owned(), Some(Access::Write)),
+            (fs_settings_rpc::RESET.to_owned(), Some(Access::Delete)),
         ]
     );
 }
