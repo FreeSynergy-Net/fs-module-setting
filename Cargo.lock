@@ -675,9 +675,7 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fs-components-words"
-version = "0.7.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "f33824b850d7b9eb52f01aa2f01a418178b108fe28a977067472cd684273b2b2"
+version = "0.7.3"
 dependencies = [
  "fs-types",
  "serde",
@@ -1014,16 +1012,14 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.7.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "54bec3a5d164bec5bc179b63e6a72136c0195977353e1879e18d353014796656"
+version = "0.7.3"
 dependencies = [
  "async-trait",
  "fs-components-words",
  "fs-conformance",
- "fs-interfaces 0.6.17",
- "fs-kernel-decision 0.6.17",
- "fs-kernel-registry 0.6.17",
+ "fs-interfaces 0.7.0",
+ "fs-kernel-decision 0.7.0",
+ "fs-kernel-registry 0.7.0",
  "fs-types",
  "serde",
  "serde_json",
