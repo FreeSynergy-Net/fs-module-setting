@@ -16,7 +16,7 @@ pub(crate) fn cut(query: &PageQuery, rows: Vec<RecordView>) -> Result<Page, Refu
         query
             .cursor
             .parse()
-            .map_err(|_| Refusal::saying(kinds::BAD_ARGUMENTS, "bad cursor"))?
+            .map_err(|_| Refusal::saying(&kinds::BAD_ARGUMENTS, "bad cursor"))?
     };
     let size = match query.limit {
         0 => DEFAULT_PAGE,

@@ -72,8 +72,8 @@ pub(crate) struct Views {
     changeable: bool,
 }
 
-fn refuse(kind: &NamedKind, detail: &str) -> Refusal {
-    Refusal::saying(kind, detail)
+fn refuse(kind: &'static NamedKind, detail: &str) -> Refusal {
+    Refusal::saying(&kind, detail)
 }
 
 impl Views {

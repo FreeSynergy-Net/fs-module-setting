@@ -100,9 +100,9 @@ impl SettingParts {
 
     fn asked(&self, form: &str, scope: &str) -> Result<Asked, Refusal> {
         if self.forms.get(form).is_none() {
-            return Err(Refusal::saying(kinds::UNKNOWN_FORM, "no such form"));
+            return Err(Refusal::saying(&kinds::UNKNOWN_FORM, "no such form"));
         }
-        Asked::parse(scope).ok_or_else(|| Refusal::saying(kinds::BAD_ARGUMENTS, "no scope"))
+        Asked::parse(scope).ok_or_else(|| Refusal::saying(&kinds::BAD_ARGUMENTS, "no scope"))
     }
 }
 
@@ -132,7 +132,7 @@ impl ModuleRead for SettingParts {
 
     async fn blob(&self, _: &Context, _: &str, _: &str) -> Result<Blob, Refusal> {
         Err(Refusal::saying(
-            kinds::UNSUPPORTED,
+            &kinds::UNSUPPORTED,
             "settings have no binary field",
         ))
     }
@@ -164,7 +164,7 @@ impl Parts for SettingParts {
 
     async fn revert(&self, _: ClearedRevert<'_>, _: StepRef, _: Utc) -> Result<Applied, Refusal> {
         Err(Refusal::saying(
-            kinds::UNSUPPORTED,
+            &kinds::UNSUPPORTED,
             "level 1: no log to take a change back from",
         ))
     }

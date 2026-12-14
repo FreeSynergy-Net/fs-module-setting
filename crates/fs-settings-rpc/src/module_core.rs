@@ -221,6 +221,8 @@ impl<S: SettingsStore + 'static> ModuleRead for SettingsCore<S> {
 #[cfg(test)]
 mod tests {
     use fs_interfaces::module::CommandFacts;
+    use fs_types::CheckedName;
+    use fs_types::contract_name::{CommandKey, KindName};
 
     use super::{DECLARED, RESET, SET};
 
@@ -229,10 +231,13 @@ mod tests {
     fn the_data_declares_set_and_reset() {
         assert_eq!(DECLARED.keys().collect::<Vec<_>>(), [RESET, SET]);
         for key in [SET, RESET] {
-            assert_eq!(
-                DECLARED.get(key),
-                Some(&CommandFacts::new(key, "Setting", "Update").for_people_only())
-            );
+            let facts = CommandFacts::new(
+                CommandKey::parse(key).expect("a command key"),
+                KindName::parse("Setting").expect("a kind name"),
+                "Update",
+            )
+            .for_people_only();
+            assert_eq!(DECLARED.get(key), Some(&facts));
         }
     }
 }

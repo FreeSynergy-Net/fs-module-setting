@@ -54,7 +54,7 @@ impl DbProfileRecords {
 
 /// `bad-arguments`: nothing changed.
 fn bad_arguments(detail: &str) -> Refusal {
-    Refusal::saying(kinds::BAD_ARGUMENTS, detail)
+    Refusal::saying(&kinds::BAD_ARGUMENTS, detail)
 }
 
 fn refusal(code: Coded<SettingCode>) -> Refusal {
