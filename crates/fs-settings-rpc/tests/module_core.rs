@@ -12,11 +12,12 @@ mod module_support;
 
 use fs_interfaces::formsource_capnp::form_source;
 use fs_interfaces::module::{
-    Applied, Ask, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
-    FeedBreak, Follow, HiddenReason, ModuleCore, ModuleRead, Page, PageQuery, Refusal, RightsRules,
-    StepRef, Verdict,
+    Allowed, Applied, Ask, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context,
+    Declaration, Denied, FeedBreak, Follow, HiddenReason, ModuleCore, ModuleRead, Page, PageQuery,
+    Refusal, RightsRules, StepRef,
 };
 use fs_interfaces::object::Stamped;
+use fs_kernel_decision::{Decide, Ruling};
 use fs_module::conformance::run_conformance;
 use fs_rpc::Guarded;
 use fs_settings::{MemoryStore, Raw};
@@ -30,10 +31,16 @@ use module_support::{
 /// The rules say yes to everything (the wrong rules of the counter-proof).
 struct AllowAll;
 
-impl RightsRules for AllowAll {
-    fn may(&self, _: &Ask<'_>) -> Verdict {
-        Verdict::Allow
+impl Decide<Ask<'_>> for AllowAll {
+    type Yes = Allowed;
+    type No = Denied;
+
+    fn decide(&self, _: &Ask<'_>) -> Ruling<Allowed, Denied> {
+        Ruling::Yes(Allowed::new())
     }
+}
+
+impl RightsRules for AllowAll {
     fn hidden(&self, _: &Context, _: &str, _: &str) -> Option<HiddenReason> {
         None
     }
@@ -113,9 +120,13 @@ fn the_suite_level_1_passes_over_guarded_settings_core() {
             client: connect(&mut g, "person"),
         };
         let report = run_conformance(&fx).await;
-        assert!(report.failures.is_empty(), "failed: {:?}", report.failures);
-        assert!(report.checked > 20, "the suite ran: {}", report.checked);
-        eprintln!("skipped: {:?}", report.skipped);
+        assert!(
+            report.failures().is_empty(),
+            "failed: {:?}",
+            report.failures()
+        );
+        assert!(report.checked() > 20, "the suite ran: {}", report.checked());
+        eprintln!("skipped: {:?}", report.skipped());
     });
 }
 

@@ -9,6 +9,8 @@ use fs_interfaces::module::{Actor, Refusal};
 use fs_interfaces::object::{Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS};
 use fs_rpc::{Caller, Ports, Run};
 use fs_settings_rpc::person_of;
+use fs_types::CheckedName;
+use fs_types::contract_name::CommandKey;
 
 /// The profile `run` lists exactly these commands.
 pub struct Listed(pub &'static [&'static str]);
@@ -17,7 +19,9 @@ impl Permits for Listed {
     fn permit<'a>(&'a self, profile: &'a ProfileRef) -> Reply<'a, Permit> {
         let found = (profile.name() == "run").then(|| {
             Permit::of(
-                self.0.iter().copied(),
+                self.0
+                    .iter()
+                    .map(|c| CommandKey::parse(c).expect("a command key")),
                 Vec::new(),
                 Budget::of([(STEPS, 1000), (SECONDS, 3600)]),
             )

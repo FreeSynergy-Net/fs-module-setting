@@ -19,7 +19,9 @@ use fs_settings::{
     ProgramName, Raw, Scope, SettingKey, SettingsStore, Stampd, Value,
 };
 use fs_settings_rpc::SettingsCore;
+use fs_types::CheckedName;
 use fs_types::Utc;
+use fs_types::contract_name::CommandKey;
 
 #[allow(unused_imports)] // not every test file uses the fixture
 pub use fixture::SettingsFixture;
@@ -110,7 +112,8 @@ impl Permits for RunPermits {
     fn permit<'a>(&'a self, profile: &'a ProfileRef) -> Reply<'a, Permit> {
         let found = (profile.name() == "run").then(|| {
             Permit::of(
-                ["value.set", "value.reset", "form.read"],
+                ["value.set", "value.reset", "form.read"]
+                    .map(|c| CommandKey::parse(c).expect("a command key")),
                 Vec::new(),
                 Budget::of([(STEPS, 1000), (SECONDS, 3600)]),
             )

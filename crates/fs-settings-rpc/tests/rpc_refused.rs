@@ -123,8 +123,7 @@ fn every_method_of_a_refused_hub_answers_the_code() {
             .await
             .unwrap();
         let hub = conn.client.clone();
-        let mut open = hub.open_request();
-        open.get().set_program("tasks");
+        let open = hub.open_request();
         let mut admin = hub.admin_request();
         admin.get().set_by("x");
         let errors = [
