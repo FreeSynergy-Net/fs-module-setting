@@ -11,7 +11,7 @@ use fs_settings::{
     SettingsStore, Value,
 };
 use fs_settings_rpc::{RpcSettingsStore, SettingsService};
-use support::{code, dir, key, person, program, serve_on, times};
+use support::{code, dir, key, person, program, serve_stamped, times};
 
 #[test]
 fn a_floor_global_key_is_refused_for_a_program_without_any_rule_of_the_person() {
@@ -27,7 +27,7 @@ fn a_floor_global_key_is_refused_for_a_program_without_any_rule_of_the_person() 
     .global_by_nature();
     let catalog = Catalog::of(vec![declared]).unwrap();
     let s = store.clone();
-    let server = serve_on(&d.path().join("s.sock"), move || {
+    let server = serve_stamped(&d.path().join("s.sock"), "tasks", move || {
         let port: Arc<dyn SettingsStore> = Arc::new(s);
         let mut service = SettingsService::<_, MemoryStore>::new_os_user_is_person(port, None);
         service.catalog = catalog;

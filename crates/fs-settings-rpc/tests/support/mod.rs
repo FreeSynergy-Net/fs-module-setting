@@ -130,10 +130,11 @@ impl<P: fs_rpc::PerConnection> fs_rpc::PerConnection for Faked<P> {
     }
 }
 
-/// The person's service over a memory store (shared with the caller), the same store as instance when `with_instance`.
+/// The person's service over a memory store (shared with the caller), the same store as instance when `with_instance`. Its
+/// connections are stamped as the program `tasks` (the host attests it): without a program a connection writes nothing.
 pub fn person(socket: &Path, store: &MemoryStore, with_instance: bool) -> Server {
     let s = store.clone();
-    serve_on(socket, move || {
+    serve_stamped(socket, "tasks", move || {
         let port: Arc<dyn SettingsStore> = Arc::new(s.clone());
         SettingsService::new_os_user_is_person(port, with_instance.then(|| Arc::new(s)))
     })
