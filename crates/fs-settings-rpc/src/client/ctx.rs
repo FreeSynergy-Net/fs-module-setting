@@ -50,7 +50,7 @@ impl Ctx {
                 .map_err(|_| self.unreachable())?;
             let hub = connection.client.clone();
             let (store, admin) = match &self.role {
-                Role::Program(_) => {
+                Role::Program => {
                     // The name is not sent: the service takes the program from the stamp of the connection.
                     (
                         hub.open_request()

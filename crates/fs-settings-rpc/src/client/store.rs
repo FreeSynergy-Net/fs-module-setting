@@ -25,8 +25,9 @@ impl RpcSettingsStore {
     /// Connects for `program` (`SettingsHub.open`). Does NOT fail when no service answers: the store starts in
     /// `Health::Defaults[store-unreachable{socket}]` with empty snapshots and connects later (PLAN 5.4 (2)).
     #[must_use]
-    pub fn open(socket: &Path, program: &ProgramName, times: ClientTimes) -> Self {
-        Self::with_role(socket, Role::Program(program.as_str().to_owned()), times)
+    pub fn open(socket: &Path, _program: &ProgramName, times: ClientTimes) -> Self {
+        // The name is not sent (the service reads the program from the stamp of the connection); the argument stays for the callers.
+        Self::with_role(socket, Role::Program, times)
     }
 
     /// The program fs-settings itself: every scope (`SettingsHub.manage`).

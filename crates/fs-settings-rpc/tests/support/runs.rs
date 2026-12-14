@@ -3,6 +3,8 @@
 //! Pattern: Test double (a `Permits` with one profile) + Decorator (a `PerConnection` that makes every seat a run's).
 #![allow(dead_code)]
 
+use fs_types::CheckedName;
+use fs_types::contract_name::CommandKey;
 use std::rc::Rc;
 
 use fs_interfaces::module::{Actor, Refusal};
@@ -17,7 +19,9 @@ impl Permits for Listed {
     fn permit<'a>(&'a self, profile: &'a ProfileRef) -> Reply<'a, Permit> {
         let found = (profile.name() == "run").then(|| {
             Permit::of(
-                self.0.iter().copied(),
+                self.0
+                    .iter()
+                    .map(|c| CommandKey::parse(c).expect("a command key")),
                 Vec::new(),
                 Budget::of([(STEPS, 1000), (SECONDS, 3600)]),
             )

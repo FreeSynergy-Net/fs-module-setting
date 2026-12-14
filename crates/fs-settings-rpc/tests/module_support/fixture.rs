@@ -7,6 +7,8 @@ use fs_interfaces::formsource_capnp::form_source;
 use fs_module::{
     CommandKind, DeclaredCommand, DeclaredForm, FormSourceFixture, Param, Sample, Verify,
 };
+use fs_types::CheckedName;
+use fs_types::contract_name::CommandKey;
 
 use super::{FORM, WEEK};
 
@@ -57,9 +59,15 @@ impl FormSourceFixture for SettingsFixture {
         // The record IS the key (the rules decide by the record); `key` and `program` may only repeat what is known.
         let optional = [param("key", false), param("program", false)];
         let set = [vec![param("value", true)], optional.to_vec()].concat();
-        let mut value_set = DeclaredCommand::new("value.set", CommandKind::Record);
+        let mut value_set = DeclaredCommand::new(
+            CommandKey::parse("value.set").expect("a command key"),
+            CommandKind::Record,
+        );
         value_set.params = set;
-        let mut value_reset = DeclaredCommand::new("value.reset", CommandKind::Record);
+        let mut value_reset = DeclaredCommand::new(
+            CommandKey::parse("value.reset").expect("a command key"),
+            CommandKind::Record,
+        );
         value_reset.params = optional.to_vec();
         vec![value_set, value_reset]
     }
