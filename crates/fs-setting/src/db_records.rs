@@ -12,6 +12,8 @@
 
 use std::sync::Arc;
 
+use fs_interfaces::module::kinds;
+
 use crate::db_store::DbSettingsStore;
 use crate::error_map::map;
 use crate::ports::{
@@ -52,7 +54,7 @@ impl DbProfileRecords {
 
 /// `bad-arguments`: nothing changed.
 fn bad_arguments(detail: &str) -> Refusal {
-    Refusal::of("bad-arguments", 400, detail)
+    Refusal::saying(kinds::BAD_ARGUMENTS, detail)
 }
 
 fn refusal(code: Coded<SettingCode>) -> Refusal {

@@ -11,6 +11,7 @@ use std::sync::Arc;
 use fs_interfaces::module::{
     Applied, Context, ModuleCore, ModuleRead, Page, PageQuery, RecordView, Refusal, Value as Field,
 };
+use fs_interfaces::module::{NamedKind, kinds};
 use fs_interfaces::object::Stamped;
 use fs_kernel_decision::{Ruling, Why};
 use fs_setting::DbSettingsStore;
@@ -71,8 +72,8 @@ pub(crate) struct Views {
     changeable: bool,
 }
 
-fn refuse(kind: &str, status: u16, detail: &str) -> Refusal {
-    Refusal::of(kind, status, detail)
+fn refuse(kind: &NamedKind, detail: &str) -> Refusal {
+    Refusal::saying(kind, detail)
 }
 
 impl Views {
@@ -85,7 +86,7 @@ impl Views {
         nobody: &PersonRef,
     ) -> Result<Self, Refusal> {
         let named = |name: &str| {
-            ProgramName::new(name).map_err(|_| refuse("internal", 500, "program name"))
+            ProgramName::new(name).map_err(|_| refuse(kinds::INTERNAL, "program name"))
         };
         let child = |program: ProgramName, catalog: Catalog| {
             let keys = catalog.iter().map(|d| d.key.clone()).collect();
@@ -110,7 +111,7 @@ impl Views {
             } else {
                 for d in catalog.iter() {
                     rest.add(d.clone())
-                        .map_err(|_| refuse("internal", 500, "declared twice"))?;
+                        .map_err(|_| refuse(kinds::INTERNAL, "declared twice"))?;
                 }
             }
         }
@@ -217,7 +218,7 @@ impl Views {
                 .collect()
         })
         .await
-        .map_err(|_| refuse("unavailable", 503, "store call failed"))
+        .map_err(|_| refuse(kinds::UNAVAILABLE, "store call failed"))
     }
 
     /// The row of a child as a row of the whole: its key as a column, its value kind, and, where it cannot be changed,
@@ -251,7 +252,7 @@ impl Views {
             .as_deref()
             .and_then(|r| SettingKey::parse(r).ok());
         let held = key.and_then(|k| Some((self.all.iter().find(|v| v.keys.contains(&k))?, k)));
-        let (view, _) = held.ok_or_else(|| refuse("unknown-record", 404, "no such setting"))?;
+        let (view, _) = held.ok_or_else(|| refuse(kinds::UNKNOWN_RECORD, "no such setting"))?;
         view.core.apply(sent).await
     }
 }

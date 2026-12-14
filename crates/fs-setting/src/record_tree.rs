@@ -5,11 +5,13 @@
 // `Refusal` is the one refusal type of the contract
 #![allow(clippy::result_large_err)]
 
+use fs_interfaces::module::kinds;
+
 use crate::ports::{Node, RecordNode, Refusal, Value};
 
 /// `unavailable`: nothing changed.
 pub(crate) fn unavailable(detail: &str) -> Refusal {
-    Refusal::of("unavailable", 503, detail)
+    Refusal::saying(kinds::UNAVAILABLE, detail)
 }
 
 /// The rows of `root`. A node with `hidden` or `more` is only a part of a record, which the rows cannot keep: `unavailable`.

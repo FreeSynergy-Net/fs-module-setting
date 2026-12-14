@@ -3,7 +3,7 @@
 //! Pattern: Value Object (the window of a query) as a function: the cursor is the number of rows to skip.
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
-use fs_interfaces::module::{Page, PageQuery, RecordView, Refusal, Value as Field};
+use fs_interfaces::module::{Page, PageQuery, RecordView, Refusal, Value as Field, kinds};
 
 const DEFAULT_PAGE: usize = 100;
 pub(crate) const MAX_PAGE: usize = 1000;
@@ -16,7 +16,7 @@ pub(crate) fn cut(query: &PageQuery, rows: Vec<RecordView>) -> Result<Page, Refu
         query
             .cursor
             .parse()
-            .map_err(|_| Refusal::of("bad-arguments", 400, "bad cursor"))?
+            .map_err(|_| Refusal::saying(kinds::BAD_ARGUMENTS, "bad cursor"))?
     };
     let size = match query.limit {
         0 => DEFAULT_PAGE,

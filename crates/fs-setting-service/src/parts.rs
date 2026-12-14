@@ -8,6 +8,7 @@
 use std::io;
 use std::rc::Rc;
 
+use fs_interfaces::module::kinds;
 use fs_interfaces::module::{
     Applied, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
     ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
@@ -99,9 +100,9 @@ impl SettingParts {
 
     fn asked(&self, form: &str, scope: &str) -> Result<Asked, Refusal> {
         if self.forms.get(form).is_none() {
-            return Err(Refusal::of("unknown-form", 404, "no such form"));
+            return Err(Refusal::saying(kinds::UNKNOWN_FORM, "no such form"));
         }
-        Asked::parse(scope).ok_or_else(|| Refusal::of("bad-arguments", 400, "no scope"))
+        Asked::parse(scope).ok_or_else(|| Refusal::saying(kinds::BAD_ARGUMENTS, "no scope"))
     }
 }
 
@@ -130,9 +131,8 @@ impl ModuleRead for SettingParts {
     }
 
     async fn blob(&self, _: &Context, _: &str, _: &str) -> Result<Blob, Refusal> {
-        Err(Refusal::of(
-            "unsupported",
-            501,
+        Err(Refusal::saying(
+            kinds::UNSUPPORTED,
             "settings have no binary field",
         ))
     }
@@ -163,9 +163,8 @@ impl Parts for SettingParts {
     }
 
     async fn revert(&self, _: ClearedRevert<'_>, _: StepRef, _: Utc) -> Result<Applied, Refusal> {
-        Err(Refusal::of(
-            "unsupported",
-            501,
+        Err(Refusal::saying(
+            kinds::UNSUPPORTED,
             "level 1: no log to take a change back from",
         ))
     }

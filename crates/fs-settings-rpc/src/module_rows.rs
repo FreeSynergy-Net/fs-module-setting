@@ -15,11 +15,7 @@ pub const FORM: &str = "fields-in-groups";
 
 /// What a refusal of the contract is made of: the bare kind, its status and a code.
 pub(crate) fn refuse(kind: &str, status: u16, detail: &str) -> Refusal {
-    let mut r = Refusal::default();
-    kind.clone_into(&mut r.kind);
-    r.status = status;
-    detail.clone_into(&mut r.detail);
-    r
+    Refusal::from_wire(kind, status, detail, None)
 }
 
 /// The reason code of a lock; its detail carries the reason of the lock behind it.
