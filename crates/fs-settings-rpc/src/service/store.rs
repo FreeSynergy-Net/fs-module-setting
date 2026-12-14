@@ -23,8 +23,11 @@ use crate::wire::{
 /// What a `Store` capability may touch.
 #[derive(Clone, Debug)]
 pub(crate) enum Access {
-    /// `open(program)`: `general` and `program(<this one>)`.
+    /// `open()`: the program of the stamp, `general` and `program(<this one>)`.
     Own(fs_settings::ProgramName),
+    /// `open()` on a connection whose stamp names no program (`Context::program` is `None`): never "any program", so only the
+    /// `general` scope is read and every write is refused.
+    NoProgram,
     /// `manage()`: every scope.
     All,
 }
@@ -34,6 +37,16 @@ impl Access {
         match (self, scope) {
             (Self::All, _) | (_, Scope::General) => true,
             (Self::Own(me), Scope::Program(p)) => me == p,
+            (Self::NoProgram, Scope::Program(_)) => false,
+        }
+    }
+
+    /// As [`Self::refuse`] for a write: a connection without a program writes nothing, not even `general`.
+    fn refuse_write(&self, scope: &Scope) -> Result<(), Coded<SettingCode>> {
+        if matches!(self, Self::NoProgram) {
+            Err(not_own())
+        } else {
+            self.refuse(scope)
         }
     }
 
@@ -145,7 +158,7 @@ where
     ) -> Result<(), capnp::Error> {
         let p = params.get()?;
         let scope = read_scope(p.get_scope()?).map_err(|c| err(&c))?;
-        self.access.refuse(&scope).map_err(|c| err(&c))?;
+        self.access.refuse_write(&scope).map_err(|c| err(&c))?;
         let (place, profile) = (place_of_wire(p.get_place()?), p.get_profile());
         let key = SettingKey::parse(p.get_key()?.to_str()?).map_err(|c| err(&c))?;
         // The order of `Surface::save`: a key the seat cannot see does not exist, then the right to write.
@@ -185,7 +198,7 @@ where
         self.door.owner_writes("profile").map_err(|c| err(&c))?;
         let p = params.get()?;
         let scope = read_scope(p.get_scope()?).map_err(|c| err(&c))?;
-        self.access.refuse(&scope).map_err(|c| err(&c))?;
+        self.access.refuse_write(&scope).map_err(|c| err(&c))?;
         let profile = p.get_profile();
         let port = self.shared.svc.person.clone();
         let stamp = blocking(move || {

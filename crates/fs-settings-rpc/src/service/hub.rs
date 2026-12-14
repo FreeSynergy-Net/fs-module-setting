@@ -9,6 +9,7 @@ use std::sync::Arc;
 use fs_interfaces::module::Actor as Connected;
 use fs_rpc::{Caller, CallerError, PerConnection, Ports, READ_COMMAND, Run, Seat};
 use fs_settings::{Actor, InstanceStore, ProgramName, SettingsStore};
+use fs_types::CheckedName;
 
 use super::SettingsService;
 use super::door::Door;
@@ -173,11 +174,17 @@ where
 {
     async fn open(
         self: Rc<Self>,
-        params: settings_hub::OpenParams,
+        _: settings_hub::OpenParams,
         mut results: settings_hub::OpenResults,
     ) -> Result<(), capnp::Error> {
-        let name = ProgramName::new(params.get()?.get_program()?.to_str()?).map_err(|c| err(&c))?;
-        let access = store::Access::Own(name);
+        // The program comes from the stamp of the connection only; what the wire carries in the slot is ignored
+        // (`obsolete_program`). No program in the stamp is never "any program".
+        let access = match self.door.cx.program() {
+            Some(program) => {
+                store::Access::Own(ProgramName::new(program.as_str()).map_err(|c| err(&c))?)
+            }
+            None => store::Access::NoProgram,
+        };
         let store = store::StoreImpl::new(self.shared.clone(), access, self.door.clone());
         results.get().set_store(capnp_rpc::new_client(store));
         Ok(())

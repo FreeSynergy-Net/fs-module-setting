@@ -50,11 +50,14 @@ impl Ctx {
                 .map_err(|_| self.unreachable())?;
             let hub = connection.client.clone();
             let (store, admin) = match &self.role {
-                Role::Program(p) => {
-                    let mut r = hub.open_request();
-                    r.get().set_program(p.as_str());
+                Role::Program(_) => {
+                    // The name is not sent: the service takes the program from the stamp of the connection.
                     (
-                        r.send().promise.await.and_then(|x| x.get()?.get_store()),
+                        hub.open_request()
+                            .send()
+                            .promise
+                            .await
+                            .and_then(|x| x.get()?.get_store()),
                         None,
                     )
                 }
