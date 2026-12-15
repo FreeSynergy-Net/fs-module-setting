@@ -14,3 +14,10 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Owner kind library is missing in catalog/owner-kinds.toml (prefixes: fs, module, theme, program, frontend, motion, sound).
 - [ ] ProgramRules gets the state "not known": program scope not changeable, stored values not skipped.
 - [ ] Additive "program rules not known" state (affects editability only) before the client change.
+- [ ] ST-1: the 13 keys used in code but declared nowhere (fs.look.compact, fs.look.nothing, fs.look.zoom, fs.look.mode, fs.open.title, fs.open.recent, fs.open.language, fs.open.ask-again, fs.shell.style, fs.shell.scheme, fs.tasks.board, fs.tasks.exe, fs.mcp.secret) are only literals in test fixtures; none has a code consumer in any repo (checked 15.12.2026), so none is declared. Declare each in `catalog/settings.toml` (with a de/en text, default and an acceptance test: declared, default valid, wrong kind refused) in the same commit that adds its consumer.
+- [ ] fs.look.theme (starter catalog) has no consumer; consumer needed; duplicate of fs.look.style, to be merged into one key.
+- [ ] fs.look.color-scheme (starter catalog) has no consumer; consumer needed; duplicate of fs.look.scheme, to be merged into one key.
+- [ ] fs.look.icon-set (starter catalog) has no consumer; consumer needed (icon lookup by freedesktop name), or the row is removed.
+- [ ] fs.look.font (starter catalog) has no consumer; consumer needed, or the row is removed.
+- [ ] fs.look.motion (starter catalog) has no consumer; consumer needed, or the row is removed.
+- [ ] fs.look.sound (starter catalog) has no consumer (components-sound events.rs says "later"); consumer needed, or the row is removed.
