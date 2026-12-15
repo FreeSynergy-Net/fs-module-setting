@@ -13,10 +13,10 @@ publish = ["freesynergy"]
 conformance = ["fs-settings/conformance"]
 
 [dependencies]
-fs-rpc = { version = "0.6.1", registry = "freesynergy" }
+fs-rpc = { version = "0.7.0", registry = "freesynergy" }
 # Versions from the registry `freesynergy`, taken by a range.
 # The new shape of fs-settings (`SettingsStore::program_rules`, write rules, program rules).
-fs-settings = { version = "0.7.0", registry = "freesynergy" }
+fs-settings = { version = "0.8.0", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 # the answer of the write rules (`Ruling`, `Why`): the module passes it on as it is.
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }

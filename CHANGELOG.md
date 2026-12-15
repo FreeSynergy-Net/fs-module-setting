@@ -5,7 +5,7 @@ Version = tag.
 ## 0.9.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker). This release adopts the 0.7.0 contract line of the kernel crates (a breaking step, so 0.8.2 becomes 0.9.0): `SettingsHub.open` no longer carries the program, and a connection without a program reads the `general` scope only and writes nothing (`not-own`).
-- Pins: the release commit still carries the development `[patch]` (git revs); in a later pin-only commit the registry pins replace it once the 0.7.0 crates are served, and the tag follows that commit.
+- Registry pins, no dev patch: the DEV-ONLY `[patch]` block and all git rev pins are gone; fs-interfaces, fs-module, fs-rpc, fs-kernel-* and fs-trusted-path 0.7.0, fs-person-service 0.7.0, fs-settings 0.8.0, all from the `freesynergy` registry. rust-version 1.89 -> 1.95 (the toolchain the 0.7.0 kernel crates are built and tested with).
 
 M1/M2 (advisor 3d, 14.12.2026): the dev `[patch]` now uses git rev pins (pushed heads of fs-kernel-interfaces b324e63f, fs-kernel-rpc b9e7587e, fs-kernel-components eadb4165, fs-module-person 1a34a2d0), no local paths. Tests: the server of `rpc_admin` kb16 stamps its connections with a program (`tests/support/stamped.rs`, `Attested::Program`), so the lock refusal is proven over the wire again; new `tests/rpc_no_program.rs` (NP1: a stamp without a program writes nothing, `write-failed{kind=not-own}`; NP2: with a program the refusal is not that one). `Access` moved to `service/access.rs` and two files fell under the 300-line limit of the rules gate. Written with AI help (Claude Sonnet 5.5).
 
