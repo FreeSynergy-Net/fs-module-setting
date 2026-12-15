@@ -14,3 +14,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Owner kind library is missing in catalog/owner-kinds.toml (prefixes: fs, module, theme, program, frontend, motion, sound).
 - [ ] ProgramRules gets the state "not known": program scope not changeable, stored values not skipped.
 - [ ] Additive "program rules not known" state (affects editability only) before the client change.
+- [ ] 2026-12-15 Test `kb19_ensure_without_program_file` must be host-independent: today it depends on `/usr/bin/fs-settings` existing on the machine; give it a fixture path.
