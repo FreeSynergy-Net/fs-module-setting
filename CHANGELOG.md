@@ -5,7 +5,7 @@ Version = tag.
 ## 0.10.1
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
-- Pin only: signatures now name their purpose (fs-tool-release d218552d). No code change.
+- Pin only: signatures now name their purpose (fs-tool-release d2a5b2da). No code change.
 
 ## 0.10.0
 
