@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## 0.10.0
+
+- Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
+- Pin only: fs-settings 0.8.0 -> 0.10.0 (the line of fs-kernel-components v0.10.0), from the `freesynergy` registry, no `[patch]`. A breaking step for consumers (the public types of `fs-settings` cross the API of `fs-settings-rpc` and `fs-setting`), so 0.9.0 becomes 0.10.0.
+
 ## 0.9.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker). This release adopts the 0.7.0 contract line of the kernel crates (a breaking step, so 0.8.2 becomes 0.9.0): `SettingsHub.open` no longer carries the program, and a connection without a program reads the `general` scope only and writes nothing (`not-own`).

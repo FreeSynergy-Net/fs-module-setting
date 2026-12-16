@@ -15,3 +15,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] ProgramRules gets the state "not known": program scope not changeable, stored values not skipped.
 - [ ] Additive "program rules not known" state (affects editability only) before the client change.
 - [ ] 2026-12-15 Test `kb19_ensure_without_program_file` must be host-independent: today it depends on `/usr/bin/fs-settings` existing on the machine; give it a fixture path.
+- [ ] Card (16.12.): SettingsHub.manage() is documented for fs-settings only but open to every connection of the person; when V1 narrows it, the starter (fs-kernel-starter own_keys.rs, read only) must be a named second reader.
