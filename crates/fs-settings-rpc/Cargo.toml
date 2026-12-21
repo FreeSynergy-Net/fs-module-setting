@@ -16,7 +16,8 @@ conformance = ["fs-settings/conformance"]
 fs-rpc = { version = "0.7.0", registry = "freesynergy" }
 # Versions from the registry `freesynergy`, taken by a range.
 # The new shape of fs-settings (`SettingsStore::program_rules`, write rules, program rules).
-fs-settings = { version = "0.11.0", registry = "freesynergy" }
+# The API of fs-settings did not change in the components workspace 0.12.0: both 0.11 and 0.12 build and test (checked both ends).
+fs-settings = { version = ">=0.11.0, <0.13.0", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 # the answer of the write rules (`Ruling`, `Why`): the module passes it on as it is.
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
