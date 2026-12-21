@@ -59,7 +59,7 @@ pub use identity::{
     actor_of, claim_line, id_usable, log_claim, log_refused, os_user_of, refused_line,
 };
 pub use module_core::{LEVEL as MODULE_LEVEL, RESET, SET, SettingsCore};
-pub use module_rows::FORM;
+pub use module_rows::{FORM, refusal_of};
 pub use module_rules::{HUMAN_ONLY, SettingsRules};
 pub use problem::{CALLER_UNKNOWN, HISTORY_CUT, HISTORY_STUCK, from_problem, to_problem};
 pub use service::{

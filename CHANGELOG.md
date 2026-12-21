@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- Added (additive, ST-4 slice 1): the module commands `value.lock`, `value.unlock` (an administrator locks a key at the instance layer with a reason, or lifts the lock with a reason; both for people only, run through the lock right of the door, `OwnerIsAdmin`) and the read word `value.log` (the changes of the instance layer, oldest first, as the form `setting-log@1.0.0`; no values; for people only), in `catalog/commands.json` and `catalog/forms.json` with help texts in en and de; served on the instance layer, the person's layer refuses them. `fs_settings_rpc::refusal_of` is public now and knows `reason-missing` and `read-only`. Not in this slice: `records.exchange` (export and import) and `settings.repair`. Written with AI help (Claude Sonnet 5.5).
+
 - Changed (additive, a wider requirement): `fs-settings` is asked as `>=0.11.0, <0.13.0` (was `0.11.0`) in fs-setting, fs-settings-rpc and fs-setting-service, because the components workspace 0.12.0 moved fs-settings to 0.12.0 and a graph with the served crates asked for `^0.11`, so it held two fs-settings. Checked at both ends with the same result: the whole workspace builds and tests with fs-settings 0.11.0 (registry) and with 0.12.0 (components tag v0.12.0 through a registry-name patch); the only red test, `kb19_ensure_without_program_file`, is the known host-dependent one in both runs (it needs `/usr/bin/fs-settings`). Written with AI help (Claude Sonnet 5.5).
 
 - Added: the row of a setting says its value kind `zone` for a time zone (was `other`) and the greatest length `max` of a text, so the settings page can offer the fitting editor (ST-1). Written with AI help (Claude Sonnet 5.5).

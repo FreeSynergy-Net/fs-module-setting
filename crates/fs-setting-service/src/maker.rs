@@ -64,7 +64,13 @@ mod tests {
         let declared = fs_module::declaration(&commands).unwrap();
         assert_eq!(
             declared.keys().collect::<Vec<_>>(),
-            [fs_settings_rpc::RESET, fs_settings_rpc::SET]
+            [
+                "value.lock",
+                "value.log",
+                fs_settings_rpc::RESET,
+                fs_settings_rpc::SET,
+                "value.unlock"
+            ]
         );
     }
 }

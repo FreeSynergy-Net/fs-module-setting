@@ -7,7 +7,7 @@ use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use fs_rpc::handled::Handled;
+use fs_rpc::handled::{Handled, ReadForms};
 use fs_rpc::{Caller, Guarded, Ports, Start, prepare_data_dir};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock, system_os_user};
 use fs_settings::{Catalog, Health, SettingsStore};
@@ -15,9 +15,11 @@ use fs_settings_rpc::{SettingsService, claim_line, current_os_user, refused_line
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 use crate::declarations::Declarations;
+use crate::desk::Desk;
 use crate::doors::SettingService;
 use crate::layer::Layer;
 use crate::log::Log;
+use crate::log_page;
 use crate::parts::SettingParts;
 use crate::rights::{HumanOnlyKeys, rules_of};
 use crate::views::Views;
@@ -78,12 +80,14 @@ impl SettingModule {
                     .or_else(|| Some(fs_settings_rpc::person_of(caller)))
             })
         };
+        let log_form = format!("{}@1.0.0", log_page::FORM);
         let hub_ports = ports(owner.clone());
         let hub = opened.hub.callers_with(|_| hub_ports);
         let rules = rules_of(owner.clone(), HumanOnlyKeys::of(&opened.catalog));
         let core = Handled::new(SettingParts::new(opened.views, rules)?)
             .map_err(|why| io::Error::other(why.detail().to_owned()))?;
-        let form = Guarded::new(core, ports(owner));
+        let form = Guarded::new(core, ports(owner))
+            .readable(log_page::KIND, &ReadForms::new(&log_form, &log_form));
         Ok(SettingService { hub, form })
     }
 
@@ -137,6 +141,12 @@ impl SettingModule {
         // Here, off the runtime: a view reads the store when it is made.
         let views = Views::of(&declared, &store, owner, &nobody)
             .map_err(|why| io::Error::other(why.detail().to_owned()))?;
+        // Only the instance layer holds locks, so only it has a desk (lock, unlock, log).
+        let views = if self.layer.is_instance() {
+            views.with_desk(Desk::new(store.clone(), catalog.clone(), owner.cloned()))
+        } else {
+            views
+        };
         Ok(Opened {
             hub,
             views,

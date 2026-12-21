@@ -48,6 +48,9 @@ fn every_command_says_what_it_does_to_the_data() {
         [
             (fs_settings_rpc::SET.to_owned(), Some(Access::Write)),
             (fs_settings_rpc::RESET.to_owned(), Some(Access::Delete)),
+            ("value.lock".to_owned(), Some(Access::Write)),
+            ("value.unlock".to_owned(), Some(Access::Write)),
+            ("value.log".to_owned(), Some(Access::Read)),
         ]
     );
 }

@@ -19,6 +19,8 @@ use fs_module::{CommandKind, declaration, read_commands};
 use fs_rpc::handled::Parts;
 use fs_types::Utc;
 
+use crate::lock_commands::{LOCK, LockCommand, UNLOCK};
+use crate::log_page;
 use crate::scope::Asked;
 use crate::views::Views;
 
@@ -89,6 +91,11 @@ impl SettingParts {
                 .register(Box::new(Change(word)))
                 .map_err(|_| io::Error::other("a command twice"))?;
         }
+        for word in [LOCK, UNLOCK] {
+            handlers
+                .register(Box::new(LockCommand::new(word)))
+                .map_err(|_| io::Error::other("a command twice"))?;
+        }
         Ok(Self {
             views: Rc::new(views),
             rules,
@@ -101,6 +108,9 @@ impl SettingParts {
     fn asked(&self, form: &str, scope: &str) -> Result<Asked, Refusal> {
         if self.forms.get(form).is_none() {
             return Err(Refusal::saying(&kinds::UNKNOWN_FORM, "no such form"));
+        }
+        if form.starts_with(&format!("{}@", log_page::FORM)) {
+            return Ok(Asked::Log);
         }
         Asked::parse(scope).ok_or_else(|| Refusal::saying(&kinds::BAD_ARGUMENTS, "no scope"))
     }
@@ -127,6 +137,7 @@ impl ModuleRead for SettingParts {
         match self.asked(&query.form, &query.scope)? {
             Asked::Settings(scope) => self.views.page(cx, &scope, &query).await,
             Asked::Choices(key) => self.views.choices(cx, &key, &query),
+            Asked::Log => log_page::page(&self.views, cx, &query).await,
         }
     }
 

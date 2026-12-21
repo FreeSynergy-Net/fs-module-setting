@@ -14,9 +14,12 @@
 mod choices;
 mod declarations;
 mod declared;
+mod desk;
 mod doors;
 mod layer;
+mod lock_commands;
 mod log;
+mod log_page;
 #[cfg(feature = "maker")]
 mod maker;
 mod module;

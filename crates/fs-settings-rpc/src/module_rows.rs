@@ -43,7 +43,8 @@ pub(crate) fn refusal_of_ruling(no: &Reasons<SettingWhy>, lock_reason: Option<&s
 
 /// A code of the store (the write asks again, and the store itself refuses) in the same words as the rules; an unknown key is
 /// an unknown record, a store that cannot write is `internal`.
-pub(crate) fn refusal_of(code: &Coded<SettingCode>) -> Refusal {
+#[must_use]
+pub fn refusal_of(code: &Coded<SettingCode>) -> Refusal {
     let reason = code.params().find_map(|(name, value)| match value {
         Param::Text(text) if name == keys::REASON => Some(text.as_str()),
         _ => None,
@@ -53,6 +54,8 @@ pub(crate) fn refusal_of(code: &Coded<SettingCode>) -> Refusal {
         SettingCode::GlobalOnly => refusal("forbidden", 403, "settings.global-only", None),
         SettingCode::NoRight => refusal("forbidden", 403, "settings.no-right", None),
         SettingCode::NotDeclared => refuse("unknown-record", 404, "no such setting"),
+        SettingCode::ReasonMissing => refuse("bad-arguments", 400, "settings.reason-missing"),
+        SettingCode::ReadOnly => refuse("unsupported", 501, "settings.read-only"),
         SettingCode::WrongType
         | SettingCode::OutOfRange
         | SettingCode::UnknownChoice

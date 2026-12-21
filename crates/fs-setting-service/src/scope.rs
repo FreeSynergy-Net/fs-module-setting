@@ -10,13 +10,15 @@ const MAX: usize = 96;
 /// The start of the scope that asks for the choices of one key.
 const CHOICES: &str = "setting-choices:";
 
-/// What a page scope asks for. Pattern: Value Object - closed two, matched only where the page is answered.
+/// What a page scope asks for. Pattern: Value Object - closed three, matched only where the page is answered.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum Asked {
     /// Settings, as far as the scope covers.
     Settings(SettingScope),
     /// The values one setting may take (`setting-choices:{key}`).
     Choices(SettingKey),
+    /// The log of the instance layer (asked by the form `setting-log`, never by a scope text).
+    Log,
 }
 
 impl Asked {

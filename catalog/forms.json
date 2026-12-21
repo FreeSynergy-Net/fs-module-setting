@@ -62,5 +62,6 @@
       "reason": "text",
       "lock-reason": "text"
     }
-  }
+  },
+  {"name": "setting-log", "version": "1.0.0", "type": "SettingLog", "map": {"items": "SettingLog", "label": "action", "state": "reason", "columns": ["at", "action", "key", "by"]}, "fields": {"at": "text", "action": "text", "key": "text", "by": "text", "reason": "text"}}
 ]

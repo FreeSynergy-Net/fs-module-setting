@@ -41,6 +41,58 @@
           "de": "Entfernt den eigenen Wert der gewählten Einstellung, damit wieder der Wert der Ebene darunter gilt. Der entfernte Wert lässt sich hier nicht zurückholen. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot."
         }
       }
+    },
+    {
+      "capability": "value.lock",
+      "object": "Setting",
+      "activity": "Update",
+      "access": "write",
+      "human_only": true,
+      "help": {
+        "topic": "settings-lock",
+        "text": {
+          "en": "Lock the chosen setting for everyone at the instance layer, at the given value and with a reason. Programs then show it locked together with the reason, and a change is refused. Only the administrator in person may do this, never a bot. The same lock again changes nothing.",
+          "de": "Sperrt die gewählte Einstellung für alle auf der Instanzebene, mit dem angegebenen Wert und einem Grund. Programme zeigen sie dann gesperrt samt Grund, und eine Änderung wird abgelehnt. Das darf nur die Administratorin oder der Administrator selbst, nie ein Bot. Dieselbe Sperre noch einmal ändert nichts."
+        }
+      },
+      "params": [
+        { "path": "key" },
+        { "path": "value", "required": true, "label": "settings.param.value" },
+        { "path": "reason", "required": true, "label": "settings.param.reason" }
+      ]
+    },
+    {
+      "capability": "value.unlock",
+      "object": "Setting",
+      "activity": "Update",
+      "access": "write",
+      "human_only": true,
+      "help": {
+        "topic": "settings-unlock",
+        "text": {
+          "en": "Lift the lock of the chosen setting at the instance layer. A reason is required and goes into the log. The locked value stays as the instance default. Only the administrator in person may do this, never a bot.",
+          "de": "Hebt die Sperre der gewählten Einstellung auf der Instanzebene auf. Ein Grund ist nötig und kommt ins Protokoll. Der gesperrte Wert bleibt als Standard der Instanz. Das darf nur die Administratorin oder der Administrator selbst, nie ein Bot."
+        }
+      },
+      "params": [
+        { "path": "key" },
+        { "path": "reason", "required": true, "label": "settings.param.reason" }
+      ]
+    },
+    {
+      "capability": "value.log",
+      "object": "SettingLog",
+      "activity": "Read",
+      "access": "read",
+      "human_only": true,
+      "reads": "list",
+      "help": {
+        "topic": "settings-log",
+        "text": {
+          "en": "List the changes of the instance layer, oldest first: what was set, cleared, locked or unlocked, which setting, when, by whom and why. It only reads and changes nothing. Values are not shown.",
+          "de": "Listet die Änderungen der Instanzebene auf, die ältesten zuerst: was gesetzt, entfernt, gesperrt oder entsperrt wurde, welche Einstellung, wann, von wem und warum. Das liest nur und ändert nichts. Werte werden nicht gezeigt."
+        }
+      }
     }
   ]
 }

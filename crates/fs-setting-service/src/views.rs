@@ -22,6 +22,7 @@ use fs_settings_rpc::SettingsCore;
 use fs_types::PersonRef;
 use fs_types::value_kind::ValueKind;
 
+use crate::desk::Desk;
 use crate::page_cut::{MAX_PAGE, cut};
 use crate::scope::SettingScope;
 
@@ -68,6 +69,8 @@ impl View {
 
 pub(crate) struct Views {
     all: Vec<View>,
+    /// The administrator's desk: only the instance layer has one.
+    desk: Option<Arc<Desk>>,
     /// False while the owner is unknown: no row offers a command.
     changeable: bool,
 }
@@ -118,8 +121,20 @@ impl Views {
         all.push(child(named(GENERAL)?, rest));
         Ok(Self {
             all,
+            desk: None,
             changeable: owner.is_some(),
         })
+    }
+
+    /// The same views with the desk of the instance layer.
+    pub(crate) fn with_desk(mut self, desk: Desk) -> Self {
+        self.desk = Some(Arc::new(desk));
+        self
+    }
+
+    /// The desk, if this is the instance layer.
+    pub(crate) fn desk(&self) -> Option<Arc<Desk>> {
+        self.desk.clone()
     }
 
     /// One page of what `scope` covers, ordered by key.
