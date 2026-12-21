@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 
-# Cancel the older run of the same branch when a newer push comes (CI capacity, advisors 21.12.): never on main, never on a tag.
+# Cancel the older run of the same branch when a newer push comes (CI capacity, advisors 21.12.; trial in fs-module-setting): never on main, never on a tag.
 # The group is set HERE, in the caller, and nowhere in the shared workflow (the same name in both would cancel or deadlock the pair).
 concurrency:
   group: fs-check-${{ github.workflow }}-${{ github.ref }}
