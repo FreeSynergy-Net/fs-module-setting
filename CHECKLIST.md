@@ -18,3 +18,65 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Card (16.12.): SettingsHub.manage() is documented for fs-settings only but open to every connection of the person; when V1 narrows it, the starter (fs-kernel-starter own_keys.rs, read only) must be a named second reader.
 - [ ] (21.12.2026) Pointer: the catalog's "read automatically every N" schedule (`CatalogSchedule` in fs-module-catalog) must become a settings value of this module (owner = the catalog); the card is in fs-module-catalog CHECKLIST.md. Needs a non-kind owner key declared in the catalog package, a reader, and texts.
 - [ ] (21.12.2026, user decision, after ST-4) Who approves a release is CHANGEABLE: a permit/settings profile of our tools that the user chooses, PRESELECTED "only a human approves releases". Until the profile exists the Claude settings line stays as the default; nobody removes it. Lives as a settings profile in this module (CUT-settings §1 rows 2, 12: floor = the permit profile, enforced by the door; nothing picks its own profile). Pointer in fs-tool-release CHECKLIST.md.
+- [ ] 21.12. Access rule in fs-components (access.rs:90) and forms test data read fields that change in 0.6.0 · open
+- [ ] 21.12. Adapter from the node tree to the rows · the port for profile records implemented over the rows, the node tree flattened into typed rows
+- [ ] 21.12. catalog/commands.json param value has no label, so the dialog says "value *"
+- [ ] 21.12. Changing a setting value is not built · Opening and reading settings work; changing values needs the declared-settings step, the settings service, the revision step and the shipping step; nothing writes values yet
+- [ ] 21.12. Choice lists from installed folders · choice lists for themes and icon sets come from their installed folders; a missing folder gives an empty list
+- [ ] 21.12. Consumers of settings 0.8 unknown outside the workspace · No consumer of the settings crate at 0.8 was found in the local repositories; remote repositories not checked
+- [ ] 21.12. Hard-coded settings limits and choices become data · root paths, line limits, restricted page size and week start choices move to data
+- [ ] 21.12. Host-dependent test in remote procedure settings · The test expects no-server but gets cannot-restart because the host has a settings binary in the system bin folder; the test must not depend on the host
+- [ ] 21.12. Kanban and board detail keys · Decide who reads the kanban card-facts and board-detail-elements keys, otherwise remove them (decision needed)
+- [ ] 21.12. Log::refusal prints only the code; file and cause are dropped · print the texts
+- [ ] 21.12. Look keys without consumer · Six declared look keys (theme, color-scheme, icon-set, font, motion, sound) have no consumer; each needs a consumer card or removal
+- [ ] 21.12. Old pins of the settings crates remain · the settings crates still pin the rpc and interfaces minimums of 0.6.1 and 0.6.8; raise them when touched
+- [ ] 21.12. One refused root (packages.rs:163 "?") wipes the owners of all roots; refuse per root
+- [ ] 21.12. Per-program value of module settings with a lock · Setting a module's value per program and locking it per setting is a second round, contract only
+- [ ] 21.12. Pin onto the published 0.6.0 line · move the settings module off local patches onto the published line; one reviewed commit for the settings crate; drop the local patch file
+- [ ] 21.12. Pin-only settings release onto components 0.11.0 · a pin-only release of the settings module onto components 0.11.0 (three lines) is needed; a local branch exists with CI green, nothing pushed or tagged for the registry (started)
+- [ ] 21.12. Port settings to the 0.7.0 actor kinds and rights profile · actor and human-only flag become actor kinds with an audience; the lock rights become a rights profile; facades deleted when no old callers remain
+- [ ] 21.12. process_user missing on wasm32 (bug) · The clock file defines the process user only for unix and windows, not wasm32
+- [ ] 21.12. Publish the setting service crate to the registry · The settings service crate should be published to the registry with its catalog inside the crate; then the starter's dev-dependency is a plain registry line
+- [ ] 21.12. Release state of settings kit crates not verified · release state of the kit crates and the settings release 0.5 was not checked
+- [ ] 21.12. Row says what it allows · each settings row lists its allowed commands (none when locked or for a bot)
+- [ ] 21.12. Rust version 1.95 in release heads · Planning and setting release heads need rust-version 1.95 in the pin-only step; the ci.yml msrv input does not read the data file yet
+- [ ] 21.12. Secret key must not become a setting · the research marks the MCP secret key as vault-only, never a setting; confirm this rule in the settings catalog (decision needed)
+- [ ] 21.12. Security keys must stay · The mcp-enabled and single-ask keys are security keys and must never be removed; card with the door owner, human-only, full review (decision needed)
+- [ ] 21.12. Settings 0.8.1 step SN-6 · commands setting.program-rule.set and clear, rule rows in DbSettingsStore, known-rules cache versus the stamp, door uses known_rules, same release, FULL review
+- [ ] 21.12. Settings crates block the starter's host build (13 errors) · the settings service and the settings-rpc crate are in the settings module repo, not in components; they need the same fixes and block the 0.7.0 chain
+- [ ] 21.12. Settings documentation slice · decision pages on settings and a how-to page "change a setting", in English and German
+- [ ] 21.12. Settings human-only and accounts · Human-only setting needs a full review; accounts are not declared while the vault holds them
+- [ ] 21.12. Settings kinds (ST-1 to ST-3) · Add value kinds language, yes-no, number and text; a setting is a declaration in catalog/settings.toml with a value kind; declare nothing without an effect; plan in ideas/PLAN-settings-more-things.md
+- [ ] 21.12. Settings manage road open to every connection · the settings manage call is documented for the settings program only, but open to every connection of the person; when V1 narrows it, the starter must be a named second reader (decision needed)
+- [ ] 21.12. Settings module 0.7.0 tag and the fs-setting-service dev dependency · fs-setting-service is not in the registry, so it is pinned by git tag v0.7.0; the sources and licence gate must allow that (decision needed)
+- [ ] 21.12. Settings module cut (SM-0 and SM-R) · settings module cut (SM-0 reading, SM-R) written, decision not checked
+- [ ] 21.12. Settings module declares owner optional · the settings service must declare the owner as optional in its data file and test every row of the start-without-owner rules
+- [ ] 21.12. Settings module serves all owners on the module kit · the settings module serves every owner, not only programs, on the module kit with a forms file; replaces its own serve, connect and owner copies
+- [ ] 21.12. Settings modules SN-5, SN-6, SN-16 · Remaining settings-module parts (SN-5, SN-6 after SN-4 and SN-10; SN-16 with 0.7.0)
+- [ ] 21.12. Settings must let the person change theme and frontend of each program (user priority, stated as important) · open
+- [ ] 21.12. Settings owner set and scope words · the module serves one settings core per owner, with scope words parsed at the edge: all, a prefix, or a full key
+- [ ] 21.12. Settings profiles · Later cards: limits profiles (stricter only), connection permit profiles (setup, manager, user), retention profile; lowest priority
+- [ ] 21.12. Settings R2 · the host grants full settings reach only to the installed settings program (identity from the system folder); the fs-rpc 0.6.3 door part is still open
+- [ ] 21.12. Settings release set (starter 0.0.19, fs-settings 0.0.1, module settings 0.7.0) with local builds for calendars 0.0.8 and tasks 0.0.18; proof of release unsigned, not published
+- [ ] 21.12. Settings service idle end · The settings module service should end itself after an idle time, like other modules, so orphans end by themselves
+- [ ] 21.12. Settings service revision is not in the registry · the pin-only head is the settings module's main at ec3ac33
+- [ ] 21.12. Settings shell hook for SM-3 · the shell needs two doors on one seat, an optional stored owner and two meanings of --instance; SM-3 was YES with a test-listing condition and needs releases after 0.6.0
+- [ ] 21.12. Settings target kind any object · Settings target kind "any object" for the lane settings profile
+- [ ] 21.12. Settings target kind ObjectRef · Settings target gets an ObjectRef kind beside Base and Named; the lane settings and ST-1 card wait for it
+- [ ] 21.12. Settings-commands label, hint and group attributes (card) · open
+- [ ] 21.12. Settings: every module has them, fs-settings nearly useless · Every module and object has settings available in every program; today the settings program is nearly useless
+- [ ] 21.12. SM2-T1 test rows before SM-3 · open
+- [ ] 21.12. Standalone settings program · the settings program as its own standalone release comes after the module kit
+- [ ] 21.12. Store must honour shipped profiles (PR-3 rule: a shipped profile is never written or deleted), first in the conformance suite · open
+- [ ] 21.12. Stored settings before "me" exists are ignored until "me" exists · the defaults show, and the stored values come back once "me" exists (decision needed)
+- [ ] 21.12. Thirteen setting keys have no consumer · the rule says declare a key only together with its consumer; the decision is which consumer comes first, and the keys needed by existing fixtures stay undeclared (decision needed)
+- [ ] 21.12. Wire the profile-records suite into the module · run the suite under the conformance feature and an adapter test; closes the settings-module unblock step
+- [ ] 21.12. Word cards for settings · label and hint words through the owner's texts; re-read declarations after install or removal; the block for fields in groups
+- [ ] 21.12. Settings key declarations (SM-0 survey): key declarations exist in three forms (catalog/settings.json, settings.toml, packaging/settings.toml); the settings module must pick one (started)
+- [ ] 21.12. Starter service start for any module through the normal module path, without the special settings case (service locator pattern) · proposed repo: fs-module-setting or fs-starter
+- [ ] 21.12. Lock reason as one object in the port (LockReason)
+- [ ] 21.12. Module-side scope from the calling program's stamp · interface field first, after the rpc door change
+- [ ] 21.12. Real settings module write and bot refusal are not tested end to end · the tests use a memory store; add a test against the installed settings service
+- [ ] 21.12. Settings service refuses early writes · Before an owner exists, writes are refused with the reason "owner not known yet"; add a conformance-kit row for it; rework follows the shell and the 0.6.0 packages.
+- [ ] 21.12. Settings module release 0.9.0 pending · The pin-only update has check, clippy and format green; the v0.9.0 tag is still to be set. (started)
+- [ ] 21.12. Settings service keeps a stale owner for its whole life · It asked for the owner once at start and froze it, so the settings window showed "owner not known"; a fix with late serving exists on a branch. (started)
