@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Cancel the older run of the same branch when a newer push comes (CI capacity, advisors 21.12.): never on main, never on a tag.
+# The group is set HERE, in the caller, and nowhere in the shared workflow (the same name in both would cancel or deadlock the pair).
+concurrency:
+  group: fs-windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   windows:
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@15243c8e3229686321e126494575a1c400ecaeaf
