@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.11.1
 
 - Changed (additive, a wider requirement): `fs-settings` is asked as `>=0.11.0, <0.13.0` (was `0.11.0`) in fs-setting, fs-settings-rpc and fs-setting-service, because the components workspace 0.12.0 moved fs-settings to 0.12.0 and a graph with the served crates asked for `^0.11`, so it held two fs-settings. Checked at both ends with the same result: the whole workspace builds and tests with fs-settings 0.11.0 (registry) and with 0.12.0 (components tag v0.12.0 through a registry-name patch); the only red test, `kb19_ensure_without_program_file`, is the known host-dependent one in both runs (it needs `/usr/bin/fs-settings`). Written with AI help (Claude Sonnet 5.5).
 
