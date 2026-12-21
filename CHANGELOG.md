@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Added: the row of a setting says its value kind `zone` for a time zone (was `other`) and the greatest length `max` of a text, so the settings page can offer the fitting editor (ST-1). Written with AI help (Claude Sonnet 5.5).
+
 ## 0.11.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).

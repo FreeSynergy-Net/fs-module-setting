@@ -80,6 +80,7 @@ fn kind_word(kind: &Kind) -> &'static str {
         Kind::Whole { .. } => "whole",
         Kind::Choice { .. } => "choice",
         Kind::Language => "language",
+        Kind::Zone => "zone",
         Kind::Text { .. } => "text",
         _ => "other",
     }
@@ -110,6 +111,7 @@ pub(crate) fn row(d: &Declaration, e: &Effective, order: usize, may: &[String]) 
             put("min", min.to_string());
             put("max", max.to_string());
         }
+        Kind::Text { max_chars } => put("max", max_chars.to_string()),
         _ => {}
     }
     v
