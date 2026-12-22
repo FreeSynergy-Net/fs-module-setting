@@ -15,13 +15,13 @@ conformance = ["fs-settings/conformance", "dep:fs-kernel-types-conformance"]
 
 [dependencies]
 # The ports (`SettingsStore`, `InstanceStore`) and every rule about settings and profiles.
-fs-settings = { version = "0.15", registry = "freesynergy" }
+fs-settings = { version = "0.15.1", registry = "freesynergy" }
 # The rows: `v5::setting`.
-fs-objects = { version = "0.5", registry = "freesynergy", features = ["v5"] }
-fs-kernel-types = { version = "0.2", registry = "freesynergy" }
+fs-objects = { version = "0.5.1", registry = "freesynergy", features = ["v5"] }
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
 # `Node` and `Refusal` of the port `ProfileRecords`.
-fs-kernel-interfaces = { version = "0.8", registry = "freesynergy" }
-fs-kernel-types-conformance = { version = "0.2", registry = "freesynergy", optional = true }
+fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
+fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy", optional = true }
 tokio = { version = "1", features = ["rt"] }
 
 [target.'cfg(unix)'.dependencies]

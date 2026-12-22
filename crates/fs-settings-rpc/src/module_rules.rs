@@ -7,7 +7,9 @@
 use std::collections::BTreeSet;
 
 use fs_kernel_decision::{Decide, Ruling};
-use fs_kernel_interfaces::module::{Allowed, Ask, Context, Denied, HiddenReason, RightsRules};
+use fs_kernel_interfaces::module::{
+    Allowed, Ask, Context, Denied, HiddenReason, Initiator, RightsRules,
+};
 use fs_kernel_interfaces::object::refuse_profile_write;
 use fs_settings::Catalog;
 
@@ -38,8 +40,11 @@ impl SettingsRules {
     }
 
     fn restricted(who: &Context, record: &str) -> bool {
-        // The contract's rule: a person outside a run; a bot, a run and an actor added later are restricted.
-        refuse_profile_write(who).is_err() && !record.is_empty()
+        // The contract's rule: a person outside a run; a bot, a run and an actor added later are restricted. And an AI seat: a context
+        // that the door stamped `Ai` is no person even where its actor says person (`Context::in_person` does not look at the stamp), so
+        // it is restricted too (stricter yes, weaker never; the same sentence as the object host's `Reading::in_person`).
+        (refuse_profile_write(who).is_err() || who.initiator() != Initiator::Person)
+            && !record.is_empty()
     }
 }
 

@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## 0.11.2
+
+- Fixed (security, C1 + Advisor2 card, the key `fs.mcp.enabled`): `SettingsRules` (the rule of the keys declared `human_only`) treated a context that the door stamped `Ai` as a person where its actor says person (`Context::in_person` does not look at the stamp), so such a seat could write a human-only key. It is now restricted like a bot and a run: only a person at their own seat, outside a run and not a module's seat, writes a human-only key. Rows `tests/rules_ai_seat.rs`: a person yes; a bot, a run, an AI seat and a module seat no, also for the key `fs.mcp.enabled` declared in the way of the starter's catalog.
+- Changed (pins): the requirements of the types, interfaces, rpc and objects families are the LATEST patch that the lock holds (types 0.2.5, interfaces/module/decision/registry 0.8.6, rpc family 0.14.4, objects 0.5.1, fs-settings 0.15.1), never a lower one (Advisor1, C7).
+
 ## 0.11.1
 
 - Changed (additive, a wider requirement): `fs-settings` is asked as `>=0.11.0, <0.13.0` (was `0.11.0`) in fs-setting, fs-settings-rpc and fs-setting-service, because the components workspace 0.12.0 moved fs-settings to 0.12.0 and a graph with the served crates asked for `^0.11`, so it held two fs-settings. Checked at both ends with the same result: the whole workspace builds and tests with fs-settings 0.11.0 (registry) and with 0.12.0 (components tag v0.12.0 through a registry-name patch); the only red test, `kb19_ensure_without_program_file`, is the known host-dependent one in both runs (it needs `/usr/bin/fs-settings`). Written with AI help (Claude Sonnet 5.5).
