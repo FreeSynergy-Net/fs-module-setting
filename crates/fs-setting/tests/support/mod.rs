@@ -5,10 +5,10 @@
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, fixed_clock};
 use fs_settings::{ProgramName, Raw, Scope, SettingCode, SettingKey};
-use fs_types::coded::Coded;
-use fs_types::{BasicValue, Reference, Utc};
 
 pub fn at(ms: i64) -> Utc {
     Utc::from_millis(ms)
@@ -81,7 +81,7 @@ pub fn text_of(code: &Coded<SettingCode>, name: &str) -> Option<String> {
     code.params()
         .find(|(k, _)| *k == name)
         .and_then(|(_, v)| match v {
-            fs_types::coded::Param::Text(t) => Some(t.clone()),
+            fs_kernel_types::coded::Param::Text(t) => Some(t.clone()),
             _ => None,
         })
 }

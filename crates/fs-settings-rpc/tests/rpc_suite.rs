@@ -6,7 +6,7 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_conformance::{Need, Options, RuleId, run};
+use fs_kernel_types_conformance::{Need, Options, RuleId, run};
 use fs_settings::suite::{StoreFixture, StoreSuite};
 use fs_settings::{Catalog, Declares, InstanceStore, MemoryStore, SettingsStore, ShellSettings};
 use fs_settings_rpc::SettingsService;

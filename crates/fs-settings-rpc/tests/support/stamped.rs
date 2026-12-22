@@ -4,7 +4,7 @@
 use std::path::Path;
 use std::rc::Rc;
 
-use fs_interfaces::module::ProgramName;
+use fs_kernel_interfaces::module::ProgramName;
 use fs_rpc::{Attested, Caller, CallerError, PerConnection};
 use fs_settings::{InstanceStore, SettingsStore};
 use fs_settings_rpc::{SettingsCallers, SettingsService};

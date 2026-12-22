@@ -7,16 +7,16 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use fs_interfaces::formsource_capnp::form_source;
-use fs_interfaces::owner::{LocalOwner, OwnerProblem};
+use fs_kernel_interfaces::formsource_capnp::form_source;
+use fs_kernel_interfaces::owner::{LocalOwner, OwnerProblem};
 use fs_kernel_service_shell::{Words, serve};
+use fs_kernel_types::coded::Param;
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 use fs_setting_service::{Declarations, Declared, Layer, Log, Refusal, SettingModule};
 use fs_settings::{
     Catalog, Declaration, GroupId, Kind, Owner, OwnerKind, SettingCode, SettingKey, Value,
 };
 use fs_settings_rpc::{ClientTimes, RpcInstanceAdmin, RpcSettingsStore};
-use fs_types::coded::Param;
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 pub const THEME: &str = "program.settings.theme";
 pub const LOOK: &str = "fs.look.theme";

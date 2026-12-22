@@ -7,12 +7,12 @@ use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 use fs_rpc::handled::Handled;
 use fs_rpc::{Caller, Guarded, Ports, Start, prepare_data_dir};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock, system_os_user};
 use fs_settings::{Catalog, Health, SettingsStore};
 use fs_settings_rpc::{SettingsService, claim_line, current_os_user, refused_line};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 use crate::declarations::Declarations;
 use crate::doors::SettingService;

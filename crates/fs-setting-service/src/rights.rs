@@ -6,14 +6,14 @@
 
 use std::collections::BTreeSet;
 
-use fs_interfaces::module::{
+use fs_kernel_decision::{Decide, Ruling};
+use fs_kernel_interfaces::module::{
     Actor, Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, RightsRules, Verdict,
 };
-use fs_interfaces::object::refuse_profile_write;
-use fs_kernel_decision::{Decide, Ruling};
+use fs_kernel_interfaces::object::refuse_profile_write;
 use fs_kernel_rights::{FieldRef, NO_CONNECTION, NOT_A_PERSON, OwnerExtra, OwnerOnly, RefusalCode};
+use fs_kernel_types::PersonRef;
 use fs_settings::Catalog;
-use fs_types::PersonRef;
 
 /// The reason of a change while the module person does not know "me": the word of the contract `settings`.
 pub(crate) const OWNER_NOT_KNOWN: RefusalCode =
@@ -111,8 +111,8 @@ pub(crate) fn rules_of(owner: Option<PersonRef>, keys: HumanOnlyKeys) -> Box<dyn
 
 #[cfg(test)]
 mod tests {
+    use fs_kernel_types::{BasicValue, PersonArt, Reference};
     use fs_settings::{Declaration, GroupId, Kind, SettingKey, Value};
-    use fs_types::{BasicValue, PersonArt, Reference};
 
     use super::*;
 
@@ -151,7 +151,12 @@ mod tests {
         for owner in [Some(me()), None] {
             let rules = rules_of(owner, keys());
             for command in [READ_COMMAND, "value.set", "value.reset"] {
-                let ask = Ask::new(&bot, command, Some(SECRET), fs_types::Utc::from_millis(0));
+                let ask = Ask::new(
+                    &bot,
+                    command,
+                    Some(SECRET),
+                    fs_kernel_types::Utc::from_millis(0),
+                );
                 assert_eq!(rules.decide(&ask), NOT_A_PERSON.verdict(), "{command}");
             }
             assert_eq!(

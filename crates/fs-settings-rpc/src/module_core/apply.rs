@@ -3,14 +3,14 @@
 //! Pattern: Template Method (steps) - the `ModuleCore` steps of `SettingsCore`; the order check -> change -> report stands in
 //! `fs_rpc::Guarded`. A child of `module_core`, so the fields of the module stay private to it.
 
-use fs_interfaces::module::{
+use fs_kernel_decision::Ruling;
+use fs_kernel_interfaces::module::{
     Applied, ClearedRevert, Context, Invocation, ModuleCore, Refusal, StepRef,
 };
-use fs_interfaces::object::Stamped;
-use fs_kernel_decision::Ruling;
+use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_types::Utc;
+use fs_kernel_types::value_kind::Written;
 use fs_settings::{NewValue, SettingKey, Settings, SettingsStore, Surface, WriteAsk, WriteScope};
-use fs_types::Utc;
-use fs_types::value_kind::Written;
 
 use super::{RESET, SET, SettingsCore};
 use crate::module_rows::{refusal_of, refusal_of_ruling, refuse};

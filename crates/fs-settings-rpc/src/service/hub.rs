@@ -6,10 +6,10 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use fs_interfaces::module::Actor as Connected;
+use fs_kernel_interfaces::module::Actor as Connected;
+use fs_kernel_types::CheckedName;
 use fs_rpc::{Caller, CallerError, PerConnection, Ports, READ_COMMAND, Run, Seat};
 use fs_settings::{Actor, InstanceStore, ProgramName, SettingsStore};
-use fs_types::CheckedName;
 
 use super::SettingsService;
 use super::door::Door;
@@ -215,10 +215,12 @@ where
             note(&claimed);
         }
         let Some(instance) = self.shared.svc.instance.clone() else {
-            return Err(fs_rpc::unsupported(&fs_interfaces::Unsupported::new(
-                "settings.admin",
-                "this is the person's service; the administrator's commands go to the instance service",
-            )));
+            return Err(fs_rpc::unsupported(
+                &fs_kernel_interfaces::Unsupported::new(
+                    "settings.admin",
+                    "this is the person's service; the administrator's commands go to the instance service",
+                ),
+            ));
         };
         let actor = (self.shared.svc.actor_of)(&self.caller);
         let os_user = (self.shared.svc.os_user)(&self.caller);

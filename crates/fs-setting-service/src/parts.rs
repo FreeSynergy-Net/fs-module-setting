@@ -8,16 +8,16 @@
 use std::io;
 use std::rc::Rc;
 
-use fs_interfaces::module::kinds;
-use fs_interfaces::module::{
+use fs_kernel_interfaces::module::kinds;
+use fs_kernel_interfaces::module::{
     Applied, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
     ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
 };
-use fs_interfaces::object::{Handler, Handlers, Keyed, Reply, Stamped};
+use fs_kernel_interfaces::object::{Handler, Handlers, Keyed, Reply, Stamped};
+use fs_kernel_module::{CommandKind, declaration, read_commands};
 use fs_kernel_service_kit::forms::{FormKey, FormTable};
-use fs_module::{CommandKind, declaration, read_commands};
+use fs_kernel_types::Utc;
 use fs_rpc::handled::Parts;
-use fs_types::Utc;
 
 use crate::scope::Asked;
 use crate::views::Views;

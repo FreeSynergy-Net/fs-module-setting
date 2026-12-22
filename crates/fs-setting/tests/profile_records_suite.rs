@@ -5,12 +5,12 @@
 
 use std::sync::Arc;
 
-use fs_conformance::{Options, run};
-use fs_interfaces::module::{Actor, Caller, Context};
+use fs_kernel_interfaces::module::{Actor, Caller, Context};
+use fs_kernel_types::{PersonArt, PersonRef};
+use fs_kernel_types_conformance::{Options, run};
 use fs_setting::DbProfileRecords;
 use fs_settings::ProfileRecords;
 use fs_settings::suite::{ProfileRecordsFixture, ProfileRecordsSuite};
-use fs_types::{PersonArt, PersonRef};
 
 mod support;
 use support::{db_file, iri, open_instance};

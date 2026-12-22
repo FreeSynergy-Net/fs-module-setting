@@ -5,12 +5,14 @@
 
 use std::rc::Rc;
 
-use fs_interfaces::module::{Actor, Refusal};
-use fs_interfaces::object::{Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS};
+use fs_kernel_interfaces::module::{Actor, Refusal};
+use fs_kernel_interfaces::object::{
+    Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS,
+};
+use fs_kernel_types::CheckedName;
+use fs_kernel_types::contract_name::CommandKey;
 use fs_rpc::{Caller, Ports, Run};
 use fs_settings_rpc::person_of;
-use fs_types::CheckedName;
-use fs_types::contract_name::CommandKey;
 
 /// The profile `run` lists exactly these commands.
 pub struct Listed(pub &'static [&'static str]);
@@ -41,7 +43,7 @@ pub fn started(owner: &Caller) -> Rc<Run> {
         &by,
         ProfileRef::named("run").expect("a name"),
         Frame::new("test", "run"),
-        fs_types::Utc::from_millis(0),
+        fs_kernel_types::Utc::from_millis(0),
     ))
     .expect("started")
 }

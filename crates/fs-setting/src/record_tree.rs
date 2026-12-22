@@ -5,7 +5,7 @@
 // `Refusal` is the one refusal type of the contract
 #![allow(clippy::result_large_err)]
 
-use fs_interfaces::module::kinds;
+use fs_kernel_interfaces::module::kinds;
 
 use crate::ports::{Node, RecordNode, Refusal, Value};
 

@@ -1,11 +1,11 @@
 //! The shipped `catalog/commands.json` is one the host accepts: without `access`, `help` and `contract_version` the host
 //! refuses the whole command set of the installed module.
 //!
-//! Pattern: Contract test. The command part is read with the reader of the contract (`fs_module::read_commands`), which the
+//! Pattern: Contract test. The command part is read with the reader of the contract (`fs_kernel_module::read_commands`), which the
 //! host uses too. The host's REGISTRY reader (`fs_starter_host::registry::parse`) is stricter and lives in the host, which
 //! depends on crates of this repository: what it demands is therefore said again here, until it moves into the contract.
 
-use fs_module::{Access, CommandKind, declaration, read_commands};
+use fs_kernel_module::{Access, CommandKind, declaration, read_commands};
 use serde_json::Value;
 
 const SHIPPED: &str = include_str!("../../../catalog/commands.json");
@@ -66,7 +66,7 @@ fn the_registry_of_the_host_finds_everything_it_demands() {
     assert!(matches!(contract[..], [0, 1, _]), "{contract:?}");
     for command in file["commands"].as_array().unwrap() {
         let key = text(command, "/capability");
-        assert!(fs_interfaces::capabilities::is_known(key), "{key}");
+        assert!(fs_kernel_interfaces::capabilities::is_known(key), "{key}");
         for path in ["/help/topic", "/help/text/en", "/help/text/de"] {
             text(command, path);
         }

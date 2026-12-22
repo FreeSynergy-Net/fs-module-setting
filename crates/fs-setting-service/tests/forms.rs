@@ -3,9 +3,9 @@
 
 mod served;
 
+use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_setting_service::Layer;
 use fs_settings::{InstanceStore, LockChange, Place, Raw, Scope, SettingsStore, Stampd};
-use fs_types::{BasicValue, Reference, Utc};
 use served::{LOOK, MODE, TASKS, THEME, admin, field, form, key, me, page, served, set, store};
 
 const ROWS: &str = "rows@1.0.0";

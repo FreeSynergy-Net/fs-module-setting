@@ -5,15 +5,15 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, RwLock};
 
-use fs_conformance::{Need, Options, RuleId, run};
+use fs_kernel_types::ObjectId;
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types_conformance::{Need, Options, RuleId, run};
 use fs_setting::DbSettingsStore;
 use fs_settings::suite::{StoreFixture, StoreSuite};
 use fs_settings::{
     Health, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet, ProgramRules,
     Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
 };
-use fs_types::ObjectId;
-use fs_types::coded::Coded;
 
 mod support;
 use support::{db_file, open_instance};

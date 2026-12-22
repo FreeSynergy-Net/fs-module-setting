@@ -3,7 +3,7 @@
 //! Pattern: Value Object (the window of a query) as a function: the cursor is the number of rows to skip.
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
-use fs_interfaces::module::{Page, PageQuery, RecordView, Refusal, Value as Field, kinds};
+use fs_kernel_interfaces::module::{Page, PageQuery, RecordView, Refusal, Value as Field, kinds};
 
 const DEFAULT_PAGE: usize = 100;
 pub(crate) const MAX_PAGE: usize = 1000;

@@ -11,18 +11,17 @@ publish = ["freesynergy"]
 
 [features]
 # The suites `store` (K-case KC16) and `profile-records` of fs-settings over the database. Never default: fs-conformance stays out of the normal graph.
-conformance = ["fs-settings/conformance", "dep:fs-conformance"]
+conformance = ["fs-settings/conformance", "dep:fs-kernel-types-conformance"]
 
 [dependencies]
 # The ports (`SettingsStore`, `InstanceStore`) and every rule about settings and profiles.
-# The API of fs-settings did not change in the components workspace 0.12.0: both 0.11 and 0.12 build and test (checked both ends).
-fs-settings = { version = ">=0.11.0, <0.13.0", registry = "freesynergy" }
+fs-settings = { version = "0.15", registry = "freesynergy" }
 # The rows: `v5::setting`.
-fs-objects = { version = "0.2.1", registry = "freesynergy", features = ["v5"] }
-fs-types = { version = "0.1", registry = "freesynergy" }
+fs-objects = { version = "0.5", registry = "freesynergy", features = ["v5"] }
+fs-kernel-types = { version = "0.2", registry = "freesynergy" }
 # `Node` and `Refusal` of the port `ProfileRecords`.
-fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
-fs-conformance = { version = "0.1", registry = "freesynergy", optional = true }
+fs-kernel-interfaces = { version = "0.8", registry = "freesynergy" }
+fs-kernel-types-conformance = { version = "0.2", registry = "freesynergy", optional = true }
 tokio = { version = "1", features = ["rt"] }
 
 [target.'cfg(unix)'.dependencies]

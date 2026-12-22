@@ -8,19 +8,19 @@
 )]
 
 mod module_support;
-use fs_interfaces::formsource_capnp::form_source;
-use fs_interfaces::module::{
+use fs_kernel_decision::{Decide, Ruling};
+use fs_kernel_interfaces::formsource_capnp::form_source;
+use fs_kernel_interfaces::module::{
     Allowed, Applied, Ask, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context,
     Declaration, Denied, FeedBreak, Follow, HiddenReason, ModuleCore, ModuleRead, Page, PageQuery,
     Refusal, RightsRules, StepRef,
 };
-use fs_interfaces::object::Stamped;
-use fs_kernel_decision::{Decide, Ruling};
-use fs_module::conformance::run_conformance;
+use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_module::conformance::run_conformance;
+use fs_kernel_types::Utc;
 use fs_rpc::Guarded;
 use fs_settings::{MemoryStore, Raw};
 use fs_settings_rpc::SettingsCore;
-use fs_types::Utc;
 use module_support::{
     AI, DENSITY, PINNED, SettingsFixture, WEEK, connect, core, invoke, lock_pinned, ports, rows,
     run, stored,

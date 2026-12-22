@@ -12,7 +12,7 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::kinds;
+use fs_kernel_interfaces::module::kinds;
 
 use crate::db_store::DbSettingsStore;
 use crate::error_map::map;

@@ -5,7 +5,7 @@
 use std::fmt::Write as _;
 use std::sync::Arc;
 
-use fs_types::coded::Param;
+use fs_kernel_types::coded::Param;
 
 use crate::declared::Refusal;
 

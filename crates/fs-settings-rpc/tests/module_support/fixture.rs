@@ -3,12 +3,12 @@
 //! Pattern: Template Method (the rules are the suite's; this file is the fixture). Level 1.
 #![allow(dead_code)]
 
-use fs_interfaces::formsource_capnp::form_source;
-use fs_module::{
+use fs_kernel_interfaces::formsource_capnp::form_source;
+use fs_kernel_module::{
     CommandKind, DeclaredCommand, DeclaredForm, FormSourceFixture, Param, Sample, Verify,
 };
-use fs_types::CheckedName;
-use fs_types::contract_name::CommandKey;
+use fs_kernel_types::CheckedName;
+use fs_kernel_types::contract_name::CommandKey;
 
 use super::{FORM, WEEK};
 

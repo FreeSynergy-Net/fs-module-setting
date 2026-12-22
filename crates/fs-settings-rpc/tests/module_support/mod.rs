@@ -9,19 +9,21 @@ use std::future::Future;
 use std::sync::Arc;
 
 use capnp::capability::FromClientHook;
-use fs_interfaces::formsource_capnp::form_source;
-use fs_interfaces::module::{Actor, ModuleCore, Refusal};
-use fs_interfaces::object::{Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS};
-use fs_interfaces::owner::fake::person;
+use fs_kernel_interfaces::formsource_capnp::form_source;
+use fs_kernel_interfaces::module::{Actor, ModuleCore, Refusal};
+use fs_kernel_interfaces::object::{
+    Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS,
+};
+use fs_kernel_interfaces::owner::fake::person;
+use fs_kernel_types::CheckedName;
+use fs_kernel_types::Utc;
+use fs_kernel_types::contract_name::CommandKey;
 use fs_rpc::{Caller, Guarded, PerConnection, Ports};
 use fs_settings::{
     Catalog, Declaration, GroupId, InstanceStore, Kind, LockChange, MemoryStore, Place,
     ProgramName, Raw, Scope, SettingKey, SettingsStore, Stampd, Value,
 };
 use fs_settings_rpc::SettingsCore;
-use fs_types::CheckedName;
-use fs_types::Utc;
-use fs_types::contract_name::CommandKey;
 
 #[allow(unused_imports)] // not every test file uses the fixture
 pub use fixture::SettingsFixture;
@@ -74,8 +76,8 @@ pub fn catalog() -> Catalog {
 /// The admin pins `PINNED` to `true` (a lock: a state of the data).
 pub fn lock_pinned(store: &MemoryStore) {
     let who = Stampd {
-        by: fs_types::BasicValue::parse("https://example.org/people/boss").unwrap(),
-        at: fs_types::Utc::from_millis(1_700_000_000_123),
+        by: fs_kernel_types::BasicValue::parse("https://example.org/people/boss").unwrap(),
+        at: fs_kernel_types::Utc::from_millis(1_700_000_000_123),
     };
     let lock = LockChange::Lock {
         value: Raw::Bool(true),

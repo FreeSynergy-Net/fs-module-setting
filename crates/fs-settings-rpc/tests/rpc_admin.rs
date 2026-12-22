@@ -5,12 +5,12 @@ mod support;
 use std::path::Path;
 use std::sync::Arc;
 
+use fs_kernel_types::Utc;
 use fs_rpc::{Expected, SingleTimes};
 use fs_settings::{InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
 use fs_settings_rpc::{
     RpcInstanceAdmin, RpcSettingsStore, SettingsService, ensure_service, find_service_program,
 };
-use fs_types::Utc;
 use support::{Spy, code, dir, key, nobody, person, program, serve_stamped, text, times};
 
 /// What the client CLAIMS in `admin(by)`; the actor is the connection's, below.

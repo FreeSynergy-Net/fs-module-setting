@@ -19,16 +19,16 @@ mod apply;
 
 use std::sync::{Arc, LazyLock};
 
-use fs_interfaces::forms::parse_key;
-use fs_interfaces::module::{
+use fs_kernel_interfaces::forms::parse_key;
+use fs_kernel_interfaces::module::{
     Blob, ChangeFeed, ChangePage, ChangesQuery, Context, Declaration, ModuleRead, Page, PageQuery,
     Refusal, RightsRules,
 };
-use fs_module::{CommandKind, declaration, read_commands};
+use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_types::PersonRef;
 use fs_settings::{
     Actor, Catalog, NoSystem, ProgramName, Settings, SettingsStore, Surface, WriteScope,
 };
-use fs_types::PersonRef;
 
 use crate::caller::scoped;
 use crate::identity::os_user_of_module;
@@ -220,9 +220,9 @@ impl<S: SettingsStore + 'static> ModuleRead for SettingsCore<S> {
 
 #[cfg(test)]
 mod tests {
-    use fs_interfaces::module::CommandFacts;
-    use fs_types::CheckedName;
-    use fs_types::contract_name::{CommandKey, KindName};
+    use fs_kernel_interfaces::module::CommandFacts;
+    use fs_kernel_types::CheckedName;
+    use fs_kernel_types::contract_name::{CommandKey, KindName};
 
     use super::{DECLARED, RESET, SET};
 

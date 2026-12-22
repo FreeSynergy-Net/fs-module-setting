@@ -3,8 +3,10 @@
 //! fixed here and nowhere else.
 //! Pattern: Facade (all imports from the libraries below in one place).
 
-pub use fs_interfaces::module::{Refusal, Value};
-pub use fs_interfaces::object::Node;
+pub use fs_kernel_interfaces::module::{Refusal, Value};
+pub use fs_kernel_interfaces::object::Node;
+pub use fs_kernel_types::coded::Param;
+pub use fs_kernel_types::{BasicValue, ObjectId, Reference, Utc};
 pub use fs_objects::v5::setting::{
     Actor, DOMAIN, IndexChange, IndexRows, Outcome, PlaceRow, Prim, RecordNode, ScopeRow,
     SettingOp, SettingRows, Writer,
@@ -16,8 +18,6 @@ pub use fs_settings::{
     Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd, index_step_ok,
     keys,
 };
-pub use fs_types::coded::Param;
-pub use fs_types::{BasicValue, ObjectId, Reference, Utc};
 
 /// `key=value` text parameters, `kind=...`: the names of the parameters of the codes (one spelling).
 pub mod params {

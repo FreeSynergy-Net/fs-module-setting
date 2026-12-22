@@ -4,7 +4,7 @@
 
 mod module_support;
 
-use fs_interfaces::module::ModuleRead;
+use fs_kernel_interfaces::module::ModuleRead;
 use fs_rpc::Guarded;
 use fs_settings::{MemoryStore, Raw};
 use module_support::{WEEK, connect, core, invoke, ports, run, stored};

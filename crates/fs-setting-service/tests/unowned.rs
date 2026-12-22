@@ -6,6 +6,7 @@
 mod served;
 
 use capnp::capability::FromClientHook;
+use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_rpc::{Caller, OsUserIsPerson, PerConnection, Start};
 use fs_setting_service::Layer;
 use fs_settings::{
@@ -13,7 +14,6 @@ use fs_settings::{
     Stampd,
 };
 use fs_settings_rpc::{OWNER_UNKNOWN, RpcInstanceAdmin, RpcSettingsStore, settings_capnp};
-use fs_types::{BasicValue, Reference, Utc};
 use served::{THEME, admin, cause, form, key, local, module, served, store};
 
 type Way = fn(&RpcSettingsStore, &RpcInstanceAdmin) -> Result<(), Coded<SettingCode>>;

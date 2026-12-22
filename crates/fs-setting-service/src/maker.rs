@@ -60,8 +60,10 @@ mod tests {
     #[test]
     fn the_packed_commands_are_those_of_the_form_door() {
         let text = std::str::from_utf8(CATALOG[0].bytes).unwrap();
-        let commands = fs_module::read_commands(text, |_| fs_module::CommandKind::Record).unwrap();
-        let declared = fs_module::declaration(&commands).unwrap();
+        let commands =
+            fs_kernel_module::read_commands(text, |_| fs_kernel_module::CommandKind::Record)
+                .unwrap();
+        let declared = fs_kernel_module::declaration(&commands).unwrap();
         assert_eq!(
             declared.keys().collect::<Vec<_>>(),
             [fs_settings_rpc::RESET, fs_settings_rpc::SET]

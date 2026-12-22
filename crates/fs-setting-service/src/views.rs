@@ -8,19 +8,19 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use fs_interfaces::module::{
+use fs_kernel_decision::{Ruling, Why};
+use fs_kernel_interfaces::module::{
     Applied, Context, ModuleCore, ModuleRead, Page, PageQuery, RecordView, Refusal, Value as Field,
 };
-use fs_interfaces::module::{NamedKind, kinds};
-use fs_interfaces::object::Stamped;
-use fs_kernel_decision::{Ruling, Why};
+use fs_kernel_interfaces::module::{NamedKind, kinds};
+use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_types::PersonRef;
+use fs_kernel_types::value_kind::ValueKind;
 use fs_setting::DbSettingsStore;
 use fs_settings::{
     Catalog, NoSystem, Owner, OwnerKind, ProgramName, SettingKey, Settings, Surface, WriteScope,
 };
 use fs_settings_rpc::SettingsCore;
-use fs_types::PersonRef;
-use fs_types::value_kind::ValueKind;
 
 use crate::page_cut::{MAX_PAGE, cut};
 use crate::scope::SettingScope;

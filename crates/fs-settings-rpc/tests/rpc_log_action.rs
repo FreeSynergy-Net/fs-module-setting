@@ -4,12 +4,12 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::{ObjectId, Utc};
 use fs_settings::{
     Health, Instance, InstanceLogEntry, InstanceStore, LockChange, MemoryStore, Place, ProfileSet,
     Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
 };
 use fs_settings_rpc::SettingsService;
-use fs_types::{ObjectId, Utc};
 use support::{Coded, IndexFn, admin, code, dir, key, serve_on, text};
 
 /// An instance port whose log holds ONE line with the action `word` (everything else is the memory store).

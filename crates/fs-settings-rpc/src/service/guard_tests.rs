@@ -4,12 +4,12 @@
 
 use std::sync::Arc;
 
+use fs_kernel_types::coded::Param;
+use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_settings::{
     Actor, Catalog, Coded, Declaration, GroupId, InstanceStore, Kind, MemoryStore, Raw,
     SettingCode, SettingKey, Snapshot, Stampd, Value, keys,
 };
-use fs_types::coded::Param;
-use fs_types::{BasicValue, Reference, Utc};
 
 use super::guard::Guard;
 

@@ -22,9 +22,9 @@
 
 mod served;
 
+use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_setting_service::Layer;
 use fs_settings::{InstanceStore, Place, Raw, Scope, SettingsStore, Stampd};
-use fs_types::{BasicValue, Reference, Utc};
 use served::{THEME, admin, form, key, me, served, store};
 
 fn theme_scope() -> Scope {

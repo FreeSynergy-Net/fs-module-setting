@@ -4,12 +4,12 @@
 
 use std::sync::Arc;
 
+use fs_kernel_types::{ObjectId, Utc};
 use fs_settings::{
     Coded, Health, IndexFn, Instance, InstanceLogEntry, InstanceStore, KnownRules, LockChange,
     Place, ProfileSet, ProgramRules, Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot,
     Stamp, Stampd,
 };
-use fs_types::{ObjectId, Utc};
 
 /// The port behind an `Arc`.
 pub(crate) struct Held<T: ?Sized> {
