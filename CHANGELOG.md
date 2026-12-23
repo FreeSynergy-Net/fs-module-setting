@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## 0.12.0
+
+- Changed (BREAKING: requires fs-settings 0.16, which shows in the public API: `actor::Actor` is `fs_settings::Actor`, `RpcSettingsStore` implements the 0.16 `SettingsStore`; pin; AI-written, Claude Sonnet 5.5, c5; the starter pin to forms 0.22.1 + components 0.16.1 failed): `fs-settings` is `0.16.1` in all three crates (was 0.15.1). `fs-settings-rpc` 0.11.2 required fs-settings ^0.15.1 while forms and components bring 0.16.1, so the graph held two copies and `RpcSettingsStore` did not satisfy the 0.16 `SettingsStore` trait (four errors in the starter). On 0.16.1 the store satisfies the trait and the graph holds one copy. Additive, behind the new feature `test-support` (never default, no product build enables it): `ensure_service_in(socket, expected, running, usr_bin, times)` is `ensure_service` with the folder of the installed programs given (a test points it at an empty folder); `ensure_service` calls it with `/usr/bin`; without the feature it is not exported, so no new public start path. The test `kb19_ensure_without_program_file` now uses it and no longer depends on what the machine has in `/usr/bin` (it failed where `/usr/bin/fs-settings` exists).
+
 ## 0.11.2
 
 - Fixed (security, C1 + Advisor2 card, the key `fs.mcp.enabled`): `SettingsRules` (the rule of the keys declared `human_only`) treated a context that the door stamped `Ai` as a person where its actor says person (`Context::in_person` does not look at the stamp), so such a seat could write a human-only key. It is now restricted like a bot and a run: only a person at their own seat, outside a run and not a module's seat, writes a human-only key. Rows `tests/rules_ai_seat.rs`: a person yes; a bot, a run, an AI seat and a module seat no, also for the key `fs.mcp.enabled` declared in the way of the starter's catalog.

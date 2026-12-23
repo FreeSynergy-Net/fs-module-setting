@@ -9,7 +9,7 @@ use fs_kernel_types::Utc;
 use fs_rpc::{Expected, SingleTimes};
 use fs_settings::{InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
 use fs_settings_rpc::{
-    RpcInstanceAdmin, RpcSettingsStore, SettingsService, ensure_service, find_service_program,
+    RpcInstanceAdmin, RpcSettingsStore, SettingsService, ensure_service_in, find_service_program,
 };
 use support::{Spy, code, dir, key, nobody, person, program, serve_stamped, text, times};
 
@@ -152,10 +152,12 @@ fn kb19_ensure_without_program_file() {
     let d = dir();
     let socket = d.path().join("s.sock");
     let t = std::time::Instant::now();
-    let e = ensure_service(
+    // An EMPTY folder stands for `/usr/bin`: the answer must not depend on what this machine has installed there.
+    let e = ensure_service_in(
         &socket,
         &Expected::new("0.0.1"),
         Path::new("/nonexistent/fs-tasks"),
+        d.path(),
         &SingleTimes::default(),
     )
     .unwrap_err();

@@ -56,6 +56,21 @@ pub fn ensure_service(
     } else {
         Path::new("/usr/bin")
     };
+    ensure_service_in(socket, expected, running, usr_bin, times)
+}
+
+/// [`ensure_service`] with the folder of the installed programs of your own (a test points it at an empty folder, so the answer does not
+/// depend on what the machine has in `/usr/bin`).
+///
+/// # Errors
+/// As for [`ensure_service`].
+pub fn ensure_service_in(
+    socket: &Path,
+    expected: &Expected,
+    running: &Path,
+    usr_bin: &Path,
+    times: &SingleTimes,
+) -> Result<(), Coded<SettingCode>> {
     let Some(program) = find_service_program(running, usr_bin) else {
         return Err(crate::unreachable_at(socket).with_text(keys::CAUSE, "no-server"));
     };

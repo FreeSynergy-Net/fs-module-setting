@@ -11,12 +11,14 @@ publish = ["freesynergy"]
 [features]
 # The suite `store` of fs-settings over RPC (tests only; never in the normal graph).
 conformance = ["fs-settings/conformance"]
+# Test equipment (never default, never in a product build): `ensure_service_in`, the start of a service from a folder of the test.
+test-support = []
 
 [dependencies]
 fs-rpc = { version = "0.14.4", registry = "freesynergy" }
 # Versions from the registry `freesynergy`, taken by a range.
 # The new shape of fs-settings (`SettingsStore::program_rules`, write rules, program rules).
-fs-settings = { version = "0.15.1", registry = "freesynergy" }
+fs-settings = { version = "0.16.1", registry = "freesynergy" }
 fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
 # the answer of the write rules (`Ruling`, `Why`): the module passes it on as it is.
 fs-kernel-decision = { version = "0.8.6", registry = "freesynergy" }
@@ -33,6 +35,8 @@ futures = "0.3"
 rustix = { version = "1", features = ["process"] }
 
 [dev-dependencies]
+# The tests use the seam of their own crate.
+fs-settings-rpc = { path = ".", features = ["test-support"] }
 # The frame of the suites (repo fs-types).
 fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 tempfile = "3"

@@ -53,6 +53,10 @@ pub use caller::current_os_user;
 pub use client::{
     ClientTimes, LIVELOCK_MAX, RpcInstanceAdmin, RpcSettingsStore, Watching, unreachable_at,
 };
+/// A test seam (feature `test-support`, never default): `ensure_service` with the folder of the installed programs given. It STARTS the
+/// program it finds there, so it is not a public start path of the product.
+#[cfg(feature = "test-support")]
+pub use ensure::ensure_service_in;
 pub use ensure::{SERVICE_PROGRAM, ensure_service, ensure_service_with, find_service_program};
 pub use identity::person_of;
 pub use identity::{
