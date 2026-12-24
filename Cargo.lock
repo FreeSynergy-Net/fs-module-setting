@@ -1075,7 +1075,7 @@ dependencies = [
 
 [[package]]
 name = "fs-setting"
-version = "0.12.1"
+version = "0.13.0"
 dependencies = [
  "fs-kernel-interfaces",
  "fs-kernel-settings",
@@ -1092,7 +1092,7 @@ dependencies = [
 
 [[package]]
 name = "fs-setting-service"
-version = "0.12.1"
+version = "0.13.0"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -1119,7 +1119,7 @@ dependencies = [
 
 [[package]]
 name = "fs-settings-rpc"
-version = "0.12.1"
+version = "0.13.0"
 dependencies = [
  "capnp",
  "capnp-rpc",

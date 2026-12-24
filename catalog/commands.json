@@ -1,7 +1,7 @@
 {
   "catalog_version": "1.0.0",
   "module": "settings",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "contract": "settings",
   "contract_version": "0.1.0",
   "scope": "own-contract",

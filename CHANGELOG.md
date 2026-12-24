@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.13.0
 
 - Changed (BREAKING: the module moves from the old rpc family to the 0.17 family; AI-written, Claude Sonnet 5.5, SP-1): fs-rpc 0.17.0, fs-kernel-interfaces / fs-kernel-module 0.9.0, fs-kernel-service-shell 0.16.2, fs-kernel-rights / -service-kit 0.16.0, fs-kernel-settings 0.19.0 (the crate `fs-settings` continues under this name), fs-kernel-way 0.15.1. The caller of a connection is the measured `fs_kernel_way::Caller` (no id and name pair made by hand; tests use `Caller::made_up` behind the `fake` feature only); the place of the service is a `Reach` of the edge way (the client API still takes a socket path and turns it into one place); the data folder is the private folder the start hands over; `fs-trusted-path` is `fs-kernel-trusted-path`; the owner source is the one of the service shell (`installation_source`), the module no longer depends on `fs-person-service`. The two `commands.json` files are typed catalogs (`catalog_version`, help and label as names of text objects, words in `texts/`). The program still starts with `serve` and lists its keys without "me" (0.12.1). Workspace tests, `--locked`, from the registry only (no path or git pin).
 
