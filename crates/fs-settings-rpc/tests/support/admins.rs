@@ -1,10 +1,10 @@
-//! What an instance service needs since its writes go through `fs_settings::Admin` (PR-5b): the key declared, the lock right.
+//! What an instance service needs since its writes go through `fs_kernel_settings::Admin` (PR-5b): the key declared, the lock right.
 //!
 //! Pattern: Test double (a `LockRightsOfSeat` that grants every seat, for transports that name made-up callers).
 
 use std::sync::Arc;
 
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declaration, GrantedLockRights, GroupId, Kind, LockGrant, LockRights, Value,
 };
 use fs_settings_rpc::{LockRightsOfSeat, SettingsService};

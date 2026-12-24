@@ -162,7 +162,7 @@ impl SettingsStore for DbSettingsStore {
     /// One transaction of the rows: `f` sees the index as stored now; an error of `f` or a refused step changes nothing.
     fn update_index(
         &self,
-        f: &mut fs_settings::IndexFn<'_>,
+        f: &mut fs_kernel_settings::IndexFn<'_>,
     ) -> Result<ProfileSet<u64>, Coded<SettingCode>> {
         let store = self.writable("person")?;
         let at = (self.now)();

@@ -7,11 +7,11 @@ use crate::Coded;
 use std::collections::BTreeMap;
 
 use fs_kernel_interfaces::common_capnp::problem;
-use fs_rpc::Problem;
-use fs_settings::{
+use fs_kernel_settings::{
     KnownRules, Place, ProfileName, ProfileRef, ProfileSet, ProgramName, ProgramRule, ProgramRules,
     Raw, Scope, SettingCode, SettingKey, Snapshot, keys,
 };
+use fs_rpc::Problem;
 
 use crate::problem::{from_problem, to_problem};
 use crate::settings_capnp::{self as w, entry, index, named, program_rules, raw, scope};

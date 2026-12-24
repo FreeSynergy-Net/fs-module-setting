@@ -14,7 +14,7 @@ use fs_kernel_interfaces::module::{
     ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef,
 };
 use fs_kernel_interfaces::object::{Handler, Handlers, Keyed, Reply, Stamped};
-use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_module::{CommandKind, ModuleCatalog, declaration};
 use fs_kernel_service_kit::forms::{FormKey, FormTable};
 use fs_kernel_types::Utc;
 use fs_rpc::handled::Parts;
@@ -81,7 +81,8 @@ pub(crate) struct SettingParts {
 impl SettingParts {
     pub(crate) fn new(views: Views, rules: Box<dyn RightsRules>) -> io::Result<Self> {
         let bad = |why: Refusal| io::Error::other(why.detail().to_owned());
-        let commands = read_commands(COMMANDS, |_| CommandKind::Record)
+        let commands = ModuleCatalog::parse(COMMANDS)
+            .map(|catalog| catalog.declared_commands(|_| CommandKind::Record))
             .map_err(|_| io::Error::other("catalog/commands.json"))?;
         let mut handlers: Handlers<Rc<Views>> = Handlers::new();
         for word in [fs_settings_rpc::SET, fs_settings_rpc::RESET] {

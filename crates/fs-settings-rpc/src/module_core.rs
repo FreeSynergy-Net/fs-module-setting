@@ -4,7 +4,7 @@
 //! once in `fs_rpc::Guarded`; Strategy - [`SettingsRules`] are its rights. Deviation: not a Template Method in the strict sense (the
 //! wrapper is generic, there is no base class).
 //!
-//! It keeps nothing of its own: it reads and writes through the port `SettingsStore` (via `fs_settings::Settings`). Who may READ
+//! It keeps nothing of its own: it reads and writes through the port `SettingsStore` (via `fs_kernel_settings::Settings`). Who may READ
 //! what is the job of [`SettingsRules`], asked by the wrapper before `page`, so the view of a page is the one of a person. A WRITE
 //! is asked again at the target: the owner only, then `Surface::writable` with the context of the seat (no bot, no run) in the
 //! scope the module was opened for. A LOCKED setting is a state of the data:
@@ -24,11 +24,11 @@ use fs_kernel_interfaces::module::{
     Blob, ChangeFeed, ChangePage, ChangesQuery, Context, Declaration, ModuleRead, Page, PageQuery,
     Refusal, RightsRules,
 };
-use fs_kernel_module::{CommandKind, declaration, read_commands};
-use fs_kernel_types::PersonRef;
-use fs_settings::{
+use fs_kernel_module::{CommandKind, ModuleCatalog, declaration};
+use fs_kernel_settings::{
     Actor, Catalog, NoSystem, ProgramName, Settings, SettingsStore, Surface, WriteScope,
 };
+use fs_kernel_types::PersonRef;
 
 use crate::caller::scoped;
 use crate::identity::os_user_of_module;
@@ -47,7 +47,9 @@ const COMMANDS: &str = include_str!("../data/commands.json");
 /// Made once. The file is part of this crate and tested, so a broken one never leaves the build: a module without a
 /// declaration must not start.
 static DECLARED: LazyLock<Declaration> = LazyLock::new(|| {
-    let commands = read_commands(COMMANDS, |_| CommandKind::Record).expect("data/commands.json");
+    let commands = ModuleCatalog::parse(COMMANDS)
+        .map(|catalog| catalog.declared_commands(|_| CommandKind::Record))
+        .expect("data/commands.json");
     declaration(&commands).expect("data/commands.json declares completely")
 });
 const DEFAULT_PAGE: usize = 100;

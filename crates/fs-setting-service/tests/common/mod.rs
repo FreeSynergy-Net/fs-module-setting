@@ -4,13 +4,13 @@ use std::fs;
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::Path;
 
+use fs_kernel_settings::{Catalog, CatalogPlace, ProgramName, SettingCode};
+use fs_kernel_trusted_path::{Owner, SystemPlaces, Trust};
 use fs_setting_service::{Declarations, Packages, Refusal};
-use fs_settings::{Catalog, CatalogPlace, ProgramName, SettingCode};
-use fs_trusted_path::{Owner, SystemPlaces, Trust};
 
-pub fn program(name: &str) -> fs_settings::Owner {
+pub fn program(name: &str) -> fs_kernel_settings::Owner {
     let short = ProgramName::new(name).unwrap();
-    fs_settings::Owner::new(fs_settings::OwnerKind::Program, short.as_str()).unwrap()
+    fs_kernel_settings::Owner::new(fs_kernel_settings::OwnerKind::Program, short.as_str()).unwrap()
 }
 
 pub fn file(entries: &[String]) -> String {

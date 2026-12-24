@@ -1,3 +1,7 @@
 # Words of the settings module (Unicode MessageFormat 2). One entry per label of the command catalog (catalog/commands.json).
 # Source of truth; `fs-release pack-texts` packs it.
 settings.param.value = New value
+settings.help.set = Change the chosen setting. Only the owner in person may do this, never a bot. Refused while a lock holds the setting or when the value does not fit it.
+settings.cmd.set = Change setting
+settings.help.reset = Remove the own value of the chosen setting, so that the value of the layer below applies again. The removed value cannot be taken back here. Only the owner in person may do this, never a bot.
+settings.cmd.reset = Reset setting

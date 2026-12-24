@@ -4,8 +4,8 @@
 
 mod module_support;
 
+use fs_kernel_settings::MemoryStore;
 use fs_rpc::Guarded;
-use fs_settings::MemoryStore;
 use module_support::{connect, core, ports, run};
 
 /// Settings keeps no log: no change has a command, so the wrapper takes nothing back, for the person either.

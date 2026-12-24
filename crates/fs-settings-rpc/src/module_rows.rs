@@ -1,14 +1,16 @@
 //! The rows of the form `fields-in-groups@1.0.0` of the settings module, and the words of the module for what the store says.
 //!
-//! Pattern: Adapter - `fs_settings` values and codes to the values (`Value`, `Refusal`) of the module contract; no storage here.
+//! Pattern: Adapter - `fs_kernel_settings` values and codes to the values (`Value`, `Refusal`) of the module contract; no storage here.
 //! Texts are no sentences: the label and the hint are the MF2 keys of the declaration (`setting-label-...`, `setting-about-...`).
 
 use fs_kernel_decision::{Reasons, Why};
 use fs_kernel_interfaces::module::{RecordView, Refusal, Value as Field};
+use fs_kernel_settings::{
+    Coded, Declaration, Effective, Kind, SettingCode, SettingWhy, Value, keys,
+};
 use fs_kernel_types::BasicValue;
 use fs_kernel_types::coded::Param;
 use fs_kernel_types::contract_name::CheckedName;
-use fs_settings::{Coded, Declaration, Effective, Kind, SettingCode, SettingWhy, Value, keys};
 
 /// The form this module serves.
 pub const FORM: &str = "fields-in-groups";

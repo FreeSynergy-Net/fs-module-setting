@@ -11,16 +11,16 @@ publish = ["freesynergy"]
 
 [features]
 # The suites `store` (K-case KC16) and `profile-records` of fs-settings over the database. Never default: fs-conformance stays out of the normal graph.
-conformance = ["fs-settings/conformance", "dep:fs-kernel-types-conformance"]
+conformance = ["fs-kernel-settings/conformance", "dep:fs-kernel-types-conformance"]
 
 [dependencies]
 # The ports (`SettingsStore`, `InstanceStore`) and every rule about settings and profiles.
-fs-settings = { version = "0.16.1", registry = "freesynergy" }
+fs-kernel-settings = { version = "0.19.0", registry = "freesynergy" }
 # The rows: `v5::setting`.
 fs-objects = { version = "0.5.1", registry = "freesynergy", features = ["v5"] }
 fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
 # `Node` and `Refusal` of the port `ProfileRecords`.
-fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.9.0", registry = "freesynergy" }
 fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy", optional = true }
 tokio = { version = "1", features = ["rt"] }
 
@@ -32,6 +32,7 @@ rustix = { version = "1", features = ["process"] }
 windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Threading", "Win32_System_WindowsProgramming"] }
 
 [dev-dependencies]
+fs-kernel-way = { version = "0.15.1", registry = "freesynergy", features = ["fake"] }
 tempfile = "3"
 futures = "0.3"
 tokio = { version = "1", features = ["rt", "macros", "time"] }

@@ -8,11 +8,11 @@ use std::sync::Arc;
 
 use fs_kernel_interfaces::module::Context;
 use fs_kernel_interfaces::object::refuse_profile_write;
-use fs_kernel_types::{PersonRef, Utc};
-use fs_rpc::Ports;
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, GrantedLockRights, LockGrant, LockRights, NoLockRights, SettingCode, keys,
 };
+use fs_kernel_types::{PersonRef, Utc};
+use fs_rpc::Ports;
 
 use crate::Coded;
 

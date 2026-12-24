@@ -5,8 +5,9 @@ use std::path::Path;
 use std::rc::Rc;
 
 use fs_kernel_interfaces::module::ProgramName;
-use fs_rpc::{Attested, Caller, CallerError, PerConnection};
-use fs_settings::{InstanceStore, SettingsStore};
+use fs_kernel_settings::{InstanceStore, SettingsStore};
+use fs_kernel_way::{Caller, CallerError};
+use fs_rpc::{Attested, PerConnection};
 use fs_settings_rpc::{SettingsCallers, SettingsService};
 
 use super::{Server, serve_per};

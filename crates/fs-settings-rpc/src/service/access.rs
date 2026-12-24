@@ -2,7 +2,7 @@
 //!
 //! Pattern: Guard (value object with the scope rules); one responsibility, split from `store.rs`.
 
-use fs_settings::{Scope, SettingCode, keys};
+use fs_kernel_settings::{Scope, SettingCode, keys};
 
 use crate::Coded;
 
@@ -10,7 +10,7 @@ use crate::Coded;
 #[derive(Clone, Debug)]
 pub(crate) enum Access {
     /// `open()`: the program of the stamp, `general` and `program(<this one>)`.
-    Own(fs_settings::ProgramName),
+    Own(fs_kernel_settings::ProgramName),
     /// `open()` on a connection whose stamp names no program (`Context::program` is `None`): never "any program", so only the
     /// `general` scope is read and every write is refused.
     NoProgram,

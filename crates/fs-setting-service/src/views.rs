@@ -14,12 +14,12 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::module::{NamedKind, kinds};
 use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_settings::{
+    Catalog, NoSystem, Owner, OwnerKind, ProgramName, SettingKey, Settings, Surface, WriteScope,
+};
 use fs_kernel_types::PersonRef;
 use fs_kernel_types::value_kind::ValueKind;
 use fs_setting::DbSettingsStore;
-use fs_settings::{
-    Catalog, NoSystem, Owner, OwnerKind, ProgramName, SettingKey, Settings, Surface, WriteScope,
-};
 use fs_settings_rpc::SettingsCore;
 
 use crate::page_cut::{MAX_PAGE, cut};

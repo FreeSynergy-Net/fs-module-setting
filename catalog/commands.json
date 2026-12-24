@@ -1,4 +1,5 @@
 {
+  "catalog_version": "1.0.0",
   "module": "settings",
   "version": "0.12.1",
   "contract": "settings",
@@ -7,7 +8,11 @@
   "form_source_level": 1,
   "owner": "optional",
   "requires": [
-    { "module": "person", "required": true, "at_least": "0.6.6" }
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.6.6"
+    }
   ],
   "commands": [
     {
@@ -18,15 +23,24 @@
       "human_only": true,
       "help": {
         "topic": "settings-set",
-        "text": {
-          "en": "Change the chosen setting. Only the owner in person may do this, never a bot. Refused while a lock holds the setting or when the value does not fit it.",
-          "de": "Ändert die gewählte Einstellung. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot. Abgelehnt, solange eine Sperre die Einstellung hält oder wenn der Wert nicht passt."
-        }
+        "text": "settings.help.set"
       },
       "params": [
-        { "path": "key" },
-        { "path": "value", "required": true, "label": "settings.param.value", "source": { "form": "rows@1.0.0", "scope": "setting-choices:{key}" } }
-      ]
+        {
+          "path": "key"
+        },
+        {
+          "path": "value",
+          "required": true,
+          "label": "settings.param.value",
+          "source": {
+            "form": "rows@1.0.0",
+            "scope": "setting-choices:{key}"
+          }
+        }
+      ],
+      "label": "settings.cmd.set",
+      "call": "FormSource.invoke"
     },
     {
       "capability": "value.reset",
@@ -36,11 +50,10 @@
       "human_only": true,
       "help": {
         "topic": "settings-reset",
-        "text": {
-          "en": "Remove the own value of the chosen setting, so that the value of the layer below applies again. The removed value cannot be taken back here. Only the owner in person may do this, never a bot.",
-          "de": "Entfernt den eigenen Wert der gewählten Einstellung, damit wieder der Wert der Ebene darunter gilt. Der entfernte Wert lässt sich hier nicht zurückholen. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot."
-        }
-      }
+        "text": "settings.help.reset"
+      },
+      "label": "settings.cmd.reset",
+      "call": "FormSource.invoke"
     }
   ]
 }

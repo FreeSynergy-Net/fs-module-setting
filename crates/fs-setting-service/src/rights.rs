@@ -12,8 +12,8 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::object::refuse_profile_write;
 use fs_kernel_rights::{FieldRef, NO_CONNECTION, NOT_A_PERSON, OwnerExtra, OwnerOnly, RefusalCode};
+use fs_kernel_settings::Catalog;
 use fs_kernel_types::PersonRef;
-use fs_settings::Catalog;
 
 /// The reason of a change while the module person does not know "me": the word of the contract `settings`.
 pub(crate) const OWNER_NOT_KNOWN: RefusalCode =
@@ -63,7 +63,7 @@ impl NotYetOwned {
         if who.actor() != Actor::Person {
             return Some(NOT_A_PERSON);
         }
-        (!(matches!(who.caller(), Caller::Connection { .. }) && who.link().living()))
+        (!(matches!(who.caller(), Caller::Connection(_)) && who.link().living()))
             .then_some(NO_CONNECTION)
     }
 
@@ -111,8 +111,8 @@ pub(crate) fn rules_of(owner: Option<PersonRef>, keys: HumanOnlyKeys) -> Box<dyn
 
 #[cfg(test)]
 mod tests {
+    use fs_kernel_settings::{Declaration, GroupId, Kind, SettingKey, Value};
     use fs_kernel_types::{BasicValue, PersonArt, Reference};
-    use fs_settings::{Declaration, GroupId, Kind, SettingKey, Value};
 
     use super::*;
 
@@ -137,10 +137,7 @@ mod tests {
     }
 
     fn of(actor: Actor) -> Context {
-        let caller = Caller::Connection {
-            system_id: "1000".into(),
-            system_name: None,
-        };
+        let caller = Caller::Connection(fs_kernel_way::Caller::made_up("1000", None));
         Context::from_connection(caller, actor, me())
     }
 

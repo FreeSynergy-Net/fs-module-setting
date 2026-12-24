@@ -4,12 +4,12 @@
 
 use std::sync::Arc;
 
-use fs_kernel_types::coded::Param;
-use fs_kernel_types::{BasicValue, Reference, Utc};
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, Catalog, Coded, Declaration, GroupId, InstanceStore, Kind, MemoryStore, Raw,
     SettingCode, SettingKey, Snapshot, Stampd, Value, keys,
 };
+use fs_kernel_types::coded::Param;
+use fs_kernel_types::{BasicValue, Reference, Utc};
 
 use super::guard::Guard;
 
@@ -103,7 +103,7 @@ fn a_log_of_only_hidden_lines_is_cut_and_empty_for_a_bot_and_whole_for_a_person(
         by: Reference::parse("urn:fs:os-user:1").unwrap(),
         at: Utc::from_millis(1),
     };
-    for i in 0..fs_settings::MAX_LINES_READ + 4 {
+    for i in 0..fs_kernel_settings::MAX_LINES_READ + 4 {
         store
             .write_instance(&key("fs.mcp.enabled"), Some(&Raw::Bool(i % 2 == 0)), &who)
             .unwrap();

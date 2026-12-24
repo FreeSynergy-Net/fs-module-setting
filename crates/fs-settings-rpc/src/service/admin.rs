@@ -9,11 +9,11 @@ use std::sync::Arc;
 
 use fs_rpc::READ_COMMAND;
 
-use fs_kernel_types::Reference;
-use fs_settings::{
+use fs_kernel_settings::{
     Admin, InstanceStore, Layer, Raw, SettingCode, SettingKey, SettingsStore, Value, keys,
     system_clock,
 };
+use fs_kernel_types::Reference;
 
 use super::port::Held;
 use super::{Door, Shared, blocking, err};

@@ -5,9 +5,9 @@ mod support;
 use std::path::Path;
 use std::sync::Arc;
 
+use fs_kernel_settings::{InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
 use fs_kernel_types::Utc;
 use fs_rpc::{Expected, SingleTimes};
-use fs_settings::{InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
 use fs_settings_rpc::{
     RpcInstanceAdmin, RpcSettingsStore, SettingsService, ensure_service_in, find_service_program,
 };
@@ -136,8 +136,8 @@ fn kb16_admin_only_on_instance_service_time_and_user_are_the_services() {
     );
     let e = client
         .write(
-            &fs_settings::Scope::General,
-            fs_settings::Place::Profile,
+            &fs_kernel_settings::Scope::General,
+            fs_kernel_settings::Place::Profile,
             0,
             &name,
             Some(&Raw::Int(1)),

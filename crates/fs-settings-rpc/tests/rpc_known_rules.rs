@@ -3,7 +3,7 @@
 
 mod support;
 
-use fs_settings::{KnownRules, MemoryStore, ProgramRules, SettingsStore};
+use fs_kernel_settings::{KnownRules, MemoryStore, ProgramRules, SettingsStore};
 use fs_settings_rpc::RpcSettingsStore;
 use support::{dir, person, program, times};
 
@@ -45,13 +45,15 @@ fn a_door_that_answers_unknown_is_not_known_for_the_client() {
 
 #[test]
 fn a_program_write_over_rpc_is_refused_while_the_rules_are_not_known() {
-    use fs_settings::{NoSystem, STYLE, Settings, ShellSettings, Target};
+    use fs_kernel_settings::{NoSystem, STYLE, Settings, ShellSettings, Target};
     let d = dir();
     let (_server, c) = silent_door(&d);
     let styles: Vec<String> = ["calm", "dark", "light"].map(String::from).to_vec();
     let shell = ShellSettings::new(styles, "calm".into(), vec!["main".into()], "main".into());
-    let catalog =
-        fs_settings::Catalog::of(fs_settings::Declares::declarations(&shell).unwrap()).unwrap();
+    let catalog = fs_kernel_settings::Catalog::of(
+        fs_kernel_settings::Declares::declarations(&shell).unwrap(),
+    )
+    .unwrap();
     let settings = Settings::open(
         program("tasks"),
         catalog,

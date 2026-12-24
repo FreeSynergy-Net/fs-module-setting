@@ -9,10 +9,10 @@ use std::fs;
 
 use common::{code, file, install, packages, program, source};
 use fs_kernel_registry::Keyed;
-use fs_setting_service::{Declared, MAX_FILE_BYTES, Refusal};
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Coded, Declaration, GroupId, Kind, Place, SettingCode, SettingKey, Value, keys,
 };
+use fs_setting_service::{Declared, MAX_FILE_BYTES, Refusal};
 
 fn key(text: &str) -> SettingKey {
     SettingKey::parse(text).unwrap()
@@ -35,11 +35,11 @@ impl Keyed for Says {
 }
 
 impl Declared for Says {
-    fn owners(&self) -> Result<Vec<fs_settings::Owner>, Refusal> {
+    fn owners(&self) -> Result<Vec<fs_kernel_settings::Owner>, Refusal> {
         Ok(Vec::new())
     }
 
-    fn declared(&self, _: &fs_settings::Owner) -> Result<Catalog, Refusal> {
+    fn declared(&self, _: &fs_kernel_settings::Owner) -> Result<Catalog, Refusal> {
         Catalog::of(
             self.1
                 .iter()

@@ -6,11 +6,11 @@
 use std::sync::Arc;
 
 use fs_kernel_interfaces::module::{Actor, Caller, Context};
+use fs_kernel_settings::ProfileRecords;
+use fs_kernel_settings::suite::{ProfileRecordsFixture, ProfileRecordsSuite};
 use fs_kernel_types::{PersonArt, PersonRef};
 use fs_kernel_types_conformance::{Options, run};
 use fs_setting::DbProfileRecords;
-use fs_settings::ProfileRecords;
-use fs_settings::suite::{ProfileRecordsFixture, ProfileRecordsSuite};
 
 mod support;
 use support::{db_file, iri, open_instance};
@@ -30,10 +30,7 @@ impl ProfileRecordsFixture for DbFixture {
     }
 
     fn person(&self) -> Context {
-        let caller = Caller::Connection {
-            system_id: "1000".into(),
-            system_name: None,
-        };
+        let caller = Caller::Connection(fs_kernel_way::Caller::made_up("1000", None));
         let person = PersonRef {
             id: iri("https://example.org/ada"),
             art: PersonArt::Person,

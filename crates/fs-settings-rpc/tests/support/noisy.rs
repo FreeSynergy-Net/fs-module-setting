@@ -3,7 +3,7 @@
 //! Pattern: Test double (a `SettingsStore` over a memory store with noisy problem lists).
 #![allow(dead_code)]
 
-use fs_settings::{
+use fs_kernel_settings::{
     Coded, Health, IndexFn, Instance, MemoryStore, Place, ProfileSet, Raw, Scope, SettingCode,
     SettingKey, SettingsStore, Snapshot, Stamp,
 };
@@ -44,10 +44,10 @@ impl SettingsStore for Noisy {
     fn health(&self) -> Health {
         Health::Defaults(noise())
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.0.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.0.known_rules()
     }
     fn instance(&self) -> Instance {

@@ -3,9 +3,9 @@
 
 mod served;
 
+use fs_kernel_settings::{InstanceStore, LockChange, Place, Raw, Scope, SettingsStore, Stampd};
 use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_setting_service::Layer;
-use fs_settings::{InstanceStore, LockChange, Place, Raw, Scope, SettingsStore, Stampd};
 use served::{LOOK, MODE, TASKS, THEME, admin, field, form, key, me, page, served, set, store};
 
 const ROWS: &str = "rows@1.0.0";
@@ -59,10 +59,10 @@ fn a_change_of_any_owner_goes_to_the_general_layer() {
             assert!(set(&source, "fs.look.nothing", "true").await.is_err());
         });
         // The framework's value is the person's general one, not an override of the program `settings`.
-        let look = fs_settings::SettingKey::parse(LOOK).unwrap();
+        let look = fs_kernel_settings::SettingKey::parse(LOOK).unwrap();
         let general = store(socket).profile(&Scope::General, Place::Profile, 0);
         assert!(general.values.contains_key(&look));
-        let own = Scope::Program(fs_settings::ProgramName::new("fs-settings").unwrap());
+        let own = Scope::Program(fs_kernel_settings::ProgramName::new("fs-settings").unwrap());
         let own = store(socket).profile(&own, Place::Profile, 0);
         assert!(!own.values.contains_key(&look));
         assert!(!general.values.contains_key(&key()));

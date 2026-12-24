@@ -1,7 +1,9 @@
 //! The rules of the audit log and of the atomic batch, asked of the store directly (mutants MC9, MC10, MC13).
 
+use fs_kernel_settings::{
+    InstanceStore, LockChange, Place, Scope, SettingCode, SettingsStore, Stampd,
+};
 use fs_setting::{Op, Target};
-use fs_settings::{InstanceStore, LockChange, Place, Scope, SettingCode, SettingsStore, Stampd};
 
 mod support;
 use support::{at, db_file, iri, key, open, open_instance, raw_str};

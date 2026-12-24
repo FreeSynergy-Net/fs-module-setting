@@ -15,14 +15,15 @@ use fs_kernel_interfaces::object::{
     Budget, Frame, Permit, Permits, ProfileRef, Reply, SECONDS, STEPS,
 };
 use fs_kernel_interfaces::owner::fake::person;
-use fs_kernel_types::CheckedName;
-use fs_kernel_types::Utc;
-use fs_kernel_types::contract_name::CommandKey;
-use fs_rpc::{Caller, Guarded, PerConnection, Ports};
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declaration, GroupId, InstanceStore, Kind, LockChange, MemoryStore, Place,
     ProgramName, Raw, Scope, SettingKey, SettingsStore, Stampd, Value,
 };
+use fs_kernel_types::CheckedName;
+use fs_kernel_types::Utc;
+use fs_kernel_types::contract_name::CommandKey;
+use fs_kernel_way::Caller;
+use fs_rpc::{Guarded, PerConnection, Ports};
 use fs_settings_rpc::SettingsCore;
 
 #[allow(unused_imports)] // not every test file uses the fixture
@@ -130,12 +131,12 @@ impl Permits for RunPermits {
 /// The connection of `who`: `bot` is a bot in a run (profile `run`, fixed here), `run` a run of the owner, `other` another person,
 /// everybody else the owner without a profile.
 pub fn connect<M: ModuleCore>(g: &mut Guarded<M>, who: &str) -> form_source::Client {
-    let caller = Caller::new(who, None);
+    let caller = Caller::made_up(who, None);
     if who == "bot" || who == "run" {
         // The owner starts the run at their own seat; the run's connection is `who`.
         let by = g
             .ports()
-            .seat(&Caller::new("owner", None), None)
+            .seat(&Caller::made_up("owner", None), None)
             .expect("the owner");
         let run = futures::executor::block_on(g.ports().start_run(
             &by,
@@ -212,7 +213,7 @@ pub async fn rows(c: &form_source::Client) -> Vec<(String, String)> {
 
 /// The value of `key` the program `tasks` has stored.
 pub fn stored(store: &MemoryStore, key: &str) -> Option<Raw> {
-    let scope = Scope::Program(fs_settings::ProgramName::new("tasks").unwrap());
+    let scope = Scope::Program(fs_kernel_settings::ProgramName::new("tasks").unwrap());
     store
         .profile(&scope, Place::Profile, 0)
         .values

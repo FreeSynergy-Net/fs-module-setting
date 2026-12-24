@@ -47,9 +47,9 @@ fn the_framework_and_modules_declare_too() {
     );
     let source = common::source_in(dir.path(), &programs)
         .unwrap()
-        .with_root(fs_settings::OwnerKind::Framework, &scaffold)
+        .with_root(fs_kernel_settings::OwnerKind::Framework, &scaffold)
         .unwrap()
-        .with_root(fs_settings::OwnerKind::Module, &modules)
+        .with_root(fs_kernel_settings::OwnerKind::Module, &modules)
         .unwrap();
     let mut all = fs_setting_service::Declarations::new();
     all.register(Box::new(source)).unwrap();
@@ -120,11 +120,11 @@ fn a_view_is_never_offered_as_a_frontend() {
     put("themes/calm/theme.css");
     let source = common::source_in(dir.path(), &programs)
         .unwrap()
-        .with_root(fs_settings::OwnerKind::Framework, &scaffold)
+        .with_root(fs_kernel_settings::OwnerKind::Framework, &scaffold)
         .unwrap()
-        .with_root(fs_settings::OwnerKind::Frontend, &frontends)
+        .with_root(fs_kernel_settings::OwnerKind::Frontend, &frontends)
         .unwrap()
-        .with_root(fs_settings::OwnerKind::Theme, &themes)
+        .with_root(fs_kernel_settings::OwnerKind::Theme, &themes)
         .unwrap();
     let mut all = fs_setting_service::Declarations::new();
     all.register(Box::new(source)).unwrap();

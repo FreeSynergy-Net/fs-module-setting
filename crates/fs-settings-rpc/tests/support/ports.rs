@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use super::{Coded, IndexFn};
-use fs_settings::{
+use fs_kernel_settings::{
     Health, Instance, InstanceStore, MemoryStore, Place, ProfileSet, Raw, Scope, SettingCode,
     SettingKey, SettingsStore, Snapshot, Stamp,
 };
@@ -23,10 +23,10 @@ impl SettingsStore for Flaky {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -70,8 +70,8 @@ pub fn reference(text: &str) -> fs_kernel_types::Reference {
 }
 
 /// Who and when, as the port takes them (the service fills them; the client's is not sent).
-pub fn nobody() -> fs_settings::Stampd {
-    fs_settings::Stampd {
+pub fn nobody() -> fs_kernel_settings::Stampd {
+    fs_kernel_settings::Stampd {
         by: reference("https://example.net/nobody"),
         at: fs_kernel_types::Utc::from_millis(0),
     }
@@ -93,7 +93,7 @@ impl Spy {
             seen: std::sync::Mutex::new(Vec::new()),
         })
     }
-    fn note(&self, who: &fs_settings::Stampd) {
+    fn note(&self, who: &fs_kernel_settings::Stampd) {
         let canonical =
             <fs_kernel_types::Reference as fs_kernel_types::BasicValue>::canonical(&who.by);
         self.seen
@@ -110,10 +110,10 @@ impl SettingsStore for Spy {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -148,7 +148,7 @@ impl InstanceStore for Spy {
         &self,
         k: &SettingKey,
         r: Option<&Raw>,
-        who: &fs_settings::Stampd,
+        who: &fs_kernel_settings::Stampd,
     ) -> Result<bool, Coded<SettingCode>> {
         self.note(who);
         self.inner.write_instance(k, r, who)
@@ -156,8 +156,8 @@ impl InstanceStore for Spy {
     fn write_lock(
         &self,
         k: &SettingKey,
-        c: &fs_settings::LockChange,
-        who: &fs_settings::Stampd,
+        c: &fs_kernel_settings::LockChange,
+        who: &fs_kernel_settings::Stampd,
     ) -> Result<bool, Coded<SettingCode>> {
         self.note(who);
         self.inner.write_lock(k, c, who)
@@ -166,7 +166,7 @@ impl InstanceStore for Spy {
         &self,
         after: Option<fs_kernel_types::ObjectId>,
         size: u32,
-    ) -> Vec<fs_settings::InstanceLogEntry> {
+    ) -> Vec<fs_kernel_settings::InstanceLogEntry> {
         self.inner.instance_log(after, size)
     }
 }
@@ -184,10 +184,10 @@ impl SettingsStore for Slow {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -251,12 +251,12 @@ impl SettingsStore for Mute {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         if self.is_silent() {
-            fs_settings::KnownRules::NotKnown
+            fs_kernel_settings::KnownRules::NotKnown
         } else {
             self.inner.known_rules()
         }

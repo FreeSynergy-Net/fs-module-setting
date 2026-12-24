@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Changed (BREAKING: the module moves from the old rpc family to the 0.17 family; AI-written, Claude Sonnet 5.5, SP-1): fs-rpc 0.17.0, fs-kernel-interfaces / fs-kernel-module 0.9.0, fs-kernel-service-shell 0.16.2, fs-kernel-rights / -service-kit 0.16.0, fs-kernel-settings 0.19.0 (the crate `fs-settings` continues under this name), fs-kernel-way 0.15.1. The caller of a connection is the measured `fs_kernel_way::Caller` (no id and name pair made by hand; tests use `Caller::made_up` behind the `fake` feature only); the place of the service is a `Reach` of the edge way (the client API still takes a socket path and turns it into one place); the data folder is the private folder the start hands over; `fs-trusted-path` is `fs-kernel-trusted-path`; the owner source is the one of the service shell (`installation_source`), the module no longer depends on `fs-person-service`. The two `commands.json` files are typed catalogs (`catalog_version`, help and label as names of text objects, words in `texts/`). The program still starts with `serve` and lists its keys without "me" (0.12.1). Workspace tests, `--locked`, from the registry only (no path or git pin).
+
 ## 0.12.1
 
 - Fixed (AI-written, Claude Sonnet 5.5, c4; the empty settings window of 24.12.2026): the program lists every key it knows even while the person "me" is not set up. Before, `main.rs` started with the start that waits for its owner (`serve_late`), whose empty door answered EVERY read with `not-set-up-yet`: the window of the settings program showed an empty table with no reason, although the module declares its owner as optional. Now it starts with `serve` (read only without an owner, every change refused with `owner-unknown`, as its own rows already required): with the installed set the nine framework keys (`fs.shell.*`, `fs.look.*`) are listed with their defaults. The owner is read at every start of the service, so "me" is taken up at the next start. Rows `without_me_every_declared_key_is_listed_read_only` and `the_program_starts_with_the_start_that_reads_without_an_owner`.

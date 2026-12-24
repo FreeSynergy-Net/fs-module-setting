@@ -4,11 +4,11 @@
 
 mod module_support;
 
-use fs_rpc::Guarded;
-use fs_settings::{
+use fs_kernel_settings::{
     MemoryStore, Place, ProgramName, ProgramRule, ProgramRules, Raw, Scope, SettingsStore,
     WriteScope,
 };
+use fs_rpc::Guarded;
 use module_support::{PINNED, WEEK, Wrote, connect, core, invoke, key, lock_pinned, ports, run};
 
 fn tasks() -> ProgramName {

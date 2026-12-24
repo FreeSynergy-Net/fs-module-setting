@@ -12,10 +12,10 @@ use std::io::{ErrorKind, Read};
 use std::path::{Path, PathBuf};
 
 use fs_kernel_registry::Keyed;
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, CatalogFile, CatalogPlace, Coded, Owner, OwnerKind, ProgramName, SettingCode, keys,
 };
-use fs_trusted_path::SystemPlaces;
+use fs_kernel_trusted_path::SystemPlaces;
 
 use crate::choices::Installed;
 use crate::declared::{Declared, Refusal, own_prefix};

@@ -1,8 +1,8 @@
 //! KB9: code <-> problem, the one mapping.
 
+use fs_kernel_settings::SettingCode;
 use fs_kernel_types::coded::{Coded, ErrorCode, Param};
 use fs_rpc::Problem;
-use fs_settings::SettingCode;
 use fs_settings_rpc::{from_problem, to_problem};
 
 /// KB9: every code, with every kind of parameter (text, a text that looks like a number, numbers), survives the trip; a problem of

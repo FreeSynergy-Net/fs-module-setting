@@ -4,11 +4,11 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_kernel_types::{ObjectId, Utc};
-use fs_settings::{
+use fs_kernel_settings::{
     Health, Instance, InstanceLogEntry, InstanceStore, LockChange, MemoryStore, Place, ProfileSet,
     Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
 };
+use fs_kernel_types::{ObjectId, Utc};
 use fs_settings_rpc::SettingsService;
 use support::{Coded, IndexFn, admin, code, dir, key, serve_on, text};
 
@@ -25,10 +25,10 @@ impl SettingsStore for OneLine {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {

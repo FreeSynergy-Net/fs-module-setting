@@ -1,5 +1,5 @@
 //! `Guard`: the ONE place where the service asks what an actor may see: every way a bot can reach (profile read, write, health,
-//! index problems, the instance layer, the log) asks here, and here the answer comes from `fs_settings::Surface` ([`Surface::sees`], [`Surface::history`]),
+//! index problems, the instance layer, the log) asks here, and here the answer comes from `fs_kernel_settings::Surface` ([`Surface::sees`], [`Surface::history`]),
 //! never from a rule of this crate. A person is served as before (no filter); every other actor is restricted like a bot, also one added later.
 //!
 //! Who may WRITE is the door's question (`door.rs`); here is only what exists. A restricted actor sees a key only when the catalog declares it and does not declare it `human_only`; a refused write answers like a key
@@ -10,12 +10,12 @@
 
 use std::sync::Arc;
 
-use fs_kernel_types::coded::Param;
-use fs_kernel_types::{BasicValue, ObjectId, Reference};
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, Admin, Catalog, Coded, Instance, InstanceLogEntry, InstanceStore, NoLockRights,
     ProgramName, SettingCode, SettingKey, SettingsStore, Snapshot, Surface, keys, system_clock,
 };
+use fs_kernel_types::coded::Param;
+use fs_kernel_types::{BasicValue, ObjectId, Reference};
 
 use super::port::Held;
 
@@ -27,19 +27,19 @@ pub(crate) struct LogPage {
 
 pub(crate) struct Guard {
     /// Only the carrier of the catalog for `Surface` (over an empty store: no port is read for it).
-    settings: fs_settings::Settings,
+    settings: fs_kernel_settings::Settings,
 }
 
 impl Guard {
     pub(crate) fn new(catalog: Catalog) -> Self {
         let program = ProgramName::new("settings").expect("a valid program name");
-        let store: Arc<dyn SettingsStore> = Arc::new(fs_settings::MemoryStore::new());
+        let store: Arc<dyn SettingsStore> = Arc::new(fs_kernel_settings::MemoryStore::new());
         Self {
-            settings: fs_settings::Settings::open(
+            settings: fs_kernel_settings::Settings::open(
                 program,
                 catalog,
                 store,
-                Arc::new(fs_settings::NoSystem),
+                Arc::new(fs_kernel_settings::NoSystem),
             ),
         }
     }

@@ -8,11 +8,11 @@ mod module_support;
 
 use std::sync::{Arc, Mutex};
 
-use fs_rpc::Guarded;
-use fs_settings::{
+use fs_kernel_settings::{
     Coded, Health, IndexFn, Instance, MemoryStore, Place, ProfileSet, Raw, Scope, SettingCode,
     SettingKey, SettingsStore, Snapshot, Stamp,
 };
+use fs_rpc::Guarded;
 use fs_settings_rpc::{SettingsCore, current_os_user};
 use module_support::{WEEK, catalog, connect, invoke, key, ports, run};
 
@@ -36,10 +36,10 @@ impl SettingsStore for Spy {
     fn health(&self) -> Health {
         self.inner.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -72,7 +72,7 @@ impl SettingsStore for Spy {
 }
 
 fn core_over(spy: &Arc<Spy>) -> SettingsCore<Spy> {
-    let program = fs_settings::ProgramName::new("tasks").unwrap();
+    let program = fs_kernel_settings::ProgramName::new("tasks").unwrap();
     SettingsCore::new(
         program,
         catalog(),
@@ -112,7 +112,7 @@ fn counter_proof_without_scoped_the_os_user_is_none() {
         // what `SettingsCore` did before: the store call on the blocking pool WITHOUT the caller set
         tokio::task::spawn_blocking(move || {
             s.write(
-                &Scope::Program(fs_settings::ProgramName::new("tasks").unwrap()),
+                &Scope::Program(fs_kernel_settings::ProgramName::new("tasks").unwrap()),
                 Place::Profile,
                 0,
                 &k,

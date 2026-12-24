@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::mpsc;
 use std::time::Duration;
 
-use fs_settings::{
+use fs_kernel_settings::{
     Health, InstanceStore, MemoryStore, Place, ProfileRef, Raw, Scope, SettingsStore,
 };
 use fs_settings_rpc::RpcSettingsStore;
@@ -127,7 +127,7 @@ fn kb14_reused_id_is_refused() {
     create(&c, "A").unwrap();
     let e = c
         .update_index(&mut |set| {
-            let n = fs_settings::ProfileName::new("B").unwrap();
+            let n = fs_kernel_settings::ProfileName::new("B").unwrap();
             set.create(n.clone(), None)?;
             *set.get_mut(&ProfileRef::Named(n)).unwrap() = 1;
             Ok(())
@@ -185,7 +185,7 @@ fn locked_key_is_refused_over_the_wire() {
     store
         .write_lock(
             &k,
-            &fs_settings::LockChange::Lock {
+            &fs_kernel_settings::LockChange::Lock {
                 value: Raw::Str("calm".into()),
                 reason: "house".into(),
             },

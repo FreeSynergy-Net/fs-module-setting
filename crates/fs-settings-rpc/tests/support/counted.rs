@@ -6,7 +6,7 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use fs_settings::{
+use fs_kernel_settings::{
     Coded, Health, IndexFn, Instance, InstanceLogEntry, InstanceStore, LockChange, MemoryStore,
     Place, ProfileSet, Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
 };
@@ -31,10 +31,10 @@ impl SettingsStore for Counted {
     fn health(&self) -> Health {
         self.read().health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.read().program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.read().known_rules()
     }
     fn instance(&self) -> Instance {

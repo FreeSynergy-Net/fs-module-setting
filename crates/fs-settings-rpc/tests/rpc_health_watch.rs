@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::mpsc;
 use std::time::Duration;
 
-use fs_settings::{Health, InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
+use fs_kernel_settings::{Health, InstanceStore, LockChange, MemoryStore, Raw, SettingsStore};
 use fs_settings_rpc::{RpcInstanceAdmin, RpcSettingsStore, SettingsService};
 use support::{Degraded, Spy, degraded_codes, dir, key, nobody, program, serve_on, times};
 

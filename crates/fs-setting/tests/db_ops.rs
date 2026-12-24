@@ -2,13 +2,13 @@
 
 use std::sync::Arc;
 
-use fs_setting::{DbSettingsStore, NoInstance};
-use fs_settings::InstanceStore;
-use fs_settings::{
+use fs_kernel_settings::InstanceStore;
+use fs_kernel_settings::{
     Catalog, Declaration, GroupId, Health, Kind, Layer, Owner, OwnerKind, Place, ProfileCode,
     ProfileName, ProfileRef, ProgramName, Raw, Scope, SettingCode, SettingKey, Settings,
     SettingsStore, Stampd, Target, Value,
 };
+use fs_setting::{DbSettingsStore, NoInstance};
 
 mod support;
 use support::{db_file, iri, open, open_instance};
@@ -19,7 +19,7 @@ fn name(text: &str) -> ProfileName {
 
 /// Adds a named profile the way `Settings` does: the next id is `top + 1`, and the base value is the new top.
 fn create(
-    set: &mut fs_settings::ProfileSet<u64>,
+    set: &mut fs_kernel_settings::ProfileSet<u64>,
     text: &str,
 ) -> Result<(), fs_kernel_types::coded::Coded<ProfileCode>> {
     let id = set.get(&ProfileRef::Base).copied().unwrap() + 1;
@@ -141,7 +141,7 @@ fn settings(store: &Arc<DbSettingsStore>, who: &str, k: &SettingKey, d: &Declara
         ProgramName::new(who).unwrap(),
         Catalog::of(vec![d.clone()]).unwrap(),
         Arc::clone(store) as Arc<dyn SettingsStore>,
-        Arc::new(fs_settings::NoSystem),
+        Arc::new(fs_kernel_settings::NoSystem),
     )
 }
 
@@ -186,7 +186,7 @@ fn kc17_settings_over_the_database() {
         by,
         at: support::at(1),
     };
-    let lock = fs_settings::LockChange::Lock {
+    let lock = fs_kernel_settings::LockChange::Lock {
         value: Raw::Int(2),
         reason: "policy".to_owned(),
     };
@@ -245,6 +245,6 @@ fn the_database_knows_its_rules() {
     let store = open(&db_file(dir.path()));
     assert_eq!(
         store.known_rules(),
-        fs_settings::KnownRules::Known(store.program_rules())
+        fs_kernel_settings::KnownRules::Known(store.program_rules())
     );
 }

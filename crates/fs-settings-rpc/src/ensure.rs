@@ -10,8 +10,8 @@ use std::path::{Path, PathBuf};
 
 use std::ffi::OsStr;
 
+use fs_kernel_settings::{SettingCode, keys};
 use fs_rpc::{CommandStarter, Expected, ServerStarter, SingleError, SingleTimes, ensure_single};
-use fs_settings::{SettingCode, keys};
 
 use crate::settings_capnp::settings_hub;
 
@@ -105,7 +105,13 @@ pub fn ensure_service_with(
     local
         .block_on(
             &runtime,
-            ensure_single::<settings_hub::Client>(socket, expected, starter, times, exe),
+            ensure_single::<settings_hub::Client>(
+                &crate::reach_of(socket),
+                expected,
+                starter,
+                times,
+                exe,
+            ),
         )
         .map(drop)
         .map_err(|e| crate::unreachable_at(socket).with_text(keys::CAUSE, cause(&e)))

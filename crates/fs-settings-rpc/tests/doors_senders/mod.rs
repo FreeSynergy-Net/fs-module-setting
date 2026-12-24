@@ -4,8 +4,9 @@
 
 use std::sync::Arc;
 
-use fs_rpc::{Caller, PerConnection};
-use fs_settings::{Actor, InstanceStore, SettingsStore};
+use fs_kernel_settings::{Actor, InstanceStore, SettingsStore};
+use fs_kernel_way::Caller;
+use fs_rpc::PerConnection;
 use fs_settings_rpc::{SettingsCallers, SettingsService};
 
 use crate::support::{Listed, Server, serve_per, started};
@@ -100,7 +101,7 @@ where
         let caller = self
             .sender
             .id
-            .map_or_else(|| real.clone(), |id| Caller::new(id, None));
+            .map_or_else(|| real.clone(), |id| Caller::made_up(id, None));
         if self.sender.run.is_some() {
             return self.inner.connect_run(&caller, &started(real));
         }

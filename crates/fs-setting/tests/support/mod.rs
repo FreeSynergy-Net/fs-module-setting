@@ -5,10 +5,10 @@
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+use fs_kernel_settings::{ProgramName, Raw, Scope, SettingCode, SettingKey};
 use fs_kernel_types::coded::Coded;
 use fs_kernel_types::{BasicValue, Reference, Utc};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, fixed_clock};
-use fs_settings::{ProgramName, Raw, Scope, SettingCode, SettingKey};
 
 pub fn at(ms: i64) -> Utc {
     Utc::from_millis(ms)

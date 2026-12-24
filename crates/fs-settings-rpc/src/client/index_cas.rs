@@ -6,7 +6,7 @@
 use crate::Coded;
 use crate::IndexFn;
 
-use fs_settings::{ProfileCode, ProfileSet, SettingCode, keys};
+use fs_kernel_settings::{ProfileCode, ProfileSet, SettingCode, keys};
 
 use super::RpcSettingsStore;
 use super::worker::CallError;

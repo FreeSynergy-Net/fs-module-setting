@@ -1,9 +1,9 @@
 //! KC2 to KC5: the start sequence, the emergency mode (the file stays as it was) and `repair`.
 
+use fs_kernel_settings::{Health, Place, Scope, SettingCode, SettingsStore};
 use fs_objects::v5::setting::DOMAIN;
 use fs_objects::v5::{Domain, Step, Store};
 use fs_setting::repair;
-use fs_settings::{Health, Place, Scope, SettingCode, SettingsStore};
 
 mod support;
 use support::{at, db_file, fingerprint, key, listing, open, open_at, raw_str, text_of};
@@ -122,7 +122,7 @@ fn kc4_emergency_leaves_the_file_alone() {
 fn check_emergency(
     folder: &std::path::Path,
     file: &std::path::Path,
-    k: &fs_settings::SettingKey,
+    k: &fs_kernel_settings::SettingKey,
     expected: SettingCode,
 ) {
     let (before, names) = (fingerprint(file), listing(folder));

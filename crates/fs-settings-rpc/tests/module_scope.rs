@@ -5,8 +5,8 @@
 mod module_support;
 
 use fs_kernel_interfaces::formsource_capnp::{change_sink, form_source};
+use fs_kernel_settings::MemoryStore;
 use fs_rpc::Guarded;
-use fs_settings::MemoryStore;
 use module_support::{FORM, connect, core, ports, run};
 
 struct Silent;

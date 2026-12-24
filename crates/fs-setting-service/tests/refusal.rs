@@ -10,7 +10,7 @@ use std::fs;
 use std::sync::{Arc, Mutex};
 
 use common::{file, install};
-use fs_settings::OwnerKind;
+use fs_kernel_settings::OwnerKind;
 
 fn entry(owner: &str, key: &str) -> String {
     format!(

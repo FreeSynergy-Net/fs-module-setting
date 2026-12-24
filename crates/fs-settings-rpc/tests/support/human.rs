@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declaration, GroupId, InstanceStore, Kind, LockChange, MemoryStore, Place, Raw, Scope,
     SettingsStore, Snapshot, Value,
 };

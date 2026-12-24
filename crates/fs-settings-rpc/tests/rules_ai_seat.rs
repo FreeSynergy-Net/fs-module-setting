@@ -25,10 +25,7 @@ fn person() -> PersonRef {
 }
 
 fn seat(actor: Actor) -> Context {
-    let caller = Caller::Connection {
-        system_id: "1000".into(),
-        system_name: None,
-    };
+    let caller = Caller::Connection(fs_kernel_way::Caller::made_up("1000", None));
     Context::from_connection(caller, actor, person())
 }
 
@@ -71,8 +68,8 @@ fn an_ordinary_key_is_not_closed_by_the_rule() {
 #[test]
 fn fs_mcp_enabled_is_written_by_a_person_only() {
     use fs_kernel_interfaces::module::{ModuleSeat, ProviderName};
+    use fs_kernel_settings::{Catalog, Declaration, GroupId, Kind, SettingKey, Value};
     use fs_kernel_types::CheckedName as _;
-    use fs_settings::{Catalog, Declaration, GroupId, Kind, SettingKey, Value};
 
     let enabled = "fs.mcp.enabled";
     let catalog = Catalog::of(vec![

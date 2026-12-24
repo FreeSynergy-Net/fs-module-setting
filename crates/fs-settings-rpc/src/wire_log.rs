@@ -3,8 +3,8 @@
 //! Pattern: Adapter (both directions), as `wire`.
 
 use crate::Coded;
+use fs_kernel_settings::{InstanceLogEntry, Lock, Raw, SettingCode, SettingKey};
 use fs_kernel_types::{ObjectId, Utc};
-use fs_settings::{InstanceLogEntry, Lock, Raw, SettingCode, SettingKey};
 
 use crate::settings_capnp::{self as w, raw};
 use crate::wire::{broken, read_raw, write_raw};

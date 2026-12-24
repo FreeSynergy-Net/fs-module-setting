@@ -8,8 +8,7 @@
 
 use std::process::ExitCode;
 
-use fs_kernel_service_shell::{Words, serve};
-use fs_person_service::installation_source;
+use fs_kernel_service_shell::{Words, installation_source, serve};
 use fs_setting_service::{Layer, Log, SettingModule};
 
 fn main() -> ExitCode {

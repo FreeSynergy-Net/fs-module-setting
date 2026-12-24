@@ -5,7 +5,7 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_settings::{Health, MemoryStore, Place, Scope, SettingsStore};
+use fs_kernel_settings::{Health, MemoryStore, Place, Scope, SettingsStore};
 use fs_settings_rpc::{RpcSettingsStore, SettingsService};
 use support::{
     HIDDEN, InRun, Listed, Noisy, OPEN, catalog, dir, keys_and_lines, serve_on, serve_per, times,

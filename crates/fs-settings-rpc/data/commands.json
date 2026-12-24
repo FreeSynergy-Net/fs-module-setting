@@ -1,6 +1,20 @@
 {
+  "catalog_version": "1.0.0",
+  "module": "settings",
+  "contract": "settings",
+  "contract_version": "0.1.0",
   "commands": [
-    { "capability": "value.set", "object": "Setting", "activity": "Update", "human_only": true },
-    { "capability": "value.reset", "object": "Setting", "activity": "Update", "human_only": true }
+    {
+      "capability": "value.set",
+      "object": "Setting",
+      "activity": "Update",
+      "human_only": true
+    },
+    {
+      "capability": "value.reset",
+      "object": "Setting",
+      "activity": "Update",
+      "human_only": true
+    }
   ]
 }

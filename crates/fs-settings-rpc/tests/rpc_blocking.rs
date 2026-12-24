@@ -6,7 +6,7 @@ mod support;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use fs_settings::{MemoryStore, Place, Scope, SettingsStore};
+use fs_kernel_settings::{MemoryStore, Place, Scope, SettingsStore};
 use fs_settings_rpc::{RpcSettingsStore, SettingsService};
 use support::{Slow, dir, program, serve_on, times};
 
