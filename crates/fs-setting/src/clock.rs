@@ -70,6 +70,12 @@ pub(crate) fn process_user() -> Option<(String, Option<String>)> {
     Some(user_of(uid, passwd.as_deref()))
 }
 
+/// A system without users (wasm32): no process user; a command WITHOUT a connection has no user to name there.
+#[cfg(not(any(unix, windows)))]
+pub(crate) fn process_user() -> Option<(String, Option<String>)> {
+    None
+}
+
 /// Windows: the id is the SID of the process token (`GetTokenInformation(TokenUser)`, as text), the name is the account name
 /// (`GetUserNameW`, display only: it may hold spaces and is never the actor). The service takes the SID of the pipe client the same way, so
 /// a command line and the service name one user one way. Written for the Windows runner of the CI; NOT run on Linux.

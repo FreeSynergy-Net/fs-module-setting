@@ -2,11 +2,9 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
-- [ ] Settings have no catalog as data yet (only commands and forms, no de/en texts), which blocks the open-when-open setting.
 - [ ] Changelog of fs-settings and planning must mention that the person pin change brings new person code (types, texts, tiles, capnp).
 - [ ] Owner argument for SettingsCore::new comes with the settings module split, not as a patch in the program repo.
 - [ ] Instance log port shows every error as an empty log; return a result with the error so frontends can show "log not readable"; the action becomes one enum in fs-settings.
-- [ ] Windows system bin looks for the settings binary in the current folder; starter part landed, ensure_service in the module is still open.
 - [ ] Form source serves only the fs-settings keys; serve every owner including scaffold keys, scoped by owner; pack the forms and a chosen record into the catalog.
 - [ ] Land the store, rows and history steps of the settings cut as one fs-settings minor, after the rpc and module are on fs-settings 0.5.
 - [ ] Limits MAX_LINES_READ, RESTRICTED_PAGE_MAX and WEEK_START_CHOICES move from code into data.
@@ -19,22 +17,17 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] (21.12.2026, user decision, after ST-4) Who approves a release is CHANGEABLE: a permit/settings profile of our tools that the user chooses, PRESELECTED "only a human approves releases". Until the profile exists the Claude settings line stays as the default; nobody removes it. Lives as a settings profile in this module (CUT-settings §1 rows 2, 12: floor = the permit profile, enforced by the door; nothing picks its own profile). Pointer in fs-tool-release CHECKLIST.md.
 - [ ] 21.12. Access rule in fs-components (access.rs:90) and forms test data read fields that change in 0.6.0 · open
 - [ ] 21.12. Adapter from the node tree to the rows · the port for profile records implemented over the rows, the node tree flattened into typed rows
-- [ ] 21.12. catalog/commands.json param value has no label, so the dialog says "value *"
 - [ ] 21.12. Changing a setting value is not built · Opening and reading settings work; changing values needs the declared-settings step, the settings service, the revision step and the shipping step; nothing writes values yet
 - [ ] 21.12. Choice lists from installed folders · choice lists for themes and icon sets come from their installed folders; a missing folder gives an empty list
 - [ ] 21.12. Consumers of settings 0.8 unknown outside the workspace · No consumer of the settings crate at 0.8 was found in the local repositories; remote repositories not checked
 - [ ] 21.12. Hard-coded settings limits and choices become data · root paths, line limits, restricted page size and week start choices move to data
-- [ ] 21.12. Host-dependent test in remote procedure settings · The test expects no-server but gets cannot-restart because the host has a settings binary in the system bin folder; the test must not depend on the host
 - [ ] 21.12. Kanban and board detail keys · Decide who reads the kanban card-facts and board-detail-elements keys, otherwise remove them (decision needed)
-- [ ] 21.12. Log::refusal prints only the code; file and cause are dropped · print the texts
 - [ ] 21.12. Look keys without consumer · Six declared look keys (theme, color-scheme, icon-set, font, motion, sound) have no consumer; each needs a consumer card or removal
 - [ ] 21.12. Old pins of the settings crates remain · the settings crates still pin the rpc and interfaces minimums of 0.6.1 and 0.6.8; raise them when touched
-- [ ] 21.12. One refused root (packages.rs:163 "?") wipes the owners of all roots; refuse per root
 - [ ] 21.12. Per-program value of module settings with a lock · Setting a module's value per program and locking it per setting is a second round, contract only
 - [ ] 21.12. Pin onto the published 0.6.0 line · move the settings module off local patches onto the published line; one reviewed commit for the settings crate; drop the local patch file
 - [ ] 21.12. Pin-only settings release onto components 0.11.0 · a pin-only release of the settings module onto components 0.11.0 (three lines) is needed; a local branch exists with CI green, nothing pushed or tagged for the registry (started)
 - [ ] 21.12. Port settings to the 0.7.0 actor kinds and rights profile · actor and human-only flag become actor kinds with an audience; the lock rights become a rights profile; facades deleted when no old callers remain
-- [ ] 21.12. process_user missing on wasm32 (bug) · The clock file defines the process user only for unix and windows, not wasm32
 - [ ] 21.12. Publish the setting service crate to the registry · The settings service crate should be published to the registry with its catalog inside the crate; then the starter's dev-dependency is a plain registry line
 - [ ] 21.12. Release state of settings kit crates not verified · release state of the kit crates and the settings release 0.5 was not checked
 - [ ] 21.12. Row says what it allows · each settings row lists its allowed commands (none when locked or for a bot)
@@ -49,7 +42,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Settings manage road open to every connection · the settings manage call is documented for the settings program only, but open to every connection of the person; when V1 narrows it, the starter must be a named second reader (decision needed)
 - [ ] 21.12. Settings module 0.7.0 tag and the fs-setting-service dev dependency · fs-setting-service is not in the registry, so it is pinned by git tag v0.7.0; the sources and licence gate must allow that (decision needed)
 - [ ] 21.12. Settings module cut (SM-0 and SM-R) · settings module cut (SM-0 reading, SM-R) written, decision not checked
-- [ ] 21.12. Settings module declares owner optional · the settings service must declare the owner as optional in its data file and test every row of the start-without-owner rules
 - [ ] 21.12. Settings module serves all owners on the module kit · the settings module serves every owner, not only programs, on the module kit with a forms file; replaces its own serve, connect and owner copies
 - [ ] 21.12. Settings modules SN-5, SN-6, SN-16 · Remaining settings-module parts (SN-5, SN-6 after SN-4 and SN-10; SN-16 with 0.7.0)
 - [ ] 21.12. Settings must let the person change theme and frontend of each program (user priority, stated as important) · open
