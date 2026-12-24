@@ -2,9 +2,11 @@
 
 Version = tag.
 
-## Unreleased
+## 0.12.1
 
 - Fixed (AI-written, Claude Sonnet 5.5, c4; the empty settings window of 24.12.2026): the program lists every key it knows even while the person "me" is not set up. Before, `main.rs` started with the start that waits for its owner (`serve_late`), whose empty door answered EVERY read with `not-set-up-yet`: the window of the settings program showed an empty table with no reason, although the module declares its owner as optional. Now it starts with `serve` (read only without an owner, every change refused with `owner-unknown`, as its own rows already required): with the installed set the nine framework keys (`fs.shell.*`, `fs.look.*`) are listed with their defaults. The owner is read at every start of the service, so "me" is taken up at the next start. Rows `without_me_every_declared_key_is_listed_read_only` and `the_program_starts_with_the_start_that_reads_without_an_owner`.
+
+- Fixed (AI-written, Claude Sonnet 5.5, c4; card of 21.12.): the clock has an answer for the process user on a system without users (wasm32): none, so a command without a connection names no user there; before, `process_user` did not exist for that target and the crate did not build for it (not built or run on wasm32 here).
 
 ## 0.12.0
 
