@@ -7,9 +7,10 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use fs_kernel_interfaces::module::Actor as Connected;
+use fs_kernel_settings::{Actor, InstanceStore, ProgramName, SettingsStore};
 use fs_kernel_types::CheckedName;
-use fs_rpc::{Caller, CallerError, PerConnection, Ports, READ_COMMAND, Run, Seat};
-use fs_settings::{Actor, InstanceStore, ProgramName, SettingsStore};
+use fs_kernel_way::{Caller, CallerError};
+use fs_rpc::{PerConnection, Ports, READ_COMMAND, Run, Seat};
 
 use super::SettingsService;
 use super::door::Door;
@@ -153,7 +154,7 @@ struct Hub<S: ?Sized, I: ?Sized> {
 }
 
 /// A `Coded` as the RPC error a client reads back.
-pub(crate) fn err(c: &crate::Coded<fs_settings::SettingCode>) -> capnp::Error {
+pub(crate) fn err(c: &crate::Coded<fs_kernel_settings::SettingCode>) -> capnp::Error {
     to_problem(c).into_error()
 }
 

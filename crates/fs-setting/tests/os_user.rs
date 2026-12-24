@@ -2,8 +2,8 @@
 //! can be set by anyone). Its own test binary with ONE test: the environment is set before anything else runs, and no other thread
 //! reads it (`set_var` is unsafe for exactly that reason).
 
+use fs_kernel_settings::{InstanceStore, Stampd};
 use fs_setting::system_os_user;
-use fs_settings::{InstanceStore, Stampd};
 
 mod support;
 use support::{at, db_file, iri, key, open_instance, raw_str};

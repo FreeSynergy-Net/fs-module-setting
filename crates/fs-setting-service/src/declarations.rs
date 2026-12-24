@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use fs_kernel_registry::{Refused, Registry};
-use fs_settings::{Catalog, Coded, Owner, SettingCode, SettingKey, keys};
+use fs_kernel_settings::{Catalog, Coded, Owner, SettingCode, SettingKey, keys};
 
 use crate::declared::{Declared, Refusal, own_prefix};
 use crate::log::Log;

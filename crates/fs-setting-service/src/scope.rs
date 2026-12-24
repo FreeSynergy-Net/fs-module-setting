@@ -2,7 +2,7 @@
 //!
 //! Pattern: Specification ([`SettingScope::covers`]) as a Value Object - the text of the wire is parsed once, here.
 
-use fs_settings::SettingKey;
+use fs_kernel_settings::SettingKey;
 
 /// The longest key there is, so the longest scope.
 const MAX: usize = 96;

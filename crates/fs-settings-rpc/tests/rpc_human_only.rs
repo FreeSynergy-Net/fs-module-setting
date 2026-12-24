@@ -6,10 +6,10 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_rpc::Caller;
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, InstanceStore, LockChange, MemoryStore, Place, Raw, Scope, SettingKey, SettingsStore,
 };
+use fs_kernel_way::Caller;
 use fs_settings_rpc::{
     ActorOfConnection, FailClosed, OsUserIsPerson, RpcInstanceAdmin, SettingsService,
 };
@@ -50,7 +50,8 @@ fn every_reading_way_hides_the_key_from_a_bot_and_shows_it_to_a_person() {
 }
 
 /// One way to change a key, as the client offers it.
-type Way<'a> = dyn Fn(&SettingKey) -> Result<(), fs_settings::Coded<fs_settings::SettingCode>> + 'a;
+type Way<'a> = dyn Fn(&SettingKey) -> Result<(), fs_kernel_settings::Coded<fs_kernel_settings::SettingCode>>
+    + 'a;
 
 /// K3/K4: every writing way, in turn; the answer is the one of a key nobody declared and nothing changed.
 #[test]
@@ -141,13 +142,16 @@ fn the_default_is_fail_closed_and_a_missing_catalog_shows_a_bot_nothing() {
     });
     let general = manage(&server).profile(&Scope::General, Place::Profile, 0);
     assert!(general.values.is_empty());
-    assert_eq!(FailClosed.actor(&Caller::new("1000", None)), Actor::Bot);
+    assert_eq!(FailClosed.actor(&Caller::made_up("1000", None)), Actor::Bot);
     let own = OsUserIsPerson;
     let me = fs_rpc::own_user_id().expect("own id");
-    assert_eq!(own.actor(&Caller::new(me.as_str(), None)), Actor::Person);
+    assert_eq!(
+        own.actor(&Caller::made_up(me.as_str(), None)),
+        Actor::Person
+    );
     let other = format!("{me}0");
     for not_me in [other.as_str(), "in-process", "", "a/b", "x y"] {
-        let who = own.actor(&Caller::new(not_me, None));
+        let who = own.actor(&Caller::made_up(not_me, None));
         assert_eq!(who, Actor::Bot, "{not_me:?}");
     }
 }
@@ -174,7 +178,7 @@ fn the_actor_is_the_connections_never_the_claim_of_the_client() {
         });
         Faked {
             inner: svc.callers(),
-            callers: vec![Caller::new("4242", None), Caller::new("1001", None)],
+            callers: vec![Caller::made_up("4242", None), Caller::made_up("1001", None)],
             seen: 0,
         }
     });

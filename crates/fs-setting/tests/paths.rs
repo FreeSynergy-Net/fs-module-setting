@@ -2,8 +2,8 @@
 
 use std::path::PathBuf;
 
+use fs_kernel_settings::SettingCode;
 use fs_setting::{DbPlace, Env, Os, resolve_in};
-use fs_settings::SettingCode;
 
 mod support;
 use support::text_of;

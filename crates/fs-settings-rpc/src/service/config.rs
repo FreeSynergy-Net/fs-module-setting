@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
+use fs_kernel_settings::Catalog;
 use fs_kernel_types::{PersonRef, Utc};
-use fs_rpc::Caller;
-use fs_settings::Catalog;
+use fs_kernel_way::Caller;
 
 use super::door::{LockRightsOfSeat, NobodyLocks, OwnerIsAdmin};
 use crate::actor::{ActorOfConnection, FailClosed, OsUserIsPerson};
@@ -27,7 +27,7 @@ pub struct SettingsService<S: ?Sized, I: ?Sized> {
     /// `Some` only for `serve --instance` (admin calls); `None`: `admin` answers "not possible".
     pub instance: Option<Arc<I>>,
     /// The OS user of the caller for the log: the NAME the system has for `Caller` (display), the number (`Caller::id`) when it has none. One
-    /// form. The caller comes from the system per connection ([`fs_rpc::Caller`]), never from a field of the client.
+    /// form. The caller comes from the system per connection ([`fs_kernel_way::Caller`]), never from a field of the client.
     pub os_user: OsUserOf,
     /// The actor of every admin call: derived from `Caller::id` ONLY (default `urn:fs:os-user:<id>`); never the `by` of the client, not the
     /// name (display), not the environment. An AI seat would be its own caller later.
@@ -42,7 +42,7 @@ pub struct SettingsService<S: ?Sized, I: ?Sized> {
     /// The clock of the service (UTC ms); tests inject one.
     pub now: Arc<dyn Fn() -> Utc + Send + Sync>,
     /// Who acts on a connection, from the connection alone ([`ActorOfConnection`]). Default: [`FailClosed`], every connection is a bot, so a key
-    /// declared `human_only` is invisible and untouchable on it (every way goes through `fs_settings::Surface`, in `service/guard.rs`).
+    /// declared `human_only` is invisible and untouchable on it (every way goes through `fs_kernel_settings::Surface`, in `service/guard.rs`).
     pub actors: Arc<dyn ActorOfConnection>,
     /// What the keys are (their `human_only`): the module's `Surface` decides with it. Without it a bot sees no key at all.
     pub catalog: Catalog,
@@ -82,8 +82,7 @@ impl<S: ?Sized, I: ?Sized> SettingsService<S, I> {
             claimed_by: Some(Arc::new(crate::identity::log_claim)),
             now: Arc::new(system_now),
             persons: Arc::new(|c| Some(crate::identity::person_of(c))),
-            owner: fs_rpc::own_user_id()
-                .map(|id| crate::identity::person_of(&Caller::new(id, None))),
+            owner: fs_rpc::own_user_id().map(|id| crate::identity::person_of_id(&id)),
             rights: Arc::new(NobodyLocks),
         }
     }

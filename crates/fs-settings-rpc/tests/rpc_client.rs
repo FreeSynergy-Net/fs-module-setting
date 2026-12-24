@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;
 use std::time::Duration;
 
-use fs_settings::{Health, MemoryStore, Place, Raw, Scope, SettingsStore};
+use fs_kernel_settings::{Health, MemoryStore, Place, Raw, Scope, SettingsStore};
 use fs_settings_rpc::{RpcSettingsStore, SettingsService};
 use support::{Flaky, code, create, dir, ids, key, person, program, serve_on, text, times};
 

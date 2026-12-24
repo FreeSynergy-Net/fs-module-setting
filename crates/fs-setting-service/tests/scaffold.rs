@@ -12,7 +12,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
-use fs_settings::{CatalogPlace, OwnerKind};
+use fs_kernel_settings::{CatalogPlace, OwnerKind};
 
 /// The text of `catalog/settings.toml` of the `fs-settings` in the graph of this workspace.
 fn shipped() -> String {
@@ -27,7 +27,7 @@ fn shipped() -> String {
         .as_array()
         .unwrap()
         .iter()
-        .find(|p| p["name"] == "fs-settings")
+        .find(|p| p["name"] == "fs-kernel-settings")
         .and_then(|p| p["manifest_path"].as_str())
         .unwrap();
     let file = PathBuf::from(manifest).with_file_name(CatalogPlace::FILE);

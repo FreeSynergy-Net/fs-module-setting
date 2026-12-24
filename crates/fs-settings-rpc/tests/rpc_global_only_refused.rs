@@ -6,7 +6,7 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declaration, GroupId, Kind, MemoryStore, Place, ProgramRule, ProgramRules, Raw, Scope,
     SettingsStore, Value,
 };

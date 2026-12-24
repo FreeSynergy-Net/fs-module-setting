@@ -17,9 +17,9 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::object::Stamped;
 use fs_kernel_module::conformance::run_conformance;
+use fs_kernel_settings::{MemoryStore, Raw};
 use fs_kernel_types::Utc;
 use fs_rpc::Guarded;
-use fs_settings::{MemoryStore, Raw};
 use fs_settings_rpc::SettingsCore;
 use module_support::{
     AI, DENSITY, PINNED, SettingsFixture, WEEK, connect, core, invoke, lock_pinned, ports, rows,

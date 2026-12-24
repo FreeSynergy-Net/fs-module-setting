@@ -4,7 +4,7 @@
 //! Pattern: Adapter (system answer -> actor reference). The caller is NEVER read from a field of the client, an argument or the environment.
 
 use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
-use fs_rpc::Caller;
+use fs_kernel_way::Caller;
 
 /// The OS user of the log: the NAME the system has for the caller (display), the number (`Caller::id`) when it has none. One form.
 #[must_use]
@@ -17,10 +17,9 @@ pub fn os_user_of(caller: &Caller) -> Option<String> {
 #[must_use]
 pub(crate) fn os_user_of_module(caller: &fs_kernel_interfaces::module::Caller) -> Option<String> {
     match caller {
-        fs_kernel_interfaces::module::Caller::Connection {
-            system_id,
-            system_name,
-        } => Some(system_name.clone().unwrap_or_else(|| system_id.clone())),
+        fs_kernel_interfaces::module::Caller::Connection(measured) => {
+            Some(measured.name().unwrap_or_else(|| measured.id()).to_owned())
+        }
         _ => None,
     }
 }
@@ -35,18 +34,30 @@ pub use fs_rpc::id_usable;
 /// Never: the fallback is a fixed valid IRI.
 #[must_use]
 pub fn actor_of(caller: &Caller) -> Reference {
+    actor_of_id(caller.id())
+}
+
+/// [`actor_of`] for a system user id that is not a connection's (the owner of the process: `fs_rpc::own_user_id`): the same rule, one place.
+#[must_use]
+pub fn actor_of_id(id: &str) -> Reference {
     let unknown = || Reference::parse("urn:fs:os-user:unknown").expect("valid IRI");
-    if !id_usable(caller.id()) {
+    if !id_usable(id) {
         return unknown();
     }
-    Reference::parse(&format!("urn:fs:os-user:{}", caller.id())).unwrap_or_else(|_| unknown())
+    Reference::parse(&format!("urn:fs:os-user:{id}")).unwrap_or_else(|_| unknown())
 }
 
 /// The default person of a caller: the same IRI as [`actor_of`] (a single place; later the person anchor of the account).
 #[must_use]
 pub fn person_of(caller: &Caller) -> PersonRef {
+    person_of_id(caller.id())
+}
+
+/// [`person_of`] for a system user id that is not a connection's.
+#[must_use]
+pub fn person_of_id(id: &str) -> PersonRef {
     PersonRef {
-        id: actor_of(caller),
+        id: actor_of_id(id),
         art: PersonArt::Person,
         abzug: None,
     }

@@ -3,7 +3,7 @@
 
 mod support;
 
-use fs_settings::{InstanceStore, Raw};
+use fs_kernel_settings::{InstanceStore, Raw};
 use fs_settings_rpc::LIVELOCK_MAX;
 use support::{HIDDEN, admin, code, key, nobody, text, world};
 
@@ -11,7 +11,7 @@ use support::{HIDDEN, admin, code, key, nobody, text, world};
 #[test]
 fn a_cut_empty_page_for_the_same_pointer_ends_in_history_stuck() {
     let w = world(false);
-    for i in 0..fs_settings::MAX_LINES_READ + 4 {
+    for i in 0..fs_kernel_settings::MAX_LINES_READ + 4 {
         w.store
             .write_instance(&key(HIDDEN), Some(&Raw::Bool(i % 2 == 1)), &nobody())
             .unwrap();
@@ -58,7 +58,7 @@ fn a_cut_empty_page_for_the_same_pointer_ends_in_history_stuck() {
 /// The texts of the code exist in German and English (`store-broken{cause}`, the code of the module).
 #[test]
 fn the_stuck_code_has_its_text_in_both_languages() {
-    for texts in [fs_settings::TEXT_DE, fs_settings::TEXT_EN] {
+    for texts in [fs_kernel_settings::TEXT_DE, fs_kernel_settings::TEXT_EN] {
         assert!(texts.contains("setting-error-store-broken"));
     }
 }

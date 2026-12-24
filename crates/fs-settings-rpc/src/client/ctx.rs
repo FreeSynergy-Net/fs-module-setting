@@ -10,8 +10,8 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::time::Instant;
 
+use fs_kernel_settings::{SettingCode, keys};
 use fs_rpc::{Problem, connect};
-use fs_settings::{SettingCode, keys};
 
 use super::worker::{CallError, ClientTimes, Link, Pinned, Role};
 use crate::problem::meaning;
@@ -45,7 +45,7 @@ impl Ctx {
 
     async fn connect(&self) -> Result<Link, Coded<SettingCode>> {
         let attempt = async {
-            let connection = connect::<settings_hub::Client>(&self.socket)
+            let connection = connect::<settings_hub::Client>(&crate::reach_of(&self.socket))
                 .await
                 .map_err(|_| self.unreachable())?;
             let hub = connection.client.clone();

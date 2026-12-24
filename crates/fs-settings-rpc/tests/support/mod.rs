@@ -6,15 +6,20 @@ use std::sync::Arc;
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-use fs_rpc::{bind_socket, serve_callers};
-pub use fs_settings::{Coded, IndexFn};
-use fs_settings::{
+pub use fs_kernel_settings::{Coded, IndexFn};
+use fs_kernel_settings::{
     InstanceStore, MemoryStore, ProfileName, ProfileRef, ProfileSet, SettingCode, SettingKey,
     SettingsStore,
 };
+use fs_rpc::{Reach, serve_callers};
 use fs_settings_rpc::{ClientTimes, SettingsService};
 use tempfile::TempDir;
 use tokio::sync::oneshot;
+
+/// The place of a socket path on the edge way of this process (the test servers and the direct connects use it).
+pub fn reach(path: &Path) -> Reach {
+    Reach::named(fs_kernel_service_shell::edge_way(), &path.to_string_lossy())
+}
 
 pub type Service = SettingsService<dyn SettingsStore, MemoryStore>;
 
@@ -37,8 +42,8 @@ pub fn key(text: &str) -> SettingKey {
     SettingKey::parse(text).unwrap()
 }
 
-pub fn program(name: &str) -> fs_settings::ProgramName {
-    fs_settings::ProgramName::new(name).unwrap()
+pub fn program(name: &str) -> fs_kernel_settings::ProgramName {
+    fs_kernel_settings::ProgramName::new(name).unwrap()
 }
 
 pub fn code(e: &Coded<SettingCode>) -> &'static str {
@@ -96,7 +101,7 @@ pub fn serve_per<P: fs_rpc::PerConnection>(
             .unwrap();
         let local = tokio::task::LocalSet::new();
         local.block_on(&rt, async move {
-            let bound = bind_socket(&path).await.unwrap();
+            let bound = reach(&path).listen().await.unwrap();
             let per = make();
             ready.send(()).unwrap();
             serve_callers(bound, per, async move {
@@ -118,12 +123,12 @@ pub fn serve_per<P: fs_rpc::PerConnection>(
 /// users would tell. The service is built for them exactly as for the real ones.
 pub struct Faked<P> {
     pub inner: P,
-    pub callers: Vec<fs_rpc::Caller>,
+    pub callers: Vec<fs_kernel_way::Caller>,
     pub seen: usize,
 }
 
 impl<P: fs_rpc::PerConnection> fs_rpc::PerConnection for Faked<P> {
-    fn bootstrap(&mut self, _real: &fs_rpc::Caller) -> capnp::capability::Client {
+    fn bootstrap(&mut self, _real: &fs_kernel_way::Caller) -> capnp::capability::Client {
         let who = self.callers[self.seen.min(self.callers.len() - 1)].clone();
         self.seen += 1;
         self.inner.bootstrap(&who)

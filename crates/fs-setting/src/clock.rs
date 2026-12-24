@@ -61,7 +61,7 @@ pub fn user_of(uid: u32, passwd: Option<&str>) -> (String, Option<String>) {
 
 /// The user of this process as the system says: `(id, name)`. Unix: the effective user id (`geteuid`, the semantics of `SO_PEERCRED`)
 /// and its name from `/etc/passwd` ([`user_of`]). Windows: the SID of the process token and the account name (see below). This is for
-/// commands WITHOUT a connection; a service takes the user of each connection from `fs_rpc::Caller`.
+/// commands WITHOUT a connection; a service takes the user of each connection from `fs_kernel_way::Caller`.
 #[cfg(unix)]
 #[allow(clippy::unnecessary_wraps)] // the same signature as the Windows one, which can fail
 pub(crate) fn process_user() -> Option<(String, Option<String>)> {

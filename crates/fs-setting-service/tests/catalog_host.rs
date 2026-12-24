@@ -5,10 +5,12 @@
 //! host uses too. The host's REGISTRY reader (`fs_starter_host::registry::parse`) is stricter and lives in the host, which
 //! depends on crates of this repository: what it demands is therefore said again here, until it moves into the contract.
 
-use fs_kernel_module::{Access, CommandKind, declaration, read_commands};
+use fs_kernel_module::{Access, CommandKind, ModuleCatalog, declaration};
 use serde_json::Value;
 
 const SHIPPED: &str = include_str!("../../../catalog/commands.json");
+const EN: &str = include_str!("../../../texts/en.mf2");
+const DE: &str = include_str!("../../../texts/de.mf2");
 const FORMS: &str = include_str!("../../../catalog/forms.json");
 /// The words of a field type the host reads (`fs_starter_host::sources::declared`); any other word refuses the module.
 const FIELD_WORDS: [&str; 11] = [
@@ -35,7 +37,9 @@ fn text<'a>(at: &'a Value, path: &str) -> &'a str {
 /// What a command may do is a statement about security: it changes only on purpose.
 #[test]
 fn every_command_says_what_it_does_to_the_data() {
-    let commands = read_commands(SHIPPED, |_| CommandKind::Record).unwrap();
+    let commands = ModuleCatalog::parse(SHIPPED)
+        .map(|catalog| catalog.declared_commands(|_| CommandKind::Record))
+        .unwrap();
     declaration(&commands).unwrap();
     // The door refuses every bot and run; the declaration says the same, so no listing offers these to a bot.
     assert!(commands.iter().all(|c| c.human_only));
@@ -67,8 +71,20 @@ fn the_registry_of_the_host_finds_everything_it_demands() {
     for command in file["commands"].as_array().unwrap() {
         let key = text(command, "/capability");
         assert!(fs_kernel_interfaces::capabilities::is_known(key), "{key}");
-        for path in ["/help/topic", "/help/text/en", "/help/text/de"] {
+        // The help is a topic and the NAME of a text; the words stand in `texts/en.mf2` and `texts/de.mf2`, one line each.
+        for path in ["/help/topic", "/help/text", "/label"] {
             text(command, path);
+        }
+        for words in [EN, DE] {
+            for path in ["/help/text", "/label"] {
+                let name = text(command, path);
+                assert!(
+                    words
+                        .lines()
+                        .any(|line| line.starts_with(&format!("{name} = "))),
+                    "no text {name}"
+                );
+            }
         }
     }
 }

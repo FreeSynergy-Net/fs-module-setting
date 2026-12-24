@@ -2,7 +2,7 @@
 #![allow(dead_code)]
 
 use super::{Coded, IndexFn};
-use fs_settings::{
+use fs_kernel_settings::{
     Health, Instance, InstanceStore, MemoryStore, Place, ProfileSet, Raw, Scope, SettingCode,
     SettingKey, SettingsStore, Snapshot, Stamp,
 };
@@ -31,10 +31,10 @@ impl SettingsStore for Degraded {
     fn health(&self) -> Health {
         Health::Defaults(degraded_codes())
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.inner.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -99,10 +99,10 @@ impl SettingsStore for Combined {
     fn health(&self) -> Health {
         self.person.health()
     }
-    fn program_rules(&self) -> fs_settings::ProgramRules {
+    fn program_rules(&self) -> fs_kernel_settings::ProgramRules {
         self.person.program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.person.known_rules()
     }
     fn instance(&self) -> Instance {
@@ -140,15 +140,15 @@ impl InstanceStore for Combined {
         &self,
         k: &SettingKey,
         r: Option<&Raw>,
-        who: &fs_settings::Stampd,
+        who: &fs_kernel_settings::Stampd,
     ) -> Result<bool, Coded<SettingCode>> {
         self.admin.write_instance(k, r, who)
     }
     fn write_lock(
         &self,
         k: &SettingKey,
-        c: &fs_settings::LockChange,
-        who: &fs_settings::Stampd,
+        c: &fs_kernel_settings::LockChange,
+        who: &fs_kernel_settings::Stampd,
     ) -> Result<bool, Coded<SettingCode>> {
         self.admin.write_lock(k, c, who)
     }
@@ -156,7 +156,7 @@ impl InstanceStore for Combined {
         &self,
         after: Option<fs_kernel_types::ObjectId>,
         size: u32,
-    ) -> Vec<fs_settings::InstanceLogEntry> {
+    ) -> Vec<fs_kernel_settings::InstanceLogEntry> {
         self.admin.instance_log(after, size)
     }
 }

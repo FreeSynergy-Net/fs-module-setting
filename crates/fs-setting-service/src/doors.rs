@@ -6,8 +6,9 @@
 use std::rc::Rc;
 
 use capnp::capability::Client;
+use fs_kernel_way::{Caller, CallerError};
 use fs_rpc::handled::Handled;
-use fs_rpc::{Caller, CallerError, Guarded, Made, PerConnection, id_usable, with_form_source};
+use fs_rpc::{Guarded, Made, PerConnection, id_usable, with_form_source};
 use fs_setting::DbSettingsStore;
 use fs_settings_rpc::SettingsCallers;
 

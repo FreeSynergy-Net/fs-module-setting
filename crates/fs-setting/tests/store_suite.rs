@@ -5,15 +5,15 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, RwLock};
 
+use fs_kernel_settings::suite::{StoreFixture, StoreSuite};
+use fs_kernel_settings::{
+    Health, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet, ProgramRules,
+    Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
+};
 use fs_kernel_types::ObjectId;
 use fs_kernel_types::coded::Coded;
 use fs_kernel_types_conformance::{Need, Options, RuleId, run};
 use fs_setting::DbSettingsStore;
-use fs_settings::suite::{StoreFixture, StoreSuite};
-use fs_settings::{
-    Health, Instance, InstanceLogEntry, InstanceStore, LockChange, Place, ProfileSet, ProgramRules,
-    Raw, Scope, SettingCode, SettingKey, SettingsStore, Snapshot, Stamp, Stampd,
-};
 
 mod support;
 use support::{db_file, open_instance};
@@ -43,7 +43,7 @@ impl SettingsStore for Reopening {
     fn program_rules(&self) -> ProgramRules {
         self.inner.read().unwrap().program_rules()
     }
-    fn known_rules(&self) -> fs_settings::KnownRules {
+    fn known_rules(&self) -> fs_kernel_settings::KnownRules {
         self.inner.read().unwrap().known_rules()
     }
     fn profile(&self, scope: &Scope, place: Place, profile: u64) -> Snapshot {
@@ -70,7 +70,7 @@ impl SettingsStore for Reopening {
     }
     fn update_index(
         &self,
-        f: &mut fs_settings::IndexFn<'_>,
+        f: &mut fs_kernel_settings::IndexFn<'_>,
     ) -> Result<ProfileSet<u64>, Coded<SettingCode>> {
         self.inner.read().unwrap().update_index(f)
     }

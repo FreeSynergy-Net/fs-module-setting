@@ -10,12 +10,12 @@ use std::time::{Duration, Instant};
 use fs_kernel_interfaces::formsource_capnp::form_source;
 use fs_kernel_interfaces::owner::{LocalOwner, OwnerProblem};
 use fs_kernel_service_shell::{Words, serve};
+use fs_kernel_settings::{
+    Catalog, Declaration, GroupId, Kind, Owner, OwnerKind, SettingCode, SettingKey, Value,
+};
 use fs_kernel_types::coded::Param;
 use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 use fs_setting_service::{Declarations, Declared, Layer, Log, Refusal, SettingModule};
-use fs_settings::{
-    Catalog, Declaration, GroupId, Kind, Owner, OwnerKind, SettingCode, SettingKey, Value,
-};
 use fs_settings_rpc::{ClientTimes, RpcInstanceAdmin, RpcSettingsStore};
 
 pub const THEME: &str = "program.settings.theme";
@@ -127,7 +127,7 @@ pub fn served(layer: Layer, owner: Option<PersonRef>, asks: impl FnOnce(&Path)) 
         thread::sleep(Duration::from_millis(20));
     }
     asks(&socket);
-    local(fs_rpc::stop_server(&socket)).expect("stop");
+    local(fs_rpc::stop_server(&reach(&socket))).expect("stop");
     assert_eq!(service.join().unwrap(), format!("{:?}", ExitCode::SUCCESS));
     std::mem::take(&mut *lines.lock().unwrap())
 }
@@ -147,6 +147,11 @@ fn times() -> ClientTimes {
     }
 }
 
+/// The place of a socket path on the edge way of this process.
+pub fn reach(path: &Path) -> fs_rpc::Reach {
+    fs_rpc::Reach::named(fs_kernel_service_shell::edge_way(), &path.to_string_lossy())
+}
+
 pub fn store(socket: &Path) -> RpcSettingsStore {
     RpcSettingsStore::manage(socket, times())
 }
@@ -157,7 +162,7 @@ pub fn admin(socket: &Path) -> RpcInstanceAdmin {
 
 pub fn form(socket: &Path, f: impl AsyncFnOnce(form_source::Client)) {
     local(async {
-        let connection = fs_rpc::connect::<form_source::Client>(socket)
+        let connection = fs_rpc::connect::<form_source::Client>(&reach(socket))
             .await
             .unwrap();
         f(connection.client).await;
@@ -165,9 +170,9 @@ pub fn form(socket: &Path, f: impl AsyncFnOnce(form_source::Client)) {
 }
 
 /// The `cause` a code carries.
-pub fn cause(code: &fs_settings::Coded<SettingCode>) -> Option<String> {
+pub fn cause(code: &fs_kernel_settings::Coded<SettingCode>) -> Option<String> {
     code.params().find_map(|(k, v)| match v {
-        Param::Text(t) if k == fs_settings::keys::CAUSE => Some(t.clone()),
+        Param::Text(t) if k == fs_kernel_settings::keys::CAUSE => Some(t.clone()),
         _ => None,
     })
 }

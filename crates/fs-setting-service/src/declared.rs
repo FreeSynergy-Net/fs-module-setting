@@ -3,7 +3,7 @@
 //! Pattern: Strategy in a Registry (the trait) and Specification (`own_prefix`: "this key belongs to this owner").
 
 use fs_kernel_registry::Keyed;
-use fs_settings::{Catalog, Coded, Owner, SettingCode};
+use fs_kernel_settings::{Catalog, Coded, Owner, SettingCode};
 
 /// Why declarations were refused: a code of `fs-settings` with its parameters, never a sentence.
 pub type Refusal = Coded<SettingCode>;

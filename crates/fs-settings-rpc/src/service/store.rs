@@ -6,10 +6,10 @@ use crate::Coded;
 use std::rc::Rc;
 
 use fs_kernel_interfaces::common_capnp::subscription;
-use fs_rpc::{READ_COMMAND, WATCH_COMMAND};
-use fs_settings::{
+use fs_kernel_settings::{
     InstanceStore, ProfileCode, ProfileSet, SettingCode, SettingKey, SettingsStore, Snapshot,
 };
+use fs_rpc::{READ_COMMAND, WATCH_COMMAND};
 
 use super::access::Access;
 use super::listeners::Subscription;
@@ -67,7 +67,7 @@ where
         let health = blocking(move || port.health()).await?;
         let mut out = results.get().init_health();
         match health {
-            fs_settings::Health::Defaults(list) => {
+            fs_kernel_settings::Health::Defaults(list) => {
                 let list = self.shared.guard.problems(self.door.view(), list);
                 write_problems(
                     out.init_defaults(u32::try_from(list.len()).unwrap_or(0)),
@@ -240,7 +240,7 @@ where
 impl<F: Fn(u64) + 'static> subscription::Server for Subscription<F> {}
 
 /// Compare-and-set of the index in ONE port transaction: `index-changed` when the stored index is not `expected`; a step that is no
-/// legal successor (`fs_settings::index_step_ok`) is `profile{cause=id-invalid}`. Returns the new index and the new stamp.
+/// legal successor (`fs_kernel_settings::index_step_ok`) is `profile{cause=id-invalid}`. Returns the new index and the new stamp.
 fn replace<S: SettingsStore + ?Sized>(
     port: &S,
     expected: &ProfileSet<u64>,
@@ -253,7 +253,7 @@ fn replace<S: SettingsStore + ?Sized>(
             refused = Some(Coded::new(SettingCode::IndexChanged));
             return Err(placeholder(""));
         }
-        if let Err(c) = fs_settings::index_step_ok(cur, wanted) {
+        if let Err(c) = fs_kernel_settings::index_step_ok(cur, wanted) {
             refused = Some(c);
             return Err(placeholder(""));
         }

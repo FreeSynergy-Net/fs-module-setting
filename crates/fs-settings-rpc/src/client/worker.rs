@@ -13,8 +13,8 @@ use std::sync::mpsc;
 use std::thread::JoinHandle;
 use std::time::Duration;
 
+use fs_kernel_settings::SettingCode;
 use fs_rpc::Connection;
-use fs_settings::SettingCode;
 use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
 
 use super::ctx::{Ctx, unreachable_at};

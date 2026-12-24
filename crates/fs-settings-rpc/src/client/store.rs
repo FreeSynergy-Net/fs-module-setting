@@ -5,7 +5,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use fs_settings::ProgramName;
+use fs_kernel_settings::ProgramName;
 
 use super::cache::Cache;
 use super::worker::{ClientTimes, Role, Worker};
@@ -14,7 +14,7 @@ use super::worker::{ClientTimes, Role, Worker};
 /// blocking wait: never call it from inside a tokio runtime (a debug build panics: "never from a runtime thread").
 ///
 /// Equal stamps mean nothing to read again: the cache holds what was read at one stamp; a changed stamp (seen by
-/// [`stamp`](fs_settings::SettingsStore::stamp) or by this client's own write) drops it.
+/// [`stamp`](fs_kernel_settings::SettingsStore::stamp) or by this client's own write) drops it.
 pub struct RpcSettingsStore {
     pub(crate) worker: Worker,
     pub(crate) socket: PathBuf,

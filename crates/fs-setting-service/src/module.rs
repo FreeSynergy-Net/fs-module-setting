@@ -7,11 +7,12 @@ use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use fs_kernel_settings::{Catalog, Health, SettingsStore};
 use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_way::Caller;
 use fs_rpc::handled::Handled;
-use fs_rpc::{Caller, Guarded, Ports, Start, prepare_data_dir};
+use fs_rpc::{Guarded, Ports, Start};
 use fs_setting::{DbPlace, DbSettingsStore, NoInstance, system_clock, system_os_user};
-use fs_settings::{Catalog, Health, SettingsStore};
 use fs_settings_rpc::{SettingsService, claim_line, current_os_user, refused_line};
 
 use crate::declarations::Declarations;
@@ -63,7 +64,8 @@ impl SettingModule {
     /// # Errors
     /// The data folder cannot be prepared, or the database cannot be started at all.
     pub async fn build(&self, start: &Start) -> io::Result<SettingService> {
-        let data = prepare_data_dir(start.data())?;
+        // The start hands over the folder already private (this user only): nothing to prepare here.
+        let data = start.data().path().to_path_buf();
         let owner = start.owner().cloned();
         let (module, opening) = (self.clone(), owner.clone());
         let opened = tokio::task::spawn_blocking(move || module.open(data, opening.as_ref()))

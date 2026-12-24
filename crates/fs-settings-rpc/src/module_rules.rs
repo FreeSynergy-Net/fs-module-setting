@@ -11,7 +11,7 @@ use fs_kernel_interfaces::module::{
     Allowed, Ask, Context, Denied, HiddenReason, Initiator, RightsRules,
 };
 use fs_kernel_interfaces::object::refuse_profile_write;
-use fs_settings::Catalog;
+use fs_kernel_settings::Catalog;
 
 /// The reason code of a refusal by these rules (a code, never a sentence).
 pub const HUMAN_ONLY: &str = "human-only";

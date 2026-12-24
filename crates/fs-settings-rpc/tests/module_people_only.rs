@@ -5,8 +5,8 @@
 mod module_support;
 
 use fs_kernel_interfaces::module::ModuleRead;
+use fs_kernel_settings::{MemoryStore, Raw};
 use fs_rpc::Guarded;
-use fs_settings::{MemoryStore, Raw};
 use module_support::{WEEK, connect, core, invoke, ports, run, stored};
 
 /// The people-only case of EVERY command declared `human_only` (the kit's rows HR0-HR6 are about taking a change back and

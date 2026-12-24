@@ -6,13 +6,14 @@
 mod served;
 
 use capnp::capability::FromClientHook;
-use fs_kernel_types::{BasicValue, Reference, Utc};
-use fs_rpc::{Caller, OsUserIsPerson, PerConnection, Start};
-use fs_setting_service::Layer;
-use fs_settings::{
+use fs_kernel_settings::{
     Coded, InstanceStore, LockChange, Place, ProfileSet, Raw, Scope, SettingCode, SettingsStore,
     Stampd,
 };
+use fs_kernel_types::{BasicValue, Reference, Utc};
+use fs_kernel_way::Caller;
+use fs_rpc::{OsUserIsPerson, PerConnection, Start};
+use fs_setting_service::Layer;
 use fs_settings_rpc::{OWNER_UNKNOWN, RpcInstanceAdmin, RpcSettingsStore, settings_capnp};
 use served::{THEME, admin, cause, form, key, local, module, served, store};
 
@@ -116,14 +117,17 @@ fn the_form_source_reads_and_refuses_every_other_way_to_change() {
 #[test]
 fn a_connection_that_is_not_the_person_gets_nothing() {
     let dir = tempfile::tempdir().unwrap();
-    let start = Start::new(dir.path().join("data"), OsUserIsPerson);
+    let start = Start::new(
+        fs_rpc::PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+        OsUserIsPerson,
+    );
     local(async {
         let mut doors = module(Layer::PERSON, fs_setting_service::Log::stderr())
             .build(&start)
             .await
             .unwrap();
         let hub: settings_capnp::settings_hub::Client =
-            FromClientHook::new(doors.bootstrap(&Caller::new("4294967000", None)).hook);
+            FromClientHook::new(doors.bootstrap(&Caller::made_up("4294967000", None)).hook);
         let opened = hub.manage_request().send().promise.await.unwrap();
         let store = opened.get().unwrap().get_store().unwrap();
         assert!(store.stamp_request().send().promise.await.is_err());

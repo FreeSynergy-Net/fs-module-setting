@@ -5,9 +5,9 @@
 //! Pattern: Adapter (code <-> wire problem), one mapping for both directions.
 
 use crate::Coded;
+use fs_kernel_settings::SettingCode;
 use fs_kernel_types::coded::{ErrorCode, Param, message_key};
 use fs_rpc::Problem;
-use fs_settings::SettingCode;
 
 /// The code of a connection whose caller the system could not name with a usable id: every call of such a connection answers it
 /// (a client sees `store-broken{cause=caller-unknown}`).
@@ -48,7 +48,7 @@ pub(crate) fn history_cut() -> capnp::Error {
 /// `store-broken{cause}` for a cause this crate names itself.
 #[must_use]
 pub(crate) fn broken_with(cause: &str) -> Coded<SettingCode> {
-    Coded::new(SettingCode::StoreBroken).with_text(fs_settings::keys::CAUSE, cause)
+    Coded::new(SettingCode::StoreBroken).with_text(fs_kernel_settings::keys::CAUSE, cause)
 }
 
 /// The parameter keys whose values are numbers.
@@ -111,7 +111,7 @@ pub(crate) fn meaning(p: &Problem) -> Coded<SettingCode> {
         if let Some(cause) = named {
             broken_with(cause)
         } else if p.is_unsupported() {
-            Coded::new(SettingCode::ReadOnly).with_text(fs_settings::keys::WHICH, "instance")
+            Coded::new(SettingCode::ReadOnly).with_text(fs_kernel_settings::keys::WHICH, "instance")
         } else {
             crate::wire::broken("problem-type")
         }

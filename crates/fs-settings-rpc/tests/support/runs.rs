@@ -11,7 +11,8 @@ use fs_kernel_interfaces::object::{
 };
 use fs_kernel_types::CheckedName;
 use fs_kernel_types::contract_name::CommandKey;
-use fs_rpc::{Caller, Ports, Run};
+use fs_kernel_way::Caller;
+use fs_rpc::{Ports, Run};
 use fs_settings_rpc::person_of;
 
 /// The profile `run` lists exactly these commands.
@@ -50,7 +51,10 @@ pub fn started(owner: &Caller) -> Rc<Run> {
 
 /// Every connection of `inner` is a seat of a run of the caller.
 pub struct InRun(
-    pub fs_settings_rpc::SettingsCallers<dyn fs_settings::SettingsStore, fs_settings::MemoryStore>,
+    pub  fs_settings_rpc::SettingsCallers<
+        dyn fs_kernel_settings::SettingsStore,
+        fs_kernel_settings::MemoryStore,
+    >,
 );
 
 impl fs_rpc::PerConnection for InRun {

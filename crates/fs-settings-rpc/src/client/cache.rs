@@ -3,7 +3,7 @@
 use crate::Coded;
 use std::collections::HashMap;
 
-use fs_settings::{Instance, ProfileSet, ProgramRules, Scope, SettingCode, Snapshot, Stamp};
+use fs_kernel_settings::{Instance, ProfileSet, ProgramRules, Scope, SettingCode, Snapshot, Stamp};
 
 /// Where the service stands, as far as this client saw.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]

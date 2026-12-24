@@ -4,7 +4,7 @@
 //! Pattern: Protection Proxy (the part of it that knows the rules) - the answer is `ProgramRules`'; this only asks it. The contract
 //! `settings` has no method that carries the rules to a client, so they are held HERE: a client that knows none gains nothing.
 
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Coded, ProgramRule, ProgramRules, Raw, Scope, SettingCode, SettingKey, Snapshot, keys,
 };
 

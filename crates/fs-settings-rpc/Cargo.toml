@@ -10,22 +10,24 @@ publish = ["freesynergy"]
 
 [features]
 # The suite `store` of fs-settings over RPC (tests only; never in the normal graph).
-conformance = ["fs-settings/conformance"]
+conformance = ["fs-kernel-settings/conformance"]
 # Test equipment (never default, never in a product build): `ensure_service_in`, the start of a service from a folder of the test.
 test-support = []
 
 [dependencies]
-fs-rpc = { version = "0.14.4", registry = "freesynergy" }
+fs-rpc = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-way = { version = "0.15.1", registry = "freesynergy" }
+fs-kernel-service-shell = { version = "0.16.2", registry = "freesynergy" }
 # Versions from the registry `freesynergy`, taken by a range.
 # The new shape of fs-settings (`SettingsStore::program_rules`, write rules, program rules).
-fs-settings = { version = "0.16.1", registry = "freesynergy" }
+fs-kernel-settings = { version = "0.19.0", registry = "freesynergy" }
 fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
 # the answer of the write rules (`Ruling`, `Why`): the module passes it on as it is.
 fs-kernel-decision = { version = "0.8.6", registry = "freesynergy" }
 # `settings_capnp` (contract settings 0.2) and `common_capnp` come from fs-interfaces; no schema copy in this crate.
-fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.9.0", registry = "freesynergy" }
 # `read_commands` + `declaration`: the module makes its declaration from its data file (`data/commands.json`).
-fs-kernel-module = { version = "0.8.6", registry = "freesynergy" }
+fs-kernel-module = { version = "0.9.0", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
 tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time"] }
@@ -35,6 +37,7 @@ futures = "0.3"
 rustix = { version = "1", features = ["process"] }
 
 [dev-dependencies]
+fs-kernel-way = { version = "0.15.1", registry = "freesynergy", features = ["fake"] }
 # The tests use the seam of their own crate.
 fs-settings-rpc = { path = ".", features = ["test-support"] }
 # The frame of the suites (repo fs-types).
@@ -42,5 +45,5 @@ fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time", "rt-multi-thread"] }
 # The sample persons for tests/module_core.rs, and the suite of `module_v1` (a test feature: no product build enables it).
-fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy", features = ["fake"] }
-fs-kernel-module = { version = "0.8.6", registry = "freesynergy", features = ["conformance"] }
+fs-kernel-interfaces = { version = "0.9.0", registry = "freesynergy", features = ["fake"] }
+fs-kernel-module = { version = "0.9.0", registry = "freesynergy", features = ["conformance"] }

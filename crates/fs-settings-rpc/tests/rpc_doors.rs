@@ -12,11 +12,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use doors_senders::{SENDERS, serve_sender};
-use fs_rpc::Caller;
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, Coded, Health, InstanceStore, LockChange, MemoryStore, Place, Raw, Scope, SettingCode,
     SettingsStore,
 };
+use fs_kernel_way::Caller;
 use fs_settings_rpc::{OWNER_UNKNOWN, RpcInstanceAdmin, RpcSettingsStore, SettingsService};
 use support::{
     Counted, HIDDEN, Noisy, OPEN, Service, code, create, dir, key, keys_and_lines, keys_of,

@@ -8,7 +8,7 @@ use std::fs;
 use std::os::unix::fs::symlink;
 
 use common::{code, file, install, mode, packages, program, source};
-use fs_settings::{CatalogPlace, SettingCode};
+use fs_kernel_settings::{CatalogPlace, SettingCode};
 
 #[test]
 fn only_a_regular_file_is_read() {

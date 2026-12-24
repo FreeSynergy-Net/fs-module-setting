@@ -6,8 +6,8 @@
 
 use std::path::{Path, PathBuf};
 
-use fs_settings::{ChoiceSource, OwnerKind, ProgramName, ShellSettings};
-use fs_trusted_path::SystemPlaces;
+use fs_kernel_settings::{ChoiceSource, OwnerKind, ProgramName, ShellSettings};
+use fs_kernel_trusted_path::SystemPlaces;
 
 /// How the names of one source are listed.
 type Listed = fn(&Installed<'_>) -> Vec<String>;

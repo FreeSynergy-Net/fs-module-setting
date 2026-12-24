@@ -9,8 +9,8 @@ use std::sync::Arc;
 use fs_kernel_interfaces::module::{HiddenField, HiddenReason, Value};
 use fs_kernel_interfaces::object::Keyed;
 use fs_kernel_interfaces::object::Node;
+use fs_kernel_settings::ProfileRecords;
 use fs_setting::DbProfileRecords;
-use fs_settings::ProfileRecords;
 
 mod support;
 use support::{db_file, open, open_instance};

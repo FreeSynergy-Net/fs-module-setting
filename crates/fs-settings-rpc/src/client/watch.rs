@@ -8,7 +8,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use fs_settings::{SettingCode, Stamp};
+use fs_kernel_settings::{SettingCode, Stamp};
 
 use super::RpcSettingsStore;
 use super::worker::{CallError, Handle};

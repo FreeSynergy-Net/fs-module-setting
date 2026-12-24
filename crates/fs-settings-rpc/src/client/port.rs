@@ -8,7 +8,7 @@ use crate::IndexFn;
 use std::collections::BTreeMap;
 use std::sync::PoisonError;
 
-use fs_settings::{
+use fs_kernel_settings::{
     Health, Instance, KnownRules, Place, ProfileSet, ProgramRules, Raw, Scope, SettingCode,
     SettingKey, SettingsStore, Snapshot, Stamp,
 };

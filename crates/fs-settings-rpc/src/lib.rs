@@ -1,7 +1,7 @@
 //! FreeSynergy settings over RPC (ADR 0100; PLAN-speicher-schnittstelle): ONE process owns the settings database, every program
 //! reaches it through the contract `settings`. This crate holds both ends and what starts the service:
 //!
-//! - [`RpcSettingsStore`]: the port `fs_settings::SettingsStore` over the contract (client; cache per stamp; starts without a
+//! - [`RpcSettingsStore`]: the port `fs_kernel_settings::SettingsStore` over the contract (client; cache per stamp; starts without a
 //!   service as `store-unreachable`; `update_index` is compare-and-set, at most 3 rounds, then `store-busy`),
 //! - [`RpcInstanceAdmin`]: the port `InstanceStore` for the administrator's commands,
 //! - [`SettingsService`]: the contract over ANY port (server skeleton; the program fs-settings plugs in its database store),
@@ -23,7 +23,7 @@
 //! re-exported here; this crate keeps no copy of the schema.
 //!
 //! Writing: every write port asks the SEAT of the connection ([`fs_rpc::Ports::seat`]) at the door (`service/door.rs`): no bot and no
-//! run writes, only the owner writes values and profiles, the instance layer goes through `fs_settings::Admin` with its lock right.
+//! run writes, only the owner writes values and profiles, the instance layer goes through `fs_kernel_settings::Admin` with its lock right.
 //!
 //! Pattern: Adapter (both directions) + Proxy (client cache) + Facade (service); Template Method (steps) - `SettingsCore`; Strategy - `SettingsRules`.
 //! Written with Claude (Anthropic) as the coding assistant.
@@ -44,9 +44,19 @@ mod service;
 pub use fs_kernel_interfaces::settings_capnp;
 
 mod wire;
+
+/// The place of a socket path given by a caller of the client API, on the way of this process (the edge way): one place that turns a
+/// path into a [`fs_rpc::Reach`].
+pub(crate) fn reach_of(socket: &std::path::Path) -> fs_rpc::Reach {
+    fs_rpc::Reach::named(
+        fs_kernel_service_shell::edge_way(),
+        &socket.to_string_lossy(),
+    )
+}
+
 mod wire_log;
 
-pub(crate) use fs_settings::{Coded, IndexFn};
+pub(crate) use fs_kernel_settings::{Coded, IndexFn};
 
 pub use actor::{Actor, ActorOfConnection, FailClosed, OsUserIsPerson};
 pub use caller::current_os_user;
@@ -58,10 +68,10 @@ pub use client::{
 #[cfg(feature = "test-support")]
 pub use ensure::ensure_service_in;
 pub use ensure::{SERVICE_PROGRAM, ensure_service, ensure_service_with, find_service_program};
-pub use identity::person_of;
 pub use identity::{
     actor_of, claim_line, id_usable, log_claim, log_refused, os_user_of, refused_line,
 };
+pub use identity::{person_of, person_of_id};
 pub use module_core::{LEVEL as MODULE_LEVEL, RESET, SET, SettingsCore};
 pub use module_rows::FORM;
 pub use module_rules::{HUMAN_ONLY, SettingsRules};

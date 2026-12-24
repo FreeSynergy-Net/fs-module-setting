@@ -16,7 +16,10 @@ fn the_maker_builds_and_drops_the_module_in_async() {
         .unwrap();
     tokio::task::LocalSet::new().block_on(&rt, async {
         let made = maker
-            .make(Start::new(dir.path().join("data"), OsUserIsPerson))
+            .make(Start::new(
+                fs_rpc::PrivateDataDir::prepare(&dir.path().join("data")).unwrap(),
+                OsUserIsPerson,
+            ))
             .await
             .unwrap();
         assert!(made.redeemable().is_none());
