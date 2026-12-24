@@ -132,3 +132,31 @@ fn a_connection_that_is_not_the_person_gets_nothing() {
         assert!(store.clear_request().send().promise.await.is_err());
     });
 }
+
+/// The empty settings window of 24.12.2026: while "me" is not set up the window listed NOTHING, because the program started with the
+/// start that waits for its owner (the empty door `not-set-up-yet`). A module whose owner is optional lists every key it knows.
+#[test]
+fn without_me_every_declared_key_is_listed_read_only() {
+    served(Layer::PERSON, None, |socket| {
+        form(socket, async |source| {
+            let rows = served::page(&source, "rows@1.0.0", "").await.unwrap();
+            let ids: Vec<&str> = rows.iter().map(|r| r.0.as_str()).collect();
+            assert_eq!(
+                ids,
+                [served::MODE, served::LOOK, served::THEME, served::TASKS]
+            );
+        });
+    });
+}
+
+/// The program must not come back to the start that answers every read with `not-set-up-yet`: the one place that chooses the start is
+/// `main.rs`, and it is pinned here by its words (the process itself needs the installed system).
+#[test]
+fn the_program_starts_with_the_start_that_reads_without_an_owner() {
+    let main = include_str!("../src/main.rs");
+    assert!(main.contains("serve("), "main starts through `serve`");
+    assert!(
+        !main.contains("serve_late(") && !main.contains("serve_late}"),
+        "`serve_late` answers every read with `not-set-up-yet`"
+    );
+}

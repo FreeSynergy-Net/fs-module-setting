@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Fixed (AI-written, Claude Sonnet 5.5, c4; the empty settings window of 24.12.2026): the program lists every key it knows even while the person "me" is not set up. Before, `main.rs` started with the start that waits for its owner (`serve_late`), whose empty door answered EVERY read with `not-set-up-yet`: the window of the settings program showed an empty table with no reason, although the module declares its owner as optional. Now it starts with `serve` (read only without an owner, every change refused with `owner-unknown`, as its own rows already required): with the installed set the nine framework keys (`fs.shell.*`, `fs.look.*`) are listed with their defaults. The owner is read at every start of the service, so "me" is taken up at the next start. Rows `without_me_every_declared_key_is_listed_read_only` and `the_program_starts_with_the_start_that_reads_without_an_owner`.
+
 ## 0.12.0
 
 - Changed (BREAKING: requires fs-settings 0.16, which shows in the public API: `actor::Actor` is `fs_settings::Actor`, `RpcSettingsStore` implements the 0.16 `SettingsStore`; pin; AI-written, Claude Sonnet 5.5, c5; the starter pin to forms 0.22.1 + components 0.16.1 failed): `fs-settings` is `0.16.1` in all three crates (was 0.15.1). `fs-settings-rpc` 0.11.2 required fs-settings ^0.15.1 while forms and components bring 0.16.1, so the graph held two copies and `RpcSettingsStore` did not satisfy the 0.16 `SettingsStore` trait (four errors in the starter). On 0.16.1 the store satisfies the trait and the graph holds one copy. Additive, behind the new feature `test-support` (never default, no product build enables it): `ensure_service_in(socket, expected, running, usr_bin, times)` is `ensure_service` with the folder of the installed programs given (a test points it at an empty folder); `ensure_service` calls it with `/usr/bin`; without the feature it is not exported, so no new public start path. The test `kb19_ensure_without_program_file` now uses it and no longer depends on what the machine has in `/usr/bin` (it failed where `/usr/bin/fs-settings` exists).
