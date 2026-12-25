@@ -2,7 +2,8 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
-- [ ] Wire proof for 0.13.0 (A4 K1, owed by C3): on the installed set (settings 0.13.0 package + starter 0.15.10, whose client is fs-rpc 0.14.4 / fs-settings-rpc 0.12.0) a form read with records, a write and the look read all work. If it is red, the settings package stays off the channel until fixed. Starter v0.15.10 is tagged and on the channel first (A3 T1). When the rpc-wave head of C10 (fs-kernel-starter, moves it to fs-rpc 0.17 / fs-settings-rpc 0.13.0) has a landed sha, name it here and in the CHANGELOG (A4 K2).
+- [ ] Wire proof for 0.13.0: on the installed set (settings 0.13.0 package + starter 0.15.10, whose client is fs-rpc 0.14.4 / fs-settings-rpc 0.12.0) a form read with records, a write and the look read all work. If it is red, the settings package stays off the channel until fixed. Starter 0.15.10 is tagged and on the channel first.
+- [ ] Name the starter's rpc-wave head sha here and in the next CHANGELOG: the head that moves fs-kernel-starter to fs-rpc 0.17 / fs-settings-rpc 0.13.0 and the `fs-setting-service` dev-dependency to v0.13.0. Not landed yet; the TAG of 0.13.0 does not wait for it (it only links the record; the safety is the wire proof above).
 - [ ] Changelog of fs-settings and planning must mention that the person pin change brings new person code (types, texts, tiles, capnp).
 - [ ] Owner argument for SettingsCore::new comes with the settings module split, not as a patch in the program repo.
 - [ ] Instance log port shows every error as an empty log; return a result with the error so frontends can show "log not readable"; the action becomes one enum in fs-settings.
