@@ -38,4 +38,4 @@ fs-format-mf2 = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev
 fs-object-amount = { git = "https://github.com/FreeSynergy-Net/fs-object-amount", rev = "d1e1984dfe8efe40a3a2f216831d17934488d005" }
 fs-object-unit = { git = "https://github.com/FreeSynergy-Net/fs-object-unit", rev = "b975b033caaf801243107855e81d7e1e0c55d0ef" }
 fs-object-quantity = { git = "https://github.com/FreeSynergy-Net/fs-object-quantity", rev = "b4ef8d77b9232ff792fd64d5ac1e43a37b9736f4" }
-fs-core-component = { git = "https://github.com/FreeSynergy-Net/fs-core-component", rev = "f2cb84012c9514d7bb06a3b3995fb323a3dff854" }
+fs-core-component = { git = "https://github.com/FreeSynergy-Net/fs-core-component", rev = "124e5b7fd7050e026f5f20c05f35c46fc1d8100c" }
