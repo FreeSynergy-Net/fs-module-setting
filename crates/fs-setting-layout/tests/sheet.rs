@@ -88,7 +88,7 @@ async fn a_text_that_is_no_layout_is_refused_by_name_and_nothing_is_stored() {
     );
     let rig = rig().await;
     let page = rig.host.list(KIND, &me(1), None, 10).await.expect("a list");
-    assert!(page.records.is_empty());
+    assert_eq!(page.records.len(), 0);
 }
 
 #[tokio::test]
@@ -169,7 +169,7 @@ async fn an_ai_seat_and_the_generic_words_cannot_write() {
             .expect_err("an AI seat does not write");
         assert_eq!(refused.code(), "actor-not-a-person");
     }
-    // the generic create gives read-only columns: refused
+    // the generic create word is not offered for this kind at all
     let person = me(1);
     let grant = person.write().unwrap();
     let refused = rig
@@ -177,5 +177,5 @@ async fn an_ai_seat_and_the_generic_words_cannot_write() {
         .create(KIND, &fields("a\n"), &grant, T0 + 2)
         .await
         .expect_err("the generic create does not write the record");
-    assert_eq!(refused.code(), "field-read-only");
+    assert_eq!(refused.code(), "word-not-offered");
 }
