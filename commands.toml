@@ -1,0 +1,38 @@
+format = "fsp/1"
+role = "module"
+# Sheet of the module `settings`: the layout a person gave a grid (columns hidden, moved, widened). ONE kind so far; the old kernel-shape crates and the files in
+# `catalog/` are untouched and convert to the sheet in a wave of their own (card in CHECKLIST.md). A person overlay on the program's default: the program's
+# description is never written into; reset = delete of the own record. The place of a record is the key `program/frontend/grid`, unique PER OWNER (a second create for the
+# same grid is refused: `value-taken`); the three parts, the key and the layout text are written by the module's own word only (`fs-setting-layout`: the key, and the layout
+# is parsed with `GridLayout::parse` on every write, a refusal is named and nothing wrong is stored); the generic words cannot write them.
+module = "settings"
+contract = "settings"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["settings"]
+commands = []
+requires = [{ module = "person", required = true, at_least = "0.6.6" }]
+host = ">= 0.4"
+rights = "owner-only"
+
+[[kinds]]
+kind = "grid-layout"
+ai_access = "read"
+object = "GridLayout"
+names = "key"
+label = "settings.grid-layout"
+sets = [{ "set" = "records.read", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+word_written = ["program", "frontend", "grid", "key", "layout"]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "settings.ask.reset-grid-layout" },
+]
+field = [
+  { name = "program", basic = "name", required = true, read_only = true, label = "settings.grid-layout.program" },
+  { name = "frontend", basic = "name", required = true, read_only = true, label = "settings.grid-layout.frontend" },
+  { name = "grid", basic = "name", required = true, read_only = true, label = "settings.grid-layout.grid" },
+  # `program/frontend/grid`: one text, unique per owner (the host's index over the owner column and this value, `value-taken`, no oracle).
+  { name = "key", basic = "text", required = true, read_only = true, unique = true, label = "settings.grid-layout.key" },
+  # The text form of `GridLayout` (one line per column: id, `hidden`, `width=<px>`, `share=<n>`); parsed again by every reader.
+  { name = "layout", basic = "multilineText", required = true, read_only = true, label = "settings.grid-layout.layout" },
+]
