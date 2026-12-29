@@ -7,7 +7,7 @@ use std::path::Path;
 
 use fs_core_objects_kit::door::ai_call;
 use fs_core_objects_kit::{Rig, me};
-use fs_setting_layout::{LayoutRefusal, create_fields, read_layout, update_fields};
+use fs_settings_layout::{LayoutRefusal, create_fields, read_layout, update_fields};
 
 const T0: i64 = 1_794_823_200_000;
 const KIND: &str = "GridLayout";

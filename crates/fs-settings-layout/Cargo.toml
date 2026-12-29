@@ -1,5 +1,5 @@
 [package]
-name = "fs-setting-layout"
+name = "fs-settings-layout"
 description = "The natives of the grid layout record of the settings module: the key of a record, the check of the layout text on every write, the read that parses again"
 version.workspace = true
 authors.workspace = true
