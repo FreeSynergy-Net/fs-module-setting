@@ -6,7 +6,7 @@
   <summary>FreeSynergy module settings: the settings of a person as objects (first kind: the layout of a grid)</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-setting</url>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-settings</url>
   <custom>
     <value key="fs:provides">settings@0.1.0</value>
   </custom>

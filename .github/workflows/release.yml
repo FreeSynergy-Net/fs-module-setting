@@ -25,6 +25,6 @@ jobs:
     with:
       kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
       # binaries stays EMPTY
-      name: fs-module-setting            # release title "<name> <tag>"
+      name: fs-module-settings            # release title "<name> <tag>"
       # working-directory: "."
       # dry-run: false

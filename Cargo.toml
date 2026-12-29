@@ -5,7 +5,7 @@ members = ["crates/fs-setting-layout"]
 [workspace.package]
 version = "0.14.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]
-repository = "https://github.com/FreeSynergy-Net/fs-module-setting"
+repository = "https://github.com/FreeSynergy-Net/fs-module-settings"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"

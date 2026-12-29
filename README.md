@@ -1,4 +1,4 @@
-# fs-module-setting
+# fs-module-settings
 
 FreeSynergy module `settings`: a SHEET module (`commands.toml`). It holds the kinds of the settings the objects host serves; today ONE kind: `grid-layout`, the layout a person gave a grid (columns hidden, moved, widened; a person overlay on the program's default, never written into the program's description; reset = delete of the own record). The crate `fs-setting-layout` holds the natives: the key `program/frontend/grid`, the check of the layout text on every write with `GridLayout::parse` of `fs-core-component`, and the reader that parses again. Rows run the sheet on the host of the kit (`crates/fs-setting-layout/tests/sheet.rs`).
 

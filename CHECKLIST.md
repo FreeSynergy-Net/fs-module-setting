@@ -1,4 +1,4 @@
-# Open work - fs-module-setting
+# Open work - fs-module-settings
 
 The cards of the retired kernel-shape crates are gone with the code (the history keeps them); new work is a new kind on the sheet, with its rows.
 
