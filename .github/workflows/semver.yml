@@ -29,18 +29,8 @@ jobs:
       - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
         with:
           cache-key: semver
-      - name: semver fs-setting
+      - name: semver fs-setting-layout
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
         with:
-          package: fs-setting
-          version: "0.13.0"
-      - name: semver fs-setting-service
-        uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
-        with:
-          package: fs-setting-service
-          version: "0.13.0"
-      - name: semver fs-settings-rpc
-        uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
-        with:
-          package: fs-settings-rpc
-          version: "0.13.0"
+          package: fs-setting-layout
+          version: "0.14.0"

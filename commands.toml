@@ -1,7 +1,6 @@
 format = "fsp/1"
 role = "module"
-# Sheet of the module `settings`: the layout a person gave a grid (columns hidden, moved, widened). ONE kind so far; the old kernel-shape crates and the files in
-# `catalog/` are untouched and convert to the sheet in a wave of their own (card in CHECKLIST.md). A person overlay on the program's default: the program's
+# Sheet of the module `settings`: the layout a person gave a grid (columns hidden, moved, widened). ONE kind so far; the old kernel-shape crates and the catalog files are retired (0.14.0). A person overlay on the program's default: the program's
 # description is never written into; reset = delete of the own record. The place of a record is the key `program/frontend/grid`, unique PER OWNER (a second create for the
 # same grid is refused: `value-taken`); the three parts, the key and the layout text are written by the module's own word only (`fs-setting-layout`: the key, and the layout
 # is parsed with `GridLayout::parse` on every write, a refusal is named and nothing wrong is stored); the generic words cannot write them.

@@ -17,7 +17,7 @@ jobs:
   check:
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@20f5a8d9a50ff5f8c87a7b9b72dcf3d6b15b680f
     with:
-      profile_extra: security # door-side code lives here (fs-settings-rpc): every unreviewed push runs the security profile again, not the rotation
+      profile_extra: security # the record of a person's grid layout (owner-only rights) lives here: every unreviewed push runs the security profile again, not the rotation
     # (more, optional)
     #   working-directory: "."
     #   apt-packages: "libssl-dev"

@@ -1,10 +1,4 @@
-# Worte des settings-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung des Befehlskatalogs (catalog/commands.json).
-# Quelle der Wahrheit; `fs-release pack-texts` packt sie.
-settings.param.value = Neuer Wert
-settings.help.set = Ändert die gewählte Einstellung. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot. Abgelehnt, solange eine Sperre die Einstellung hält oder wenn der Wert nicht passt.
-settings.cmd.set = Einstellung ändern
-settings.help.reset = Entfernt den eigenen Wert der gewählten Einstellung, damit wieder der Wert der Ebene darunter gilt. Der entfernte Wert lässt sich hier nicht zurückholen. Das darf nur die Eigentümerin oder der Eigentümer selbst, nie ein Bot.
-settings.cmd.reset = Einstellung zurücksetzen
+# Words of the settings module (Unicode MessageFormat 2): exactly the label and ask keys of commands.toml, one per line.
 settings.ask.reset-grid-layout = Dieses Raster auf die Anordnung des Programms zurücksetzen?
 settings.grid-layout = Rasteranordnung
 settings.grid-layout.frontend = Oberfläche
