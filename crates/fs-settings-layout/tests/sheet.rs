@@ -10,7 +10,7 @@ use fs_core_objects_kit::{Rig, me};
 use fs_settings_layout::{LayoutRefusal, create_fields, read_layout, update_fields};
 
 const T0: i64 = 1_794_823_200_000;
-const KIND: &str = "GridLayout";
+const KIND: &str = "GridLayoutSetting";
 
 async fn rig() -> Rig {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");

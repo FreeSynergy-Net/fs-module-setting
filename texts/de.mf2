@@ -1,8 +1,8 @@
 # Words of the settings module (Unicode MessageFormat 2): exactly the label and ask keys of commands.toml, one per line.
 settings.ask.reset-grid-layout = Dieses Raster auf die Anordnung des Programms zurücksetzen?
-settings.grid-layout = Rasteranordnung
-settings.grid-layout.frontend = Oberfläche
-settings.grid-layout.grid = Raster
-settings.grid-layout.key = Ort des Rasters
-settings.grid-layout.layout = Spalten (verborgen, Reihenfolge, Breite)
-settings.grid-layout.program = Programm
+settings.grid-layout-setting = Rasteranordnung
+settings.grid-layout-setting.frontend = Oberfläche
+settings.grid-layout-setting.grid = Raster
+settings.grid-layout-setting.key = Ort des Rasters
+settings.grid-layout-setting.layout = Spalten (verborgen, Reihenfolge, Breite)
+settings.grid-layout-setting.program = Programm

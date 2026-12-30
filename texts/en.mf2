@@ -1,8 +1,8 @@
 # Words of the settings module (Unicode MessageFormat 2): exactly the label and ask keys of commands.toml, one per line.
 settings.ask.reset-grid-layout = Reset this grid to the layout of the program?
-settings.grid-layout = Grid layout
-settings.grid-layout.frontend = Frontend
-settings.grid-layout.grid = Grid
-settings.grid-layout.key = Place of the grid
-settings.grid-layout.layout = Columns (hidden, order, width)
-settings.grid-layout.program = Program
+settings.grid-layout-setting = Grid layout
+settings.grid-layout-setting.frontend = Frontend
+settings.grid-layout-setting.grid = Grid
+settings.grid-layout-setting.key = Place of the grid
+settings.grid-layout-setting.layout = Columns (hidden, order, width)
+settings.grid-layout-setting.program = Program

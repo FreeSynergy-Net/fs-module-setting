@@ -16,22 +16,22 @@ host = ">= 0.4"
 rights = "owner-only"
 
 [[kinds]]
-kind = "grid-layout"
+kind = "grid-layout-setting"
 ai_access = "read"
-object = "GridLayout"
+object = "GridLayoutSetting"
 names = "key"
-label = "settings.grid-layout"
+label = "settings.grid-layout-setting"
 sets = [{ "set" = "records.read", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
 word_written = ["program", "frontend", "grid", "key", "layout"]
 words = [
   { word = "delete", human_only = true, expect = "required", ask = "settings.ask.reset-grid-layout" },
 ]
 field = [
-  { name = "program", basic = "text", required = true, read_only = true, label = "settings.grid-layout.program" },
-  { name = "frontend", basic = "name", required = true, read_only = true, label = "settings.grid-layout.frontend" },
-  { name = "grid", basic = "name", required = true, read_only = true, label = "settings.grid-layout.grid" },
+  { name = "program", basic = "text", required = true, read_only = true, label = "settings.grid-layout-setting.program" },
+  { name = "frontend", basic = "name", required = true, read_only = true, label = "settings.grid-layout-setting.frontend" },
+  { name = "grid", basic = "name", required = true, read_only = true, label = "settings.grid-layout-setting.grid" },
   # `program/frontend/grid`: one text, unique per owner (the host's index over the owner column and this value, `value-taken`, no oracle).
-  { name = "key", basic = "text", required = true, read_only = true, unique = true, label = "settings.grid-layout.key" },
+  { name = "key", basic = "text", required = true, read_only = true, unique = true, label = "settings.grid-layout-setting.key" },
   # The text form of `GridLayout` (one line per column: id, `hidden`, `width=<px>`, `share=<n>`); parsed again by every reader.
-  { name = "layout", basic = "multilineText", required = true, read_only = true, label = "settings.grid-layout.layout" },
+  { name = "layout", basic = "multilineText", required = true, read_only = true, label = "settings.grid-layout-setting.layout" },
 ]
