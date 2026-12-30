@@ -691,15 +691,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-core-component"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy-Net/fs-core-component?rev=124e5b7fd7050e026f5f20c05f35c46fc1d8100c#124e5b7fd7050e026f5f20c05f35c46fc1d8100c"
-dependencies = [
- "serde",
- "toml 1.2.3+spec-1.1.0",
-]
-
-[[package]]
 name = "fs-core-format"
 version = "0.1.0"
 source = "git+https://github.com/FreeSynergy-Net/fs-core-format?rev=6f52961fd1187a9b544e5880efe5cf0957b9d8b5#6f52961fd1187a9b544e5880efe5cf0957b9d8b5"
@@ -850,6 +841,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-object-grid-layout"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-object-grid-layout?rev=006679617c3e5db4bc9c4148f72cd2b7aae4254a#006679617c3e5db4bc9c4148f72cd2b7aae4254a"
+dependencies = [
+ "fs-core-objects",
+]
+
+[[package]]
 name = "fs-object-path"
 version = "0.1.0"
 source = "git+https://github.com/FreeSynergy-Net/fs-object-path?rev=7ffddf5c02b55424233dd0a2cd6012eadebce36c#7ffddf5c02b55424233dd0a2cd6012eadebce36c"
@@ -875,8 +874,8 @@ dependencies = [
 name = "fs-settings-layout"
 version = "0.14.0"
 dependencies = [
- "fs-core-component",
  "fs-core-objects-kit",
+ "fs-object-grid-layout",
  "tokio",
 ]
 
