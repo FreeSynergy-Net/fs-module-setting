@@ -1,4 +1,4 @@
-# Copy to <library repo>/.github/workflows/release.yml (pure library: no binaries, no packages, no signature).
+# Release of a hybrid sheet module: kind module with EMPTY binaries (the sheet in sheet/, a library crate beside it): one noarch RPM and one Windows MSI of the sheet, signed by the release signing job.
 # Every tag vX.Y.Z creates a GitHub Pre-release whose notes are the section `## X.Y.Z` (or `## <name> X.Y.Z`) of CHANGELOG.md.
 # The run fails (before anything is created) unless tag = Cargo workspace version = non-empty CHANGELOG section.
 # Pin to a full commit SHA of a reviewed state of fs-release (NOT @main); the SHA must contain library mode (bundle 0.0.8 or later).
@@ -21,10 +21,14 @@ jobs:
       id-token: write
       attestations: write
       packages: write
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d31aa75d8cef5cf8a90b232835ea85e70825ac09
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@4d8d95a03b0820c3113ccd71c701b59f687cd692
     with:
-      kind: library                  # library mode must be asked for; an empty `binaries` without it is an error (no silent release without packages)
-      # binaries stays EMPTY
-      name: fs-module-settings            # release title "<name> <tag>"
+      kind: module
+      # `name` is the HOST module name (lowercase, no `fs-` prefix); `binaries` stays empty: a hybrid sheet module has no service. The tag must equal the release in sheet/metainfo.xml.
+      name: settings
+      binaries: ""
       # working-directory: "."
       # dry-run: false
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
