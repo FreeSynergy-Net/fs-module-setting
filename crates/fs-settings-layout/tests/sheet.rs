@@ -20,7 +20,7 @@ async fn rig() -> Rig {
 }
 
 fn fields(layout: &str) -> Vec<(String, String)> {
-    create_fields("tasks", "simple", "task-list", layout).expect("a good record")
+    create_fields("net.freesynergy.Tasks", "simple", "task-list", layout).expect("a good record")
 }
 
 #[tokio::test]
@@ -70,7 +70,7 @@ async fn a_text_that_is_no_layout_is_refused_by_name_and_nothing_is_stored() {
         ("a\na hidden\n", LayoutRefusal::Twice),
     ] {
         assert_eq!(
-            create_fields("tasks", "simple", "task-list", text).unwrap_err(),
+            create_fields("net.freesynergy.Tasks", "simple", "task-list", text).unwrap_err(),
             refusal,
             "{text}"
         );
@@ -79,7 +79,7 @@ async fn a_text_that_is_no_layout_is_refused_by_name_and_nothing_is_stored() {
     let huge = "a".repeat(9 * 1024);
     assert_eq!(update_fields(&huge).unwrap_err(), LayoutRefusal::TooLong);
     assert_eq!(
-        create_fields("Tasks", "simple", "task-list", "a\n").unwrap_err(),
+        create_fields("Tasks!", "simple", "task-list", "a\n").unwrap_err(),
         LayoutRefusal::BadPlace
     );
     assert_eq!(

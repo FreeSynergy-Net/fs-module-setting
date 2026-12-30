@@ -3,31 +3,31 @@
 //! Pattern: Specification (the check of the text is `GridLayout::parse`, once) + Facade over the host words: create gives the place and the checked
 //! text, update gives the layout only (the place is fixed at the create), the reader parses again.
 
-use fs_core_component::grid_layout::{GridLayout, LayoutProblem};
+use fs_object_grid_layout::{GridKey, GridLayout, LayoutProblem};
 
-use crate::{LayoutRefusal, key_of};
+use crate::LayoutRefusal;
 
 fn checked(text: &str) -> Result<GridLayout, LayoutRefusal> {
     GridLayout::parse(text).map_err(|problem: LayoutProblem| problem.into())
 }
 
-/// The columns the create word gives the host: the three parts, the key and the layout text as the checked layout writes it (one spelling).
+/// The columns the create word gives the host: the kind id of the program as written (`kind`), the frontend, the grid, the key and the layout text as the checked layout writes it (one spelling).
 ///
 /// # Errors
 /// A [`LayoutRefusal`] for a place that is no kebab word or a text that is no layout; nothing is made.
 pub fn create_fields(
-    program: &str,
+    kind: &str,
     frontend: &str,
     grid: &str,
     layout: &str,
 ) -> Result<Vec<(String, String)>, LayoutRefusal> {
-    let key = key_of(program, frontend, grid)?;
+    let key = GridKey::new(kind, frontend, grid)?;
     let text = checked(layout)?.to_text();
     Ok(vec![
-        ("program".to_owned(), program.to_owned()),
+        ("program".to_owned(), kind.to_owned()),
         ("frontend".to_owned(), frontend.to_owned()),
         ("grid".to_owned(), grid.to_owned()),
-        ("key".to_owned(), key),
+        ("key".to_owned(), key.as_str().to_owned()),
         ("layout".to_owned(), text),
     ])
 }

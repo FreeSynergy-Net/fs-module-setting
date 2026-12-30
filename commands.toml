@@ -1,7 +1,7 @@
 format = "fsp/1"
 role = "module"
 # Sheet of the module `settings`: the layout a person gave a grid (columns hidden, moved, widened). ONE kind so far; the old kernel-shape crates and the catalog files are retired (0.14.0). A person overlay on the program's default: the program's
-# description is never written into; reset = delete of the own record. The place of a record is the key `program/frontend/grid`, unique PER OWNER (a second create for the
+# description is never written into; reset = delete of the own record. The place of a record is the key `kind/frontend/grid` (the kind id of the program as written, e.g. `net.freesynergy.Tasks`), unique PER OWNER (a second create for the
 # same grid is refused: `value-taken`); the three parts, the key and the layout text are written by the module's own word only (`fs-settings-layout`: the key, and the layout
 # is parsed with `GridLayout::parse` on every write, a refusal is named and nothing wrong is stored); the generic words cannot write them.
 module = "settings"
@@ -27,7 +27,7 @@ words = [
   { word = "delete", human_only = true, expect = "required", ask = "settings.ask.reset-grid-layout" },
 ]
 field = [
-  { name = "program", basic = "name", required = true, read_only = true, label = "settings.grid-layout.program" },
+  { name = "program", basic = "text", required = true, read_only = true, label = "settings.grid-layout.program" },
   { name = "frontend", basic = "name", required = true, read_only = true, label = "settings.grid-layout.frontend" },
   { name = "grid", basic = "name", required = true, read_only = true, label = "settings.grid-layout.grid" },
   # `program/frontend/grid`: one text, unique per owner (the host's index over the owner column and this value, `value-taken`, no oracle).

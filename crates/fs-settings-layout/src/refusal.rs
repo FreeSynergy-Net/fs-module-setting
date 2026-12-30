@@ -2,13 +2,13 @@
 //!
 //! Pattern: Value Object - a closed list with a stable kebab word each.
 
-use fs_core_component::grid_layout::LayoutProblem;
+use fs_object_grid_layout::{KeyProblem, LayoutProblem};
 
 /// Why a layout record is refused.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum LayoutRefusal {
-    /// The program, the frontend or the grid of the key is no kebab word (1 to 64 characters of `a-z`, `0-9`, `-`, no hyphen at an end or twice).
+    /// The kind id of the program, the frontend or the grid of the key is not as the key asks (see `KeyProblem`: a kind id as written, kebab words for the frontend and the grid).
     BadPlace,
     /// The layout text is longer than the bound.
     TooLong,
@@ -43,6 +43,12 @@ impl From<LayoutProblem> for LayoutRefusal {
             // the reader names more faults than the record tells apart; any other one is "not a layout"
             _ => Self::Unreadable,
         }
+    }
+}
+
+impl From<KeyProblem> for LayoutRefusal {
+    fn from(_: KeyProblem) -> Self {
+        Self::BadPlace
     }
 }
 

@@ -10,8 +10,8 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-# The layout value and its text form (`GridLayout::parse`): the one definition, never a second reader here.
-fs-core-component = { version = "0.0.1", registry = "freesynergy" }
+# The stored shape of a grid layout: the key (`GridKey`), the value and its text form (`GridLayout::parse`): the one definition, never a second reader here.
+fs-object-grid-layout = { version = "0.1.0", registry = "freesynergy" }
 
 [dev-dependencies]
 # The rig of the rows of a module sheet (test use only).
