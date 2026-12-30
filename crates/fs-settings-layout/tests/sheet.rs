@@ -13,7 +13,7 @@ const T0: i64 = 1_794_823_200_000;
 const KIND: &str = "GridLayoutSetting";
 
 async fn rig() -> Rig {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../sheet");
     Rig::open(&root, 1_000_000, T0)
         .await
         .expect("the sheet loads and registers")

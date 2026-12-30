@@ -1,4 +1,4 @@
-//! The natives of the record `grid-layout` (the sheet is `commands.toml`): what a sheet cannot say is here.
+//! The natives of the record `grid-layout` (the sheet is `sheet/commands.toml`): what a sheet cannot say is here.
 //!
 //! Pattern: Facade - this file only declares modules and re-exports.
 
