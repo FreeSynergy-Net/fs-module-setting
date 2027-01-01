@@ -33,14 +33,11 @@ jobs:
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@f5fc018c6a1618b49bc55f93e2bdadcbc0891990
         with:
           package: fs-setting
-          version: "0.11.0"
       - name: semver fs-setting-service
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@f5fc018c6a1618b49bc55f93e2bdadcbc0891990
         with:
           package: fs-setting-service
-          version: "0.11.0"
       - name: semver fs-settings-rpc
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@f5fc018c6a1618b49bc55f93e2bdadcbc0891990
         with:
           package: fs-settings-rpc
-          version: "0.11.0"
