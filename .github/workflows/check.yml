@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@15243c8e3229686321e126494575a1c400ecaeaf
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@f5fc018c6a1618b49bc55f93e2bdadcbc0891990
     with:
       profile_extra: security # door-side code lives here (fs-settings-rpc): every unreviewed push runs the security profile again, not the rotation
     # (more, optional)
